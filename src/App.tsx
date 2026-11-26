@@ -14,13 +14,14 @@ import { Coverage } from './pages/Coverage';
 import { Daily } from './pages/Daily';
 import { getSettings } from './storage/progress';
 import { applyTheme } from './ui/theme';
+import { Icon, type IconName } from './ui/icons';
 
-const TABS = [
-  { to: '/', label: 'Accueil', icon: 'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z' },
-  { to: '/apprendre', label: 'Apprendre', icon: 'M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a3 3 0 0 0-3 3' },
-  { to: '/reviser', label: 'Réviser', icon: 'M6 4h10a2 2 0 0 1 2 2v12H8a2 2 0 0 1-2-2zM4 8v10a2 2 0 0 0 2 2h10' },
-  { to: '/tests', label: 'Tests', icon: 'M9 11l2 2 4-4M5 4h14v16H5z' },
-  { to: '/progression', label: 'Progression', icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2' },
+const TABS: { to: string; label: string; icon: IconName }[] = [
+  { to: '/', label: 'Accueil', icon: 'balance' },
+  { to: '/apprendre', label: 'Apprendre', icon: 'ribbon' },
+  { to: '/reviser', label: 'Réviser', icon: 'clubs' },
+  { to: '/tests', label: 'Tests', icon: 'hoop' },
+  { to: '/progression', label: 'Progression', icon: 'ball' },
 ];
 
 function TabBar() {
@@ -30,7 +31,7 @@ function TabBar() {
     <nav className="tabbar" aria-label="Navigation principale">
       {TABS.map((t) => (
         <NavLink key={t.to} to={t.to} className={active(t.to) ? 'tab active' : 'tab'} aria-current={active(t.to) ? 'page' : undefined}>
-          <svg viewBox="0 0 24 24" aria-hidden><path d={t.icon} /></svg>
+          <Icon name={t.icon} size={26} />
           <span>{t.label}</span>
         </NavLink>
       ))}

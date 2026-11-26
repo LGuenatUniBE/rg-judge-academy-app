@@ -7,6 +7,7 @@ import { coverageFor } from '../learning/coverage';
 import { ruleMastery, MASTERY_LABELS } from '../learning/mastery';
 import type { Attempt } from '../storage/db';
 import type { Level } from '../domain/types';
+import { Icon } from '../ui/icons';
 
 export function useProgressData() {
   const [att, setAtt] = useState<Attempt[]>([]);
@@ -32,7 +33,7 @@ export function Learn() {
         const lessons = c.lessons.filter((l) => l.module === m.id).length;
         return (
           <Link key={m.id} to={`/apprendre/${m.id}`} className="card clickable module-card">
-            <div className="module-icon" aria-hidden>{m.icon}</div>
+            <div className="module-icon"><Icon name={m.icon} size={34} /></div>
             <div className="grow">
               <h3>{m.title} <span className="muted small">({m.titleEn})</span></h3>
               <p className="small muted">{lessons ? `${lessons} leçons · ${rules.length} règles · ${mastered} acquises` : 'Contenu pédagogique pas encore créé : texte officiel consultable'}</p>

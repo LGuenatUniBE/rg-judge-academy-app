@@ -3,7 +3,7 @@ import type { ModuleDef } from '../src/domain/types';
 /** Modules follow the exact structure of the Code (Part 1 Individual, Part 2 Group). */
 export const modules: ModuleDef[] = [
   {
-    id: 'fondamentaux', title: 'Fondamentaux', titleEn: 'Generalities', part: 'I', icon: '◎',
+    id: 'fondamentaux', title: 'Fondamentaux', titleEn: 'Generalities', part: 'I', icon: 'arms',
     description: 'Programme, durée, jury et rôles des juges, calcul de la note finale, praticable, engins, tenue, musique, discipline et pénalités du juge de temps, de ligne et du juge responsable.',
     paragraphPrefixes: ['I.A.'],
     submodules: [
@@ -17,7 +17,7 @@ export const modules: ModuleDef[] = [
     ],
   },
   {
-    id: 'db', title: 'Difficultés corporelles', titleEn: 'Difficulty of Body (DB)', part: 'I', icon: '△',
+    id: 'db', title: 'Difficultés corporelles', titleEn: 'Difficulty of Body (DB)', part: 'I', icon: 'leap',
     description: 'Exigences, valeur, forme fixe et écarts, lien avec l’engin, sauts, équilibres et rotations, tableaux des difficultés.',
     paragraphPrefixes: ['I.B.1', 'I.B.2', 'I.B.7', 'I.B.8', 'I.B.9', 'I.B.10', 'I.B.11', 'I.B.12', 'I.B.13'],
     submodules: [
@@ -29,7 +29,7 @@ export const modules: ModuleDef[] = [
     ],
   },
   {
-    id: 'engins', title: 'Technique des engins', titleEn: 'Apparatus technical groups', part: 'I', icon: '◯',
+    id: 'engins', title: 'Technique des engins', titleEn: 'Apparatus technical groups', part: 'I', icon: 'hoop',
     description: 'Groupes techniques par engin (cerceau, ballon, massues, ruban), groupes valables pour tous les engins, engin statique, éléments différents.',
     paragraphPrefixes: ['I.B.3'],
     submodules: [
@@ -41,25 +41,25 @@ export const modules: ModuleDef[] = [
     ],
   },
   {
-    id: 'r', title: 'Éléments dynamiques avec rotation', titleEn: 'Dynamic elements with rotation (R)', part: 'I', icon: '↻',
+    id: 'r', title: 'Éléments dynamiques avec rotation', titleEn: 'Dynamic elements with rotation (R)', part: 'I', icon: 'pivot',
     description: 'Conditions de base, rotations sous le vol, critères additionnels, éléments pré-acrobatiques et rotations verticales.',
     paragraphPrefixes: ['I.B.4'],
     submodules: [{ id: 'r', title: 'R', paragraphPrefixes: ['I.B.4'] }],
   },
   {
-    id: 'da', title: 'Difficultés d’engin', titleEn: 'Difficulty of Apparatus (DA)', part: 'I', icon: '✦',
+    id: 'da', title: 'Difficultés d’engin', titleEn: 'Difficulty of Apparatus (DA)', part: 'I', icon: 'ribbon',
     description: 'Bases, critères, valeurs, validité des DA, nouvelles DA originales.',
     paragraphPrefixes: ['I.B.5', 'I.B.6'],
     submodules: [{ id: 'da', title: 'DA', paragraphPrefixes: ['I.B.5', 'I.B.6'] }],
   },
   {
-    id: 'artistique', title: 'Artistique', titleEn: 'Artistry (A)', part: 'I', icon: '♪',
+    id: 'artistique', title: 'Artistique', titleEn: 'Artistry (A)', part: 'I', icon: 'balance',
     description: 'Idée directrice, expression, pas de danse, changements dynamiques, connexions, rythme, espace, continuité, tableau des fautes.',
     paragraphPrefixes: ['I.C.'],
     submodules: [{ id: 'a', title: 'Artistique', paragraphPrefixes: ['I.C.'] }],
   },
   {
-    id: 'execution', title: 'Exécution', titleEn: 'Execution (E)', part: 'I', icon: '✓',
+    id: 'execution', title: 'Exécution', titleEn: 'Execution (E)', part: 'I', icon: 'clubs',
     description: 'Fautes corporelles, fautes techniques par engin et pour tous les engins, cumul des pénalités.',
     paragraphPrefixes: ['I.D.'],
     submodules: [
@@ -69,13 +69,13 @@ export const modules: ModuleDef[] = [
     ],
   },
   {
-    id: 'juniors', title: 'Annexe individuelle (juniors)', titleEn: 'Annex – Individual', part: 'I', icon: 'J',
+    id: 'juniors', title: 'Annexe individuelle (juniors)', titleEn: 'Annex – Individual', part: 'I', icon: 'rope',
     description: 'Programme des engins et programme technique des juniors individuelles (dont la corde).',
     paragraphPrefixes: ['I.E.'],
     submodules: [{ id: 'annexe', title: 'Annexe', paragraphPrefixes: ['I.E.'] }],
   },
   {
-    id: 'ensembles', title: 'Ensembles', titleEn: 'Group exercises', part: 'G', icon: '⁂',
+    id: 'ensembles', title: 'Ensembles', titleEn: 'Group exercises', part: 'G', icon: 'group',
     description: 'Parcours distinct : généralités, difficultés (DB, DE, R, DC), artistique, exécution et annexe des ensembles.',
     paragraphPrefixes: ['G.'],
     submodules: [
