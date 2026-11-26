@@ -30,7 +30,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       .catch((e) => setErr(String(e)));
   }, []);
   if (err) return <div className="boot">Impossible de charger le contenu du Code ({err}). Reconnecte-toi une fois à Internet pour le télécharger.</div>;
-  if (!b) return <div className="boot"><div className="spinner" />Chargement du Code…</div>;
+  if (!b) return <div className="boot"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="" style={{ width: 150 }} /><div className="spinner" />Chargement du Code…</div>;
   return <Ctx.Provider value={b}>{children}</Ctx.Provider>;
 }
 

@@ -10,7 +10,6 @@
     "build:app": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "icons": "node scripts/icons.cjs",
     "lint": "eslint ."
   },
   "dependencies": {

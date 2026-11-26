@@ -17,11 +17,11 @@ import { applyTheme } from './ui/theme';
 import { Icon, type IconName } from './ui/icons';
 
 const TABS: { to: string; label: string; icon: IconName }[] = [
-  { to: '/', label: 'Accueil', icon: 'balance' },
-  { to: '/apprendre', label: 'Apprendre', icon: 'ribbon' },
-  { to: '/reviser', label: 'Réviser', icon: 'clubs' },
-  { to: '/tests', label: 'Tests', icon: 'hoop' },
-  { to: '/progression', label: 'Progression', icon: 'ball' },
+  { to: '/', label: 'Accueil', icon: 'home' },
+  { to: '/apprendre', label: 'Apprendre', icon: 'learn' },
+  { to: '/reviser', label: 'Réviser', icon: 'review' },
+  { to: '/tests', label: 'Tests', icon: 'tests' },
+  { to: '/progression', label: 'Progression', icon: 'progress' },
 ];
 
 function TabBar() {

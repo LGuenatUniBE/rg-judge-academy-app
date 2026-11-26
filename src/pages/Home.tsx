@@ -30,7 +30,7 @@ export function Home() {
   const st = useMemo(() => streak(new Set(days)), [days]);
   const hour = new Date().getHours();
   return (
-    <Page title={hour < 18 ? 'Bonjour' : 'Bonsoir'} subtitle="Code de pointage GR 2025-2028 · version du 1er avril 2025" actions={<img src={`${import.meta.env.BASE_URL}icon.svg`} alt="RG Judge Academy" className="head-logo" />}>
+    <Page title={hour < 18 ? 'Bonjour' : 'Bonsoir'} subtitle="Code de pointage GR 2025-2028 · version du 1er avril 2025" actions={<img src={`${import.meta.env.BASE_URL}logo-small.png`} alt="RG Judge Academy" className="head-logo" />}>
       <Link to="/jour" className="card hero clickable">
         <span className="eyebrow">Mon entraînement du jour</span>
         <h2>{todaySec >= goal ? 'Objectif atteint ✓' : `${Math.max(1, Math.round((goal - todaySec) / 60))} min pour ton objectif`}</h2>
@@ -38,12 +38,12 @@ export function Home() {
         <p className="small">{due} carte(s) à revoir · {errors} erreur(s) à retravailler · série de {st} jour{st > 1 ? 's' : ''}</p>
       </Link>
       <div className="tiles">
-        <Tile to="/simulateur" icon="clipboard" title="Simulateur" sub="Juger un enchaînement fictif" />
-        <Tile to="/bibliotheque" icon="rope" title="Bibliothèque" sub="Règles, tableaux, texte officiel" />
-        <Tile to="/reviser" icon="clubs" title="Flashcards" sub={`${due} à revoir`} />
-        <Tile to="/reviser?tab=errors" icon="ball" title="Mes erreurs" sub={`${errors} question(s)`} />
-        <Tile to="/bibliotheque?tab=fav" icon="hoop" title="Favoris" sub="Règles et éléments" />
-        <Tile to="/parametres" icon="pivot" title="Paramètres" sub="PDF, sauvegarde, thème" />
+        <Tile to="/simulateur" icon="simulator" title="Simulateur" sub="Juger un enchaînement fictif" />
+        <Tile to="/bibliotheque" icon="library" title="Bibliothèque" sub="Règles, tableaux, texte officiel" />
+        <Tile to="/reviser" icon="review" title="Flashcards" sub={`${due} à revoir`} />
+        <Tile to="/reviser?tab=errors" icon="errors" title="Mes erreurs" sub={`${errors} question(s)`} />
+        <Tile to="/bibliotheque?tab=fav" icon="favorites" title="Favoris" sub="Règles et éléments" />
+        <Tile to="/parametres" icon="settings" title="Paramètres" sub="PDF, sauvegarde, thème" />
       </div>
       <Card className="slim">
         <p className="small">Source : {c.meta.title}, {c.meta.publication}{c.meta.validFrom ? `, valable dès le ${c.meta.validFrom}` : ''}. Contenu v{c.meta.contentVersion.slice(0, 8)}.</p>
