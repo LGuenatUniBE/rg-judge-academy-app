@@ -1,0 +1,2226 @@
+[
+{
+"code": "1.101",
+"group": "jump",
+"page": 76,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 1,
+"row_text": "Tuck jump with 360° turn, take-off from 2 feet",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+146.9,
+109.8,
+236.9,
+154.3
+]
+},
+{
+"code": "1.201",
+"group": "jump",
+"page": 76,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 2,
+"row_text": "“Scissors” forward with bent legs and 360° turn (“cat leap”)",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+146.9,
+154.3,
+236.9,
+213.6
+]
+},
+{
+"code": "1.301",
+"group": "jump",
+"page": 76,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 3,
+"row_text": "Vertical jump with straight legs and turn, take-off from 2 feet",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+146.9,
+213.6,
+236.9,
+268.8
+]
+},
+{
+"code": "1.303",
+"group": "jump",
+"page": 76,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 3,
+"row_text": "Vertical jump with straight legs and turn, take-off from 2 feet",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+332.1,
+213.6,
+422.1,
+268.8
+]
+},
+{
+"code": "1.401",
+"group": "jump",
+"page": 76,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 4,
+"row_text": "Vertical jump with bent leg (passé), with turn",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+146.9,
+268.8,
+236.9,
+321.4
+]
+},
+{
+"code": "1.403",
+"group": "jump",
+"page": 76,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 4,
+"row_text": "Vertical jump with bent leg (passé), with turn",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+332.1,
+268.8,
+422.1,
+321.4
+]
+},
+{
+"code": "1.502",
+"group": "jump",
+"page": 76,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 5,
+"row_text": "Vertical jump with free leg stretched forward at the horizontal, with turn",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+236.9,
+321.4,
+326.9,
+378.3
+]
+},
+{
+"code": "1.503",
+"group": "jump",
+"page": 76,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 5,
+"row_text": "Vertical jump with free leg stretched forward at the horizontal, with turn",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+332.1,
+321.4,
+422.1,
+378.3
+]
+},
+{
+"code": "1.602",
+"group": "jump",
+"page": 76,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 6,
+"row_text": "Vertical jump with free leg stretched to the side at the horizontal, with turn",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+236.9,
+378.3,
+326.9,
+432.5
+]
+},
+{
+"code": "1.603",
+"group": "jump",
+"page": 76,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 6,
+"row_text": "Vertical jump with free leg stretched to the side at the horizontal, with turn",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+332.1,
+378.3,
+422.1,
+432.5
+]
+},
+{
+"code": "1.702",
+"group": "jump",
+"page": 76,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 7,
+"row_text": "Vertical jump with free leg stretched backward at the horizontal, with turn",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+236.9,
+432.5,
+326.9,
+525.1
+]
+},
+{
+"code": "1.704",
+"group": "jump",
+"page": 76,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 7,
+"row_text": "Vertical jump with free leg stretched backward at the horizontal, with turn",
+"subtable": "DIFFICULTIES ( )",
+"cell_bbox": [
+435.5,
+432.5,
+525.5,
+525.1
+]
+},
+{
+"code": "1.802",
+"group": "jump",
+"page": 77,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 8,
+"row_text": "Vertical jump with free leg bent backward at the horizontal (attitude), with turn",
+"subtable": "",
+"cell_bbox": [
+234.7,
+83.4,
+337.0,
+136.3
+]
+},
+{
+"code": "1.804",
+"group": "jump",
+"page": 77,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 8,
+"row_text": "Vertical jump with free leg bent backward at the horizontal (attitude), with turn",
+"subtable": "",
+"cell_bbox": [
+456.4,
+83.4,
+558.7,
+136.3
+]
+},
+{
+"code": "1.901",
+"group": "jump",
+"page": 77,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 9,
+"row_text": "“Cabriole” forward",
+"subtable": "",
+"cell_bbox": [
+132.5,
+136.3,
+234.7,
+187.7
+]
+},
+{
+"code": "1.1001",
+"group": "jump",
+"page": 77,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 10,
+"row_text": "“Cabriole” to the side",
+"subtable": "",
+"cell_bbox": [
+132.5,
+187.7,
+234.7,
+233.2
+]
+},
+{
+"code": "1.1101",
+"group": "jump",
+"page": 77,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 11,
+"row_text": "“Cabriole” backward",
+"subtable": "",
+"cell_bbox": [
+132.5,
+233.2,
+234.7,
+286.3
+]
+},
+{
+"code": "1.1201",
+"group": "jump",
+"page": 77,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 12,
+"row_text": "“Scissors” leap with switch of legs forward: Legs consecutively at the horizontal",
+"subtable": "",
+"cell_bbox": [
+132.5,
+286.3,
+234.7,
+325.8
+]
+},
+{
+"code": "1.1301",
+"group": "jump",
+"page": 77,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 13,
+"row_text": "“Scissors” leap with switch of legs backward: At 45° or with ring",
+"subtable": "",
+"cell_bbox": [
+132.5,
+325.8,
+234.7,
+371.4
+]
+},
+{
+"code": "1.1302",
+"group": "jump",
+"page": 77,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 13,
+"row_text": "“Scissors” leap with switch of legs backward: At 45° or with ring",
+"subtable": "",
+"cell_bbox": [
+234.7,
+325.8,
+337.0,
+371.4
+]
+},
+{
+"code": "1.1403",
+"group": "jump",
+"page": 77,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 14,
+"row_text": "Pike jump with legs together or apart, take-off from 1 or 2 feet",
+"subtable": "",
+"cell_bbox": [
+348.9,
+371.4,
+451.1,
+427.6
+]
+},
+{
+"code": "1.1501",
+"group": "jump",
+"page": 77,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 15,
+"row_text": "“Cossack” jump: Straight leg forward at the horizontal, with or without trunk bent forward, also with turn",
+"subtable": "",
+"cell_bbox": [
+132.5,
+427.6,
+234.7,
+520.7
+]
+},
+{
+"code": "1.1503",
+"group": "jump",
+"page": 77,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 15,
+"row_text": "“Cossack” jump: Straight leg forward at the horizontal, with or without trunk bent forward, also with turn",
+"subtable": "",
+"cell_bbox": [
+348.9,
+427.6,
+451.1,
+520.7
+]
+},
+{
+"code": "1.1602",
+"group": "jump",
+"page": 78,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 16,
+"row_text": "“Cossack” jump: Straight leg forward, high up, whole foot higher than head, with help, also with turn",
+"subtable": "",
+"cell_bbox": [
+228.2,
+83.5,
+334.6,
+168.2
+]
+},
+{
+"code": "1.1604",
+"group": "jump",
+"page": 78,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 16,
+"row_text": "“Cossack” jump: Straight leg forward, high up, whole foot higher than head, with help, also with turn",
+"subtable": "",
+"cell_bbox": [
+443.4,
+83.5,
+549.9,
+168.2
+]
+},
+{
+"code": "1.1703",
+"group": "jump",
+"page": 78,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 17,
+"row_text": "“Cossack” jump: Straight leg forward, high up, whole foot higher than head, without help, also with turn",
+"subtable": "",
+"cell_bbox": [
+341.6,
+168.2,
+448.1,
+227.9
+]
+},
+{
+"code": "1.1705",
+"group": "jump",
+"page": 78,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 17,
+"row_text": "“Cossack” jump: Straight leg forward, high up, whole foot higher than head, without help, also with turn",
+"subtable": "",
+"cell_bbox": [
+540.6,
+168.2,
+647.1,
+227.9
+]
+},
+{
+"code": "1.1802",
+"group": "jump",
+"page": 78,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 18,
+"row_text": "“Cossack” jump: Straight leg to the side high up, whole foot higher than head, with help of the hand of the same side, also with turn, also “Zhukova” with help of the opposite hand and 360° turn",
+"subtable": "",
+"cell_bbox": [
+228.2,
+227.9,
+334.6,
+311.2
+]
+},
+{
+"code": "1.1804",
+"group": "jump",
+"page": 78,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 18,
+"row_text": "“Cossack” jump: Straight leg to the side high up, whole foot higher than head, with help of the hand of the same side, also with turn, also “Zhukova” with help of the opposite hand and 360° turn",
+"subtable": "",
+"cell_bbox": [
+443.4,
+227.9,
+549.9,
+311.2
+]
+},
+{
+"code": "1.1805",
+"group": "jump",
+"page": 78,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 18,
+"row_text": "“Cossack” jump: Straight leg to the side high up, whole foot higher than head, with help of the hand of the same side, also with turn, also “Zhukova” with help of the opposite hand and 360° turn",
+"subtable": "",
+"cell_bbox": [
+540.6,
+227.9,
+647.1,
+311.2
+]
+},
+{
+"code": "1.1903",
+"group": "jump",
+"page": 78,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 19,
+"row_text": "“Cossack” jump: Straight leg to the side high up, whole foot higher than head, without help, also with turn",
+"subtable": "",
+"cell_bbox": [
+341.6,
+311.2,
+448.1,
+367.0
+]
+},
+{
+"code": "1.1905",
+"group": "jump",
+"page": 78,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 19,
+"row_text": "“Cossack” jump: Straight leg to the side high up, whole foot higher than head, without help, also with turn",
+"subtable": "",
+"cell_bbox": [
+540.6,
+311.2,
+647.1,
+367.0
+]
+},
+{
+"code": "1.2002",
+"group": "jump",
+"page": 78,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 20,
+"row_text": "Ring with 1 leg or 2 legs (“Kabaeva”), take- off from 1 or 2 feet",
+"subtable": "",
+"cell_bbox": [
+228.2,
+367.0,
+334.6,
+417.5
+]
+},
+{
+"code": "1.2003",
+"group": "jump",
+"page": 78,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 20,
+"row_text": "Ring with 1 leg or 2 legs (“Kabaeva”), take- off from 1 or 2 feet",
+"subtable": "",
+"cell_bbox": [
+341.6,
+367.0,
+448.1,
+417.5
+]
+},
+{
+"code": "1.2103",
+"group": "jump",
+"page": 78,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 21,
+"row_text": "Split leap, also with ring/back bend of the trunk, take-off from 1 or 2 feet. Zaripova: Split leap with ring, take-off and landing on the same leg",
+"subtable": "",
+"cell_bbox": [
+341.6,
+417.5,
+448.1,
+511.0
+]
+},
+{
+"code": "1.2104",
+"group": "jump",
+"page": 78,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 21,
+"row_text": "Split leap, also with ring/back bend of the trunk, take-off from 1 or 2 feet. Zaripova: Split leap with ring, take-off and landing on the same leg",
+"subtable": "",
+"cell_bbox": [
+443.4,
+417.5,
+549.9,
+511.0
+]
+},
+{
+"code": "1.2105",
+"group": "jump",
+"page": 78,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 21,
+"row_text": "Split leap, also with ring/back bend of the trunk, take-off from 1 or 2 feet. Zaripova: Split leap with ring, take-off and landing on the same leg",
+"subtable": "",
+"cell_bbox": [
+540.6,
+417.5,
+647.1,
+511.0
+]
+},
+{
+"code": "1.2205",
+"group": "jump",
+"page": 79,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 22,
+"row_text": "2 or 3 consecutive split leaps with change of take-off foot (Evaluated as 1 DB)",
+"subtable": "",
+"cell_bbox": [
+513.7,
+83.4,
+606.3,
+121.9
+]
+},
+{
+"code": "1.2207",
+"group": "jump",
+"page": 79,
+"column_value": 0.7,
+"code_suffix_value": 0.7,
+"row": 22,
+"row_text": "2 or 3 consecutive split leaps with change of take-off foot (Evaluated as 1 DB)",
+"subtable": "",
+"cell_bbox": [
+715.8,
+83.4,
+808.4,
+121.9
+]
+},
+{
+"code": "1.2305",
+"group": "jump",
+"page": 79,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 23,
+"row_text": "Switch split leap, passing with straight legs, also with ring/back bend",
+"subtable": "",
+"cell_bbox": [
+513.7,
+121.9,
+606.3,
+203.8
+]
+},
+{
+"code": "1.2307",
+"group": "jump",
+"page": 79,
+"column_value": 0.7,
+"code_suffix_value": 0.7,
+"row": 23,
+"row_text": "Switch split leap, passing with straight legs, also with ring/back bend",
+"subtable": "",
+"cell_bbox": [
+715.8,
+121.9,
+808.4,
+203.8
+]
+},
+{
+"code": "1.2404",
+"group": "jump",
+"page": 79,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 24,
+"row_text": "Switch split leap, passing with bent leg, also with ring/back bend",
+"subtable": "",
+"cell_bbox": [
+407.8,
+203.8,
+500.5,
+298.2
+]
+},
+{
+"code": "1.2406",
+"group": "jump",
+"page": 79,
+"column_value": 0.6,
+"code_suffix_value": 0.6,
+"row": 24,
+"row_text": "Switch split leap, passing with bent leg, also with ring/back bend",
+"subtable": "",
+"cell_bbox": [
+619.8,
+203.8,
+712.4,
+298.2
+]
+},
+{
+"code": "1.2503",
+"group": "jump",
+"page": 79,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 25,
+"row_text": "Side split leap, take- off from 1 or 2 feet, also with trunk bend forward, also with turn",
+"subtable": "",
+"cell_bbox": [
+315.8,
+298.2,
+408.4,
+442.7
+]
+},
+{
+"code": "1.2505",
+"group": "jump",
+"page": 79,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 25,
+"row_text": "Side split leap, take- off from 1 or 2 feet, also with trunk bend forward, also with turn",
+"subtable": "",
+"cell_bbox": [
+513.7,
+298.2,
+606.3,
+442.7
+]
+},
+{
+"code": "1.2604",
+"group": "jump",
+"page": 79,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 26,
+"row_text": "Switch side split leap, passing with bent leg, also passing with straight legs (with turn 90°)",
+"subtable": "",
+"cell_bbox": [
+407.8,
+442.7,
+500.5,
+535.9
+]
+},
+{
+"code": "1.2605",
+"group": "jump",
+"page": 79,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 26,
+"row_text": "Switch side split leap, passing with bent leg, also passing with straight legs (with turn 90°)",
+"subtable": "",
+"cell_bbox": [
+513.7,
+442.7,
+606.3,
+535.9
+]
+},
+{
+"code": "1.2702",
+"group": "jump",
+"page": 80,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 27,
+"row_text": "Stag leap, take- off from 1 or 2 feet, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+212.8,
+83.5,
+312.6,
+149.1
+]
+},
+{
+"code": "1.2704",
+"group": "jump",
+"page": 80,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 27,
+"row_text": "Stag leap, take- off from 1 or 2 feet, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+416.1,
+83.5,
+515.9,
+149.1
+]
+},
+{
+"code": "1.2804",
+"group": "jump",
+"page": 80,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 28,
+"row_text": "Stag leap, take- off from 1 or 2 feet, with turn of the body. Also with ring/back bend of the trunk. “Bessonova” from 1 leg.",
+"subtable": "",
+"cell_bbox": [
+416.1,
+149.1,
+515.9,
+233.8
+]
+},
+{
+"code": "1.2806",
+"group": "jump",
+"page": 80,
+"column_value": 0.6,
+"code_suffix_value": 0.6,
+"row": 28,
+"row_text": "Stag leap, take- off from 1 or 2 feet, with turn of the body. Also with ring/back bend of the trunk. “Bessonova” from 1 leg.",
+"subtable": "",
+"cell_bbox": [
+614.6,
+149.1,
+714.4,
+233.8
+]
+},
+{
+"code": "1.2904",
+"group": "jump",
+"page": 80,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 29,
+"row_text": "Switch stag leap, passing with straight leg, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+416.1,
+233.8,
+515.9,
+319.0
+]
+},
+{
+"code": "1.2906",
+"group": "jump",
+"page": 80,
+"column_value": 0.6,
+"code_suffix_value": 0.6,
+"row": 29,
+"row_text": "Switch stag leap, passing with straight leg, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+614.6,
+233.8,
+714.4,
+319.0
+]
+},
+{
+"code": "1.3002",
+"group": "jump",
+"page": 80,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 30,
+"row_text": "“Fouetté”: Leg at the horizontal, or with greater amplitude. Also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+212.8,
+319.0,
+312.6,
+374.7
+]
+},
+{
+"code": "1.3003",
+"group": "jump",
+"page": 80,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 30,
+"row_text": "“Fouetté”: Leg at the horizontal, or with greater amplitude. Also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+312.2,
+319.0,
+412.0,
+374.7
+]
+},
+{
+"code": "1.3102",
+"group": "jump",
+"page": 80,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 31,
+"row_text": "“Fouetté” with cabriole, with stag, or with ring/ back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+212.8,
+374.7,
+312.6,
+443.5
+]
+},
+{
+"code": "1.3103",
+"group": "jump",
+"page": 80,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 31,
+"row_text": "“Fouetté” with cabriole, with stag, or with ring/ back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+312.2,
+374.7,
+412.0,
+443.5
+]
+},
+{
+"code": "1.3105",
+"group": "jump",
+"page": 80,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 31,
+"row_text": "“Fouetté” with cabriole, with stag, or with ring/ back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+516.7,
+374.7,
+616.5,
+443.5
+]
+},
+{
+"code": "1.3203",
+"group": "jump",
+"page": 80,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 32,
+"row_text": "“Entrelacé”: Legs at the horizontal, or with greater amplitude. Also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+312.2,
+443.5,
+412.0,
+536.2
+]
+},
+{
+"code": "1.3205",
+"group": "jump",
+"page": 80,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 32,
+"row_text": "“Entrelacé”: Legs at the horizontal, or with greater amplitude. Also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+516.7,
+443.5,
+616.5,
+536.2
+]
+},
+{
+"code": "1.3303",
+"group": "jump",
+"page": 81,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 33,
+"row_text": "Turning stag leap, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+312.2,
+83.6,
+412.0,
+151.9
+]
+},
+{
+"code": "1.3305",
+"group": "jump",
+"page": 81,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 33,
+"row_text": "Turning stag leap, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+516.7,
+83.6,
+616.5,
+151.9
+]
+},
+{
+"code": "1.3405",
+"group": "jump",
+"page": 81,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 34,
+"row_text": "Turning stag leap with switch of straight leg, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+516.7,
+151.9,
+616.5,
+228.1
+]
+},
+{
+"code": "1.3407",
+"group": "jump",
+"page": 81,
+"column_value": 0.7,
+"code_suffix_value": 0.7,
+"row": 34,
+"row_text": "Turning stag leap with switch of straight leg, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+702.1,
+151.9,
+801.9,
+228.1
+]
+},
+{
+"code": "1.3504",
+"group": "jump",
+"page": 81,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 35,
+"row_text": "Turning split leap (jeté en tournant), also with ring/back bend of the trunk. Agiurgiuculese: Turning split leap with ring, take-off and landing on the same leg",
+"subtable": "",
+"cell_bbox": [
+416.1,
+228.1,
+515.9,
+320.7
+]
+},
+{
+"code": "1.3505",
+"group": "jump",
+"page": 81,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 35,
+"row_text": "Turning split leap (jeté en tournant), also with ring/back bend of the trunk. Agiurgiuculese: Turning split leap with ring, take-off and landing on the same leg",
+"subtable": "",
+"cell_bbox": [
+516.7,
+228.1,
+616.5,
+320.7
+]
+},
+{
+"code": "1.3506",
+"group": "jump",
+"page": 81,
+"column_value": 0.6,
+"code_suffix_value": 0.6,
+"row": 35,
+"row_text": "Turning split leap (jeté en tournant), also with ring/back bend of the trunk. Agiurgiuculese: Turning split leap with ring, take-off and landing on the same leg",
+"subtable": "",
+"cell_bbox": [
+604.5,
+228.1,
+704.4,
+320.7
+]
+},
+{
+"code": "1.3606",
+"group": "jump",
+"page": 81,
+"column_value": 0.6,
+"code_suffix_value": 0.6,
+"row": 36,
+"row_text": "Turning split leap with switch of straight legs, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+604.5,
+320.7,
+704.4,
+407.0
+]
+},
+{
+"code": "1.3608",
+"group": "jump",
+"page": 81,
+"column_value": 0.8,
+"code_suffix_value": 0.8,
+"row": 36,
+"row_text": "Turning split leap with switch of straight legs, also with ring/back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+702.1,
+320.7,
+801.9,
+407.0
+]
+},
+{
+"code": "1.3705",
+"group": "jump",
+"page": 81,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 37,
+"row_text": "“Butterfly” jump: With minimum 180° turn from take-off to landing",
+"subtable": "",
+"cell_bbox": [
+516.7,
+407.0,
+616.5,
+499.2
+]
+},
+{
+"code": "2.101",
+"group": "balance",
+"page": 88,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 1,
+"row_text": "Passé forward or side (horizontal position), also with bend of the upper back and shoulders",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+113.4,
+122.4,
+213.5,
+191.4
+]
+},
+{
+"code": "2.201",
+"group": "balance",
+"page": 88,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 2,
+"row_text": "Free leg forward horizontal or higher: Straight or bent 30°, also with trunk backward at the horizontal",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+113.4,
+191.4,
+213.5,
+247.1
+]
+},
+{
+"code": "2.202",
+"group": "balance",
+"page": 88,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 2,
+"row_text": "Free leg forward horizontal or higher: Straight or bent 30°, also with trunk backward at the horizontal",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+213.5,
+191.4,
+313.6,
+247.1
+]
+},
+{
+"code": "2.203",
+"group": "balance",
+"page": 88,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 2,
+"row_text": "Free leg forward horizontal or higher: Straight or bent 30°, also with trunk backward at the horizontal",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+315.2,
+191.4,
+415.3,
+247.1
+]
+},
+{
+"code": "2.303",
+"group": "balance",
+"page": 88,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 3,
+"row_text": "Front split with or without help",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+315.2,
+247.1,
+415.3,
+298.1
+]
+},
+{
+"code": "2.305",
+"group": "balance",
+"page": 88,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 3,
+"row_text": "Front split with or without help",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+517.8,
+247.1,
+617.8,
+298.1
+]
+},
+{
+"code": "2.404",
+"group": "balance",
+"page": 88,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 4,
+"row_text": "Front split with or without help, trunk backward at the horizontal",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+419.0,
+298.1,
+519.1,
+358.8
+]
+},
+{
+"code": "2.406",
+"group": "balance",
+"page": 88,
+"column_value": 0.6,
+"code_suffix_value": 0.6,
+"row": 4,
+"row_text": "Front split with or without help, trunk backward at the horizontal",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+605.7,
+298.1,
+705.8,
+358.8
+]
+},
+{
+"code": "2.506",
+"group": "balance",
+"page": 88,
+"column_value": 0.6,
+"code_suffix_value": 0.6,
+"row": 5,
+"row_text": "Front split, trunk backward below horizontal: From standing or seated position",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+605.7,
+358.8,
+705.8,
+458.7
+]
+},
+{
+"code": "2.602",
+"group": "balance",
+"page": 88,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 6,
+"row_text": "Free leg horizontal to the side, also with trunk to the side at the horizontal",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+213.5,
+458.7,
+313.6,
+550.7
+]
+},
+{
+"code": "2.603",
+"group": "balance",
+"page": 88,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 6,
+"row_text": "Free leg horizontal to the side, also with trunk to the side at the horizontal",
+"subtable": "BALANCE DIFFICULTIES ( ) Balances executed on the foot",
+"cell_bbox": [
+315.2,
+458.7,
+415.3,
+550.7
+]
+},
+{
+"code": "2.703",
+"group": "balance",
+"page": 89,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 7,
+"row_text": "Side split with or without help",
+"subtable": "",
+"cell_bbox": [
+321.8,
+83.5,
+424.2,
+138.0
+]
+},
+{
+"code": "2.705",
+"group": "balance",
+"page": 89,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 7,
+"row_text": "Side split with or without help",
+"subtable": "",
+"cell_bbox": [
+529.1,
+83.5,
+631.5,
+138.0
+]
+},
+{
+"code": "2.804",
+"group": "balance",
+"page": 89,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 8,
+"row_text": "Side split with or without help, with trunk to the side at the horizontal",
+"subtable": "",
+"cell_bbox": [
+428.0,
+138.0,
+530.4,
+194.7
+]
+},
+{
+"code": "2.806",
+"group": "balance",
+"page": 89,
+"column_value": 0.6,
+"code_suffix_value": 0.6,
+"row": 8,
+"row_text": "Side split with or without help, with trunk to the side at the horizontal",
+"subtable": "",
+"cell_bbox": [
+624.5,
+138.0,
+726.9,
+194.7
+]
+},
+{
+"code": "2.902",
+"group": "balance",
+"page": 89,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 9,
+"row_text": "Arabesque: Free leg horizontal backward, also with trunk forward at the horizontal, also with back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+217.5,
+194.7,
+319.9,
+259.6
+]
+},
+{
+"code": "2.903",
+"group": "balance",
+"page": 89,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 9,
+"row_text": "Arabesque: Free leg horizontal backward, also with trunk forward at the horizontal, also with back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+321.8,
+194.7,
+424.2,
+259.6
+]
+},
+{
+"code": "2.904",
+"group": "balance",
+"page": 89,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 9,
+"row_text": "Arabesque: Free leg horizontal backward, also with trunk forward at the horizontal, also with back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+428.0,
+194.7,
+530.4,
+259.6
+]
+},
+{
+"code": "2.1003",
+"group": "balance",
+"page": 89,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 10,
+"row_text": "Back split with help, also foot above head without help",
+"subtable": "",
+"cell_bbox": [
+321.8,
+259.6,
+424.2,
+312.5
+]
+},
+{
+"code": "2.1005",
+"group": "balance",
+"page": 89,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 10,
+"row_text": "Back split with help, also foot above head without help",
+"subtable": "",
+"cell_bbox": [
+529.1,
+259.6,
+631.5,
+312.5
+]
+},
+{
+"code": "2.1104",
+"group": "balance",
+"page": 89,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 11,
+"row_text": "Back split with or without help, trunk forward at the horizontal or below, or with ring without help",
+"subtable": "",
+"cell_bbox": [
+428.0,
+312.5,
+530.4,
+443.0
+]
+},
+{
+"code": "2.1106",
+"group": "balance",
+"page": 89,
+"column_value": 0.6,
+"code_suffix_value": 0.6,
+"row": 11,
+"row_text": "Back split with or without help, trunk forward at the horizontal or below, or with ring without help",
+"subtable": "",
+"cell_bbox": [
+624.5,
+312.5,
+726.9,
+443.0
+]
+},
+{
+"code": "2.1202",
+"group": "balance",
+"page": 89,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 12,
+"row_text": "Attitude, also ring with help/with the leg on the shoulder, also ring without help/attitude with back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+217.5,
+443.0,
+319.9,
+535.7
+]
+},
+{
+"code": "2.1203",
+"group": "balance",
+"page": 89,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 12,
+"row_text": "Attitude, also ring with help/with the leg on the shoulder, also ring without help/attitude with back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+321.8,
+443.0,
+424.2,
+535.7
+]
+},
+{
+"code": "2.1204",
+"group": "balance",
+"page": 89,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 12,
+"row_text": "Attitude, also ring with help/with the leg on the shoulder, also ring without help/attitude with back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+428.0,
+443.0,
+530.4,
+535.7
+]
+},
+{
+"code": "2.1301",
+"group": "balance",
+"page": 90,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 13,
+"row_text": "“Cossack”: Free leg forward or side (horizontal position)",
+"subtable": "",
+"cell_bbox": [
+115.2,
+83.5,
+217.5,
+123.9
+]
+},
+{
+"code": "2.1402",
+"group": "balance",
+"page": 90,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 14,
+"row_text": "“Cossack”: Free leg forward, foot higher than head, with or without help",
+"subtable": "",
+"cell_bbox": [
+217.5,
+123.9,
+319.9,
+176.9
+]
+},
+{
+"code": "2.1403",
+"group": "balance",
+"page": 90,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 14,
+"row_text": "“Cossack”: Free leg forward, foot higher than head, with or without help",
+"subtable": "",
+"cell_bbox": [
+321.8,
+123.9,
+424.2,
+176.9
+]
+},
+{
+"code": "2.1501",
+"group": "balance",
+"page": 90,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 15,
+"row_text": "Lying on the floor with the trunk lifted. Kabaeva: On the chest with or without help",
+"subtable": "",
+"cell_bbox": [
+115.2,
+176.9,
+217.5,
+238.3
+]
+},
+{
+"code": "2.1503",
+"group": "balance",
+"page": 90,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 15,
+"row_text": "Lying on the floor with the trunk lifted. Kabaeva: On the chest with or without help",
+"subtable": "",
+"cell_bbox": [
+321.8,
+176.9,
+424.2,
+238.3
+]
+},
+{
+"code": "2.1504",
+"group": "balance",
+"page": 90,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 15,
+"row_text": "Lying on the floor with the trunk lifted. Kabaeva: On the chest with or without help",
+"subtable": "",
+"cell_bbox": [
+428.0,
+176.9,
+530.4,
+238.3
+]
+},
+{
+"code": "2.1604",
+"group": "balance",
+"page": 90,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 16,
+"row_text": "Passing from lying on the floor with the trunk lifted to the chest",
+"subtable": "",
+"cell_bbox": [
+428.0,
+238.3,
+530.4,
+279.4
+]
+},
+{
+"code": "2.1703",
+"group": "balance",
+"page": 90,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 17,
+"row_text": "Dynamic balance from kneeling to standing, over the toes, with or without back bend",
+"subtable": "",
+"cell_bbox": [
+321.8,
+279.4,
+424.2,
+339.9
+]
+},
+{
+"code": "2.1803",
+"group": "balance",
+"page": 90,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 18,
+"row_text": "Fouetté consisting of min. 3 same or different shapes (Evaluated as 1 DB)",
+"subtable": "",
+"cell_bbox": [
+321.8,
+339.9,
+424.2,
+400.7
+]
+},
+{
+"code": "2.1805",
+"group": "balance",
+"page": 90,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 18,
+"row_text": "Fouetté consisting of min. 3 same or different shapes (Evaluated as 1 DB)",
+"subtable": "",
+"cell_bbox": [
+529.1,
+339.9,
+631.5,
+400.7
+]
+},
+{
+"code": "2.1904",
+"group": "balance",
+"page": 90,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 19,
+"row_text": "Utyascheva: 2 or 3 positions: From back split with help to front split with back bend of the trunk on the other foot, eventually also back to the initial position. Or opposite order. Eventually with 180° rotation or more, in any position(s).",
+"subtable": "",
+"cell_bbox": [
+428.0,
+400.7,
+530.4,
+492.7
+]
+},
+{
+"code": "3.101",
+"group": "rotation",
+"page": 98,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 1,
+"row_text": "Passé forward or side (horizontal position)",
+"subtable": "ROTATION DIFFICULTIES ( ) Rotations on 1 leg, normally on the toes on relevé",
+"cell_bbox": [
+113.7,
+127.2,
+213.0,
+193.8
+]
+},
+{
+"code": "3.203",
+"group": "rotation",
+"page": 98,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 2,
+"row_text": "Spiral turn (“Tonneau”) on 1 leg",
+"subtable": "ROTATION DIFFICULTIES ( ) Rotations on 1 leg, normally on the toes on relevé",
+"cell_bbox": [
+314.1,
+193.8,
+413.5,
+246.8
+]
+},
+{
+"code": "3.301",
+"group": "rotation",
+"page": 98,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 3,
+"row_text": "Free leg forward, straight at the horizontal, or bent 30° at the horizontal or higher",
+"subtable": "ROTATION DIFFICULTIES ( ) Rotations on 1 leg, normally on the toes on relevé",
+"cell_bbox": [
+113.7,
+246.8,
+213.0,
+296.7
+]
+},
+{
+"code": "3.303",
+"group": "rotation",
+"page": 98,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 3,
+"row_text": "Free leg forward, straight at the horizontal, or bent 30° at the horizontal or higher",
+"subtable": "ROTATION DIFFICULTIES ( ) Rotations on 1 leg, normally on the toes on relevé",
+"cell_bbox": [
+314.1,
+246.8,
+413.5,
+296.7
+]
+},
+{
+"code": "3.403",
+"group": "rotation",
+"page": 98,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 4,
+"row_text": "Front split with or without help",
+"subtable": "ROTATION DIFFICULTIES ( ) Rotations on 1 leg, normally on the toes on relevé",
+"cell_bbox": [
+314.1,
+296.7,
+413.5,
+363.4
+]
+},
+{
+"code": "3.405",
+"group": "rotation",
+"page": 98,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 4,
+"row_text": "Front split with or without help",
+"subtable": "ROTATION DIFFICULTIES ( ) Rotations on 1 leg, normally on the toes on relevé",
+"cell_bbox": [
+515.2,
+296.7,
+614.6,
+363.4
+]
+},
+{
+"code": "3.505",
+"group": "rotation",
+"page": 98,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 5,
+"row_text": "Elkatib: Front split with trunk backward at the horizontal (180°)",
+"subtable": "ROTATION DIFFICULTIES ( ) Rotations on 1 leg, normally on the toes on relevé",
+"cell_bbox": [
+515.2,
+363.4,
+614.6,
+426.9
+]
+},
+{
+"code": "3.603",
+"group": "rotation",
+"page": 98,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 6,
+"row_text": "Free leg horizontal to the side, also with trunk to the side at the horizontal",
+"subtable": "ROTATION DIFFICULTIES ( ) Rotations on 1 leg, normally on the toes on relevé",
+"cell_bbox": [
+314.1,
+426.9,
+413.5,
+519.6
+]
+},
+{
+"code": "3.604",
+"group": "rotation",
+"page": 98,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 6,
+"row_text": "Free leg horizontal to the side, also with trunk to the side at the horizontal",
+"subtable": "ROTATION DIFFICULTIES ( ) Rotations on 1 leg, normally on the toes on relevé",
+"cell_bbox": [
+416.6,
+426.9,
+515.9,
+519.6
+]
+},
+{
+"code": "3.703",
+"group": "rotation",
+"page": 99,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 7,
+"row_text": "Side split with or without help",
+"subtable": "",
+"cell_bbox": [
+314.2,
+83.6,
+414.4,
+158.1
+]
+},
+{
+"code": "3.705",
+"group": "rotation",
+"page": 99,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 7,
+"row_text": "Side split with or without help",
+"subtable": "",
+"cell_bbox": [
+519.4,
+83.6,
+619.6,
+158.1
+]
+},
+{
+"code": "3.804",
+"group": "rotation",
+"page": 99,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 8,
+"row_text": "Side split with or without help, with trunk to the side at the horizontal (180°), also Raffaeli with free leg bent (180°)",
+"subtable": "",
+"cell_bbox": [
+418.6,
+158.1,
+518.8,
+260.7
+]
+},
+{
+"code": "3.805",
+"group": "rotation",
+"page": 99,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 8,
+"row_text": "Side split with or without help, with trunk to the side at the horizontal (180°), also Raffaeli with free leg bent (180°)",
+"subtable": "",
+"cell_bbox": [
+519.4,
+158.1,
+619.6,
+260.7
+]
+},
+{
+"code": "3.903",
+"group": "rotation",
+"page": 99,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 9,
+"row_text": "Arabesque: Free leg horizontal backward, also with trunk forward at the horizontal, also with back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+314.2,
+260.7,
+414.4,
+325.6
+]
+},
+{
+"code": "3.904",
+"group": "rotation",
+"page": 99,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 9,
+"row_text": "Arabesque: Free leg horizontal backward, also with trunk forward at the horizontal, also with back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+418.6,
+260.7,
+518.8,
+325.6
+]
+},
+{
+"code": "3.905",
+"group": "rotation",
+"page": 99,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 9,
+"row_text": "Arabesque: Free leg horizontal backward, also with trunk forward at the horizontal, also with back bend of the trunk",
+"subtable": "",
+"cell_bbox": [
+519.4,
+260.7,
+619.6,
+325.6
+]
+},
+{
+"code": "3.1003",
+"group": "rotation",
+"page": 99,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 10,
+"row_text": "Back split with help, also foot above head without help",
+"subtable": "",
+"cell_bbox": [
+314.2,
+325.6,
+414.4,
+379.5
+]
+},
+{
+"code": "3.1005",
+"group": "rotation",
+"page": 99,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 10,
+"row_text": "Back split with help, also foot above head without help",
+"subtable": "",
+"cell_bbox": [
+519.4,
+325.6,
+619.6,
+379.5
+]
+},
+{
+"code": "3.1104",
+"group": "rotation",
+"page": 99,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 11,
+"row_text": "Back split with help: Trunk forward at the horizontal Back split without help: Trunk forward at the horizontal, below horizontal, or with ring (Sakura): Executed on relevé, on flat foot, or combining relevé/flat foot. +0.10 p. for each additional rotation",
+"subtable": "",
+"cell_bbox": [
+418.6,
+379.5,
+518.8,
+471.7
+]
+},
+{
+"code": "3.1105",
+"group": "rotation",
+"page": 99,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 11,
+"row_text": "Back split with help: Trunk forward at the horizontal Back split without help: Trunk forward at the horizontal, below horizontal, or with ring (Sakura): Executed on relevé, on flat foot, or combining relevé/flat foot. +0.10 p. for each additional rotation",
+"subtable": "",
+"cell_bbox": [
+519.4,
+379.5,
+619.6,
+471.5
+]
+},
+{
+"code": "3.1203",
+"group": "rotation",
+"page": 100,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 12,
+"row_text": "Attitude, also ring without help/attitude with back bend",
+"subtable": "",
+"cell_bbox": [
+314.2,
+83.6,
+414.4,
+217.1
+]
+},
+{
+"code": "3.1205",
+"group": "rotation",
+"page": 100,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 12,
+"row_text": "Attitude, also ring without help/attitude with back bend",
+"subtable": "",
+"cell_bbox": [
+519.4,
+83.6,
+619.6,
+217.1
+]
+},
+{
+"code": "3.1303",
+"group": "rotation",
+"page": 100,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 13,
+"row_text": "Ring with help/with the leg on the shoulder",
+"subtable": "",
+"cell_bbox": [
+314.2,
+217.1,
+414.4,
+349.5
+]
+},
+{
+"code": "3.1405",
+"group": "rotation",
+"page": 100,
+"column_value": 0.5,
+"code_suffix_value": 0.5,
+"row": 14,
+"row_text": "Front split, trunk backward below horizontal, from standing or seated position (180°): With free leg straight (“Kabaeva”) or bent 30° (“Kramarenko”)",
+"subtable": "",
+"cell_bbox": [
+519.4,
+349.5,
+619.6,
+441.5
+]
+},
+{
+"code": "3.1501",
+"group": "rotation",
+"page": 101,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 15,
+"row_text": "“Cossack”: Free leg forward or side (horizontal position)",
+"subtable": "",
+"cell_bbox": [
+113.2,
+83.6,
+213.4,
+138.0
+]
+},
+{
+"code": "3.1601",
+"group": "rotation",
+"page": 101,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 16,
+"row_text": "Fouetté: Passé, or with straight leg at the horizontal forward or to the side",
+"subtable": "",
+"cell_bbox": [
+113.2,
+138.0,
+213.4,
+192.7
+]
+},
+{
+"code": "3.1602",
+"group": "rotation",
+"page": 101,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 16,
+"row_text": "Fouetté: Passé, or with straight leg at the horizontal forward or to the side",
+"subtable": "",
+"cell_bbox": [
+213.4,
+138.0,
+313.6,
+192.7
+]
+},
+{
+"code": "3.1704",
+"group": "rotation",
+"page": 101,
+"column_value": 0.4,
+"code_suffix_value": 0.4,
+"row": 17,
+"row_text": "Illusion backward: Trunk bent backward at horizontal or below, legs passing through split position",
+"subtable": "",
+"cell_bbox": [
+418.6,
+192.7,
+518.8,
+263.4
+]
+},
+{
+"code": "3.1801",
+"group": "rotation",
+"page": 101,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 18,
+"row_text": "Ralenkova: Rotation on the back",
+"subtable": "",
+"cell_bbox": [
+113.2,
+263.4,
+213.4,
+307.0
+]
+},
+{
+"code": "3.1902",
+"group": "rotation",
+"page": 101,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 19,
+"row_text": "Rotation on the stomach, legs close to ring",
+"subtable": "",
+"cell_bbox": [
+213.4,
+307.0,
+313.6,
+361.1
+]
+},
+{
+"code": "3.2003",
+"group": "rotation",
+"page": 101,
+"column_value": 0.3,
+"code_suffix_value": 0.3,
+"row": 20,
+"row_text": "Rotation on the stomach/chest, legs in stag position with help (Ashram) (180°) or in split position without help (Kanaeva) (180°)",
+"subtable": "",
+"cell_bbox": [
+314.2,
+361.1,
+414.4,
+432.5
+]
+},
+{
+"code": "3.2101",
+"group": "rotation",
+"page": 101,
+"column_value": 0.1,
+"code_suffix_value": 0.1,
+"row": 21,
+"row_text": "Rotation in split with help, trunk bent forward (No extra value for additional rotations)",
+"subtable": "",
+"cell_bbox": [
+113.2,
+432.5,
+213.4,
+480.2
+]
+},
+{
+"code": "3.2202",
+"group": "rotation",
+"page": 101,
+"column_value": 0.2,
+"code_suffix_value": 0.2,
+"row": 22,
+"row_text": "Rotation in split with help, trunk bent backward (No extra value for additional rotations)",
+"subtable": "",
+"cell_bbox": [
+213.4,
+480.2,
+313.6,
+572.1
+]
+}
+]
