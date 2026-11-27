@@ -209,6 +209,7 @@ export interface ContentBundle {
   flashcards: Flashcard[];
   glossary: { term: string; en: string; fr: string; ref?: string }[];
   scenarios: Scenario[];
+  daBases?: { apparatus: string; name: string; en: string; value: number; page: number; pid: string }[];
 }
 
 /** Judging simulation scenario (fictional routine; values computed by the engine from official data). */

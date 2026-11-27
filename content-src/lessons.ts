@@ -1,4 +1,7 @@
 import type { Lesson } from '../src/domain/types';
+import { daBases, type DaBase } from './da-bases';
+
+const daRows = (a: DaBase['apparatus']) => daBases.filter((b) => b.apparatus === a).sort((x, y) => y.value - x.value).map((b) => [b.name, `${b.value.toFixed(2)} p.`]);
 
 export const lessons: Lesson[] = [
   {
@@ -271,6 +274,95 @@ export const lessons: Lesson[] = [
       { kind: 'mistakes', items: ['Faire 2 R identiques : le 2e n’est pas valide.', 'Mettre une DB au lancer ET une à la reprise : R non valide (sauf série de sauts tournants).'] },
       { kind: 'quiz', questionIds: ['q-r-005', 'q-r-006'] },
       { kind: 'summary', items: ['Groupe vertical 1 : 2 R ; les autres : 1 R.', 'DB ≥ 0.20 p. : 1 fois par R, au lancer ou à la reprise.', 'Sauts tournants : lancer au 1er, reprise au 3e, +0.20 p.'] },
+    ],
+  },
+
+  {
+    id: 'L-DA-01', module: 'da', submodule: 'bases', level: 1, minutes: 8,
+    title: 'Construire une DA : base + critères', ruleIds: ['DA-DEF-01', 'DA-VAL-01', 'DA-CRIT-01'],
+    blocks: [
+      { kind: 'objective', text: 'Savoir ce qui transforme un maniement d’engin en DA, et combien elle vaut.' },
+      { kind: 'analogy', text: 'La base, c’est la recette ; les critères, ce sont les contraintes du concours (« les yeux bandés », « sans les mains »). Une recette seule ne gagne rien ; avec 2 contraintes réussies, elle rapporte des points.' },
+      { kind: 'table', caption: 'Les 2 façons de faire une DA (#5.1.3)', headers: ['Formule', 'Valeur'], rows: [['1 base + au moins 2 critères', 'valeur de la base'], ['Reprise d’un grand lancer + 2e base + au moins 1 critère pendant les deux', 'base la plus haute + 0.10 p.']] },
+      { kind: 'table', caption: 'Les 7 critères (#5.4.3)', headers: ['Critère', 'En bref'], rows: [['Hors du champ visuel', 'le bras ou la jambe qui travaille est derrière, hors de la vue'], ['Sans l’aide des mains', 'l’engin fait un mouvement autonome sans les mains'], ['Sous la ou les jambes', 'au moins la main qui travaille passe sous la jambe'], ['Position au sol', 'ventre, poitrine, dos, nuque ou sur le côté, du début à la fin'], ['Onde totale (W)', 'contraction puis décontraction de la tête aux pieds (ou l’inverse)'], ['Difficulté corporelle', 'pendant une DB valide de 0.10 p. ou plus, 1 DA par DB'], ['Rotation', 'au moins 360°, pas pendant une DB avec rotation']] },
+      { kind: 'example', good: true, text: 'Grand roulé du ballon (0.30 p.) hors du champ visuel, pendant une DB : DA = 0.30 p.' },
+      { kind: 'example', good: true, text: 'Reprise d’un grand lancer (0.30 p.) directement en grand roulé (0.30 p.), sans les mains pendant les deux : DA = 0.30 + 0.10 = 0.40 p.' },
+      { kind: 'mistakes', items: ['Compter un critère marqué « N/A » pour cette base dans le tableau de l’engin : il ne compte pas.', 'Penser qu’un engin qui part en arrière suffit pour « hors du champ visuel » : c’est le bras qui lance qui doit être dans la zone.', 'Compter le critère « rotation » pendant un pivot : impossible, la DB a déjà une rotation.'] },
+      { kind: 'quiz', questionIds: ['q-da-001', 'q-da-002', 'q-da-003'] },
+      { kind: 'summary', items: ['1 base + 2 critères = valeur de la base.', 'Reprise de grand lancer + base + 1 critère = plus haute + 0.10.', '7 critères, attention aux N/A.'] },
+    ],
+  },
+  {
+    id: 'L-DA-02', module: 'da', submodule: 'bases', level: 3, minutes: 9,
+    title: 'Pourquoi ma DA ne compte pas ?', ruleIds: ['DA-REQ-01', 'DA-COMB-01', 'DA-EVAL-01', 'DA-R-01', 'DA-INV-01'],
+    blocks: [
+      { kind: 'objective', text: 'Repérer les pièges qui annulent une DA, pour construire un exercice sans perte.' },
+      { kind: 'table', caption: 'Les limites (#5.2, #5.4.6-5.4.7)', headers: ['Limite', 'Au-delà'], rows: [['15 DA évaluées, dans l’ordre', 'pas évaluées, sans pénalité'], ['3 DA consécutives au sol', 'tentative non valide + pénalité des juges DA'], ['3 pré-acrobatiques (groupes différents) comme critère « rotation »', 'tentative non valide, sans pénalité']] },
+      { kind: 'tree', caption: '2 bases à la suite', root: { q: 'Y a-t-il un arrêt net entre les 2 bases ?', yes: { result: '2 DA possibles (chacune avec ses critères)', tone: 'ok' }, no: { q: 'La 1re base est-elle la reprise d’un grand lancer ?', yes: { result: '1 DA à 2 bases si au moins 1 critère pendant les deux : plus haute + 0.10', tone: 'ok' }, no: { q: 'Une des bases a-t-elle 2 critères ?', yes: { result: 'Cette base compte (si les deux : la plus haute)', tone: 'warn' }, no: { result: 'Pas de DA', tone: 'bad' } } } } },
+      { kind: 'official', paragraphId: 'I.B.5.7' },
+      { kind: 'mistakes', items: ['Refaire exactement la même DA : la 2e est une tentative non valide.', 'Mettre une DA sur une DB déjà faite plus tôt : pas de DA.', 'Faire 1 critère au lancer et 1 à la reprise d’une base à 2 actions : les 2 critères doivent être dans la même action.', 'Grand lancer avec un tour complet sous le vol : c’est un R, jamais une DA.'] },
+      { kind: 'quiz', questionIds: ['q-da-004', 'q-da-005', 'q-da-006'] },
+      { kind: 'summary', items: ['15 DA, 3 au sol d’affilée, 3 pré-acrobatiques.', 'Pas de répétition identique.', 'Arrêt net = 2 DA ; sinon, une seule base compte.'] },
+    ],
+  },
+  {
+    id: 'L-DA-CERCEAU', module: 'da', submodule: 'cerceau', level: 2, minutes: 6,
+    title: 'Les bases de DA : cerceau', ruleIds: ['DA-DEF-01', 'DA-VAL-01', 'DA-HOOP-01'],
+    blocks: [
+      { kind: 'objective', text: 'Connaître les bases de DA du cerceau et leur valeur.' },
+      { kind: 'table', caption: 'Bases et valeurs (tableau #5.8, p. 65)', headers: ['Base', 'Valeur'], rows: daRows('cerceau') },
+      { kind: 'figure', page: 65, caption: 'Tableau officiel : les critères possibles (v) ou non disponibles (N/A) pour chaque base' },
+      { kind: 'text', text: 'Rappel : la DA vaut la valeur de sa base si 2 critères disponibles sont réussis pendant cette base.', origin: 'pedagogical' },
+      { kind: 'quiz', questionIds: ['q-da-h1'] },
+      { kind: 'summary', items: ['Les bases les plus hautes valent 0.30 p.', 'Les autres valent 0.20 p.', 'Vérifie les N/A dans le tableau officiel.'] },
+    ],
+  },
+  {
+    id: 'L-DA-BALLON', module: 'da', submodule: 'ballon', level: 2, minutes: 6,
+    title: 'Les bases de DA : ballon', ruleIds: ['DA-DEF-01', 'DA-VAL-01', 'DA-BALL-01'],
+    blocks: [
+      { kind: 'objective', text: 'Connaître les bases de DA du ballon et leur valeur.' },
+      { kind: 'table', caption: 'Bases et valeurs (tableau #5.9, p. 66)', headers: ['Base', 'Valeur'], rows: daRows('ballon') },
+      { kind: 'figure', page: 66, caption: 'Tableau officiel : les critères possibles (v) ou non disponibles (N/A) pour chaque base' },
+      { kind: 'text', text: 'Rappel : la DA vaut la valeur de sa base si 2 critères disponibles sont réussis pendant cette base.', origin: 'pedagogical' },
+      { kind: 'quiz', questionIds: ['q-da-b1'] },
+      { kind: 'summary', items: ['Les bases les plus hautes valent 0.30 p.', 'Les autres valent 0.20 p.', 'Vérifie les N/A dans le tableau officiel.'] },
+    ],
+  },
+  {
+    id: 'L-DA-MASSUES', module: 'da', submodule: 'massues', level: 2, minutes: 6,
+    title: 'Les bases de DA : massues', ruleIds: ['DA-DEF-01', 'DA-VAL-01', 'DA-CLUBS-01'],
+    blocks: [
+      { kind: 'objective', text: 'Connaître les bases de DA des massues et leur valeur.' },
+      { kind: 'table', caption: 'Bases et valeurs (tableau #5.10, p. 67)', headers: ['Base', 'Valeur'], rows: daRows('massues') },
+      { kind: 'figure', page: 67, caption: 'Tableau officiel : les critères possibles (v) ou non disponibles (N/A) pour chaque base' },
+      { kind: 'text', text: 'Rappel : la DA vaut la valeur de sa base si 2 critères disponibles sont réussis pendant cette base.', origin: 'pedagogical' },
+      { kind: 'quiz', questionIds: ['q-da-m1'] },
+      { kind: 'summary', items: ['Les bases les plus hautes valent 0.30 p.', 'Les autres valent 0.20 p.', 'Vérifie les N/A dans le tableau officiel.'] },
+    ],
+  },
+  {
+    id: 'L-DA-RUBAN', module: 'da', submodule: 'ruban', level: 2, minutes: 6,
+    title: 'Les bases de DA : ruban', ruleIds: ['DA-DEF-01', 'DA-VAL-01', 'DA-RIBBON-01'],
+    blocks: [
+      { kind: 'objective', text: 'Connaître les bases de DA du ruban et leur valeur.' },
+      { kind: 'table', caption: 'Bases et valeurs (tableau #5.11, p. 69)', headers: ['Base', 'Valeur'], rows: daRows('ruban') },
+      { kind: 'figure', page: 69, caption: 'Tableau officiel : les critères possibles (v) ou non disponibles (N/A) pour chaque base' },
+      { kind: 'text', text: 'Rappel : la DA vaut la valeur de sa base si 2 critères disponibles sont réussis pendant cette base.', origin: 'pedagogical' },
+      { kind: 'quiz', questionIds: ['q-da-r1'] },
+      { kind: 'summary', items: ['Les bases les plus hautes valent 0.30 p. (0.40 p. pour le boomerang en l’air)', 'Les autres valent 0.20 p.', 'Vérifie les N/A dans le tableau officiel.'] },
+    ],
+  },
+  {
+    id: 'L-DA-CORDE', module: 'da', submodule: 'corde', level: 2, minutes: 6,
+    title: 'Les bases de DA : corde (juniors)', ruleIds: ['DA-DEF-01', 'DA-VAL-01', 'DA-ROPE-01'],
+    blocks: [
+      { kind: 'objective', text: 'Connaître les bases de DA de la corde et leur valeur.' },
+      { kind: 'table', caption: 'Bases et valeurs (annexe juniors #7.3, p. 131)', headers: ['Base', 'Valeur'], rows: daRows('corde') },
+      { kind: 'figure', page: 131, caption: 'Tableau officiel : les critères possibles (v) ou non disponibles (N/A) pour chaque base' },
+      { kind: 'text', text: 'Rappel : la DA vaut la valeur de sa base si 2 critères disponibles sont réussis pendant cette base.', origin: 'pedagogical' },
+      { kind: 'quiz', questionIds: ['q-da-c1'] },
+      { kind: 'summary', items: ['Les bases les plus hautes valent 0.30 p.', 'Les autres valent 0.20 p.', 'Vérifie les N/A dans le tableau officiel.'] },
     ],
   },
 ];

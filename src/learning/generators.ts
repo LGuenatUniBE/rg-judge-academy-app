@@ -121,6 +121,20 @@ const compare: Gen = (c, seed) => {
     explanation: `${a.code} = ${f2(a.value)} p. ; ${b.code} = ${f2(b.value)} p. Même ligne mais cases différentes : ce sont 2 DB différentes (#2.4.1).` };
 };
 
+
+/** Value of a DA base for a given apparatus (tables #5.8-5.11, annex #7.3). */
+const APP_FR: Record<string, string> = { cerceau: 'Cerceau', ballon: 'Ballon', massues: 'Massues', ruban: 'Ruban', corde: 'Corde (juniors)' };
+const daValue: Gen = (c, seed) => {
+  const bases = c.daBases ?? [];
+  if (!bases.length) return null;
+  const r = rng(seed);
+  const b = pick(r, bases);
+  const choices = [0.2, 0.3, 0.4].map((v) => ({ id: f2(v), text: `${f2(v)} p.` }));
+  return { id: `g-daval-${b.apparatus}-${bases.indexOf(b)}`, type: 'single', module: 'da', submodule: b.apparatus, level: 2, skill: 'theory', ruleIds: ['DA-VAL-01'], generated: true, origin: 'official',
+    prompt: `${APP_FR[b.apparatus]} : combien vaut la base de DA « ${b.name} » ?`, choices, answer: [f2(b.value)],
+    explanation: `${b.name} : ${f2(b.value)} p. (tableau des DA, p. ${b.page}). Avec 2 critères disponibles réussis, la DA vaut la valeur de sa base.` };
+};
+
 export const generators: Record<string, { gen: Gen; module: string; skill: string }> = {
   dbValue: { gen: dbValue, module: 'db', skill: 'calc' },
   dbFigure: { gen: dbFigure, module: 'db', skill: 'visual' },
@@ -129,6 +143,7 @@ export const generators: Record<string, { gen: Gen; module: string; skill: strin
   time: { gen: time, module: 'fondamentaux', skill: 'calc' },
   final: { gen: final, module: 'fondamentaux', skill: 'calc' },
   compare: { gen: compare, module: 'db', skill: 'theory' },
+  daValue: { gen: daValue, module: 'da', skill: 'theory' },
 };
 
 export function generate(c: ContentBundle, name: keyof typeof generators | string, seed: number) {

@@ -8,6 +8,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { modules } from '../content-src/modules';
+import { daBases } from '../content-src/da-bases';
 import { rules } from '../content-src/rules';
 import { lessons } from '../content-src/lessons';
 import { questions } from '../content-src/questions';
@@ -94,7 +95,7 @@ const pageOf = new Map(paragraphs.map((p) => [p.id, p.page]));
 const out = {
   meta, modules,
   rules: rules.map((r) => ({ ...r, pages: [...new Set(r.paragraphIds.map((p) => pageOf.get(p)))] })),
-  paragraphs, db, lessons, questions, flashcards, glossary, scenarios,
+  paragraphs, db, lessons, questions, flashcards, glossary, scenarios, daBases,
 };
 const json = JSON.stringify(out);
 meta.contentVersion = createHash('sha256').update(json).digest('hex').slice(0, 12);
