@@ -242,4 +242,35 @@ export const lessons: Lesson[] = [
       { kind: 'summary', items: ['Série : chaque pivot compte.', 'Fouetté : 1 DB, 10 formes au maximum.', 'Illusion : 360°, tronc à l’horizontale ou plus bas.'] },
     ],
   },
+
+  {
+    id: 'L-R-01', module: 'db', submodule: 'r', level: 2, minutes: 9,
+    title: 'Le R : lancer, tourner, rattraper', ruleIds: ['R-DEF-01', 'R-VAL-01', 'R-ADD-01', 'R-INV-01'],
+    blocks: [
+      { kind: 'objective', text: 'Reconnaître un R valide et calculer sa valeur de base et ses critères.' },
+      { kind: 'analogy', text: 'Un R, c’est une phrase en 3 mots obligatoires : « lance, tourne-tourne, rattrape ». S’il manque un mot, la phrase ne veut plus rien dire : pas de R.' },
+      { kind: 'table', caption: 'Les 3 composantes (#4.1.2)', headers: ['Composante', 'Exigence'], rows: [['Grand lancer', 'plus de 2 fois la taille de la gymnaste, avant ou pendant la 1re rotation'], ['2 rotations de base', 'complètes (360°), sous le vol, sans pas entre elles'], ['Reprise', 'en vol (pas après un rebond au sol), pendant ou après la dernière rotation']] },
+      { kind: 'table', caption: 'Valeur (#4.2 et #4.8-4.10)', headers: ['Élément', 'Valeur'], rows: [['Base : 2 rotations', '0.20 p.'], ['Chaque rotation complète en plus', '+0.10 p.'], ['Changement d’axe ou de niveau (un seul des deux)', '+0.10 p.'], ['Série S (3 pré-acrobatiques identiques sous le vol, ou 3 sauts tournants)', '+0.20 p.'], ['Hors du champ visuel, sans les mains (au lancer, à la reprise)', '+0.10 p. chaque fois'], ['Critère spécifique à l’engin', '+0.10 p. chaque fois']] },
+      { kind: 'example', good: true, text: 'Grand lancer, 3 chaînés sous le vol, reprise : R3 = 0.30 p. (pas une série S : les chaînés ne sont pas des pré-acrobatiques).' },
+      { kind: 'example', good: true, text: 'Grand lancer, 3 roulades avant identiques sous le vol, reprise : R3 + S = 0.50 p.' },
+      { kind: 'example', good: false, text: 'Grand lancer, 1re rotation, 2 pas, 2e rotation, reprise : non valide (interruption entre les rotations de base) et 0.10 p. en Exécution pour la trajectoire imprécise.' },
+      { kind: 'official', paragraphId: 'I.B.4.11' },
+      { kind: 'mistakes', items: ['Compter une rotation finie avant le lancer : elle ne compte pas.', 'Compter une rotation commencée après la reprise : elle ne compte pas.', 'Penser que des pas après les 2 rotations de base annulent le R : les rotations suivantes comptent, l’Exécution pénalise la trajectoire.', 'Croire qu’un 5e R est pénalisé : il n’est simplement pas évalué.'] },
+      { kind: 'quiz', questionIds: ['q-r-001', 'q-r-002', 'q-r-003', 'q-r-004'] },
+      { kind: 'summary', items: ['Lancer haut + 2 rotations sous le vol + reprise en vol.', 'Base 0.20 p., +0.10 par rotation et par critère.', 'Maximum 4 R, dans l’ordre.'] },
+    ],
+  },
+  {
+    id: 'L-R-02', module: 'db', submodule: 'r', level: 4, minutes: 8,
+    title: 'R avancé : DB dans le R, répétitions, sauts tournants', ruleIds: ['R-REQ-01', 'R-DB-01', 'R-TL-01'],
+    blocks: [
+      { kind: 'objective', text: 'Savoir quelles rotations utiliser, combien de fois, et comment intégrer une DB dans un R.' },
+      { kind: 'table', caption: 'Répéter un type de rotation (#4.4)', headers: ['Type de rotation', 'Dans combien de R ?'], rows: [['Rotations verticales, groupe 1 (debout)', '2 R'], ['Tout autre type (pré-acrobatiques, autres groupes verticaux…)', '1 R']] },
+      { kind: 'table', caption: 'DB dans un R (#4.4.5)', headers: ['Situation', 'Résultat'], rows: [['DB 360° ou plus, 0.20 p. ou plus, au lancer ou à la reprise', '1 rotation, 1 fois par R'], ['DB 0.10 p. avec rotation', 'compte comme rotation verticale, pas comme DB'], ['DB sans rotation ou définie à 180°', 'R non valide'], ['DB à 0.20 p. ou plus sous le vol', 'R non valide (sauf série de sauts tournants)'], ['DB ratée, ou DB à 0.20 p. ou plus déjà faite', 'ne compte pas comme rotation']] },
+      { kind: 'official', paragraphId: 'I.B.4.7.1' },
+      { kind: 'mistakes', items: ['Faire 2 R identiques : le 2e n’est pas valide.', 'Mettre une DB au lancer ET une à la reprise : R non valide (sauf série de sauts tournants).'] },
+      { kind: 'quiz', questionIds: ['q-r-005', 'q-r-006'] },
+      { kind: 'summary', items: ['Groupe vertical 1 : 2 R ; les autres : 1 R.', 'DB ≥ 0.20 p. : 1 fois par R, au lancer ou à la reprise.', 'Sauts tournants : lancer au 1er, reprise au 3e, +0.20 p.'] },
+    ],
+  },
 ];
