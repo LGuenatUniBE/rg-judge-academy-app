@@ -24,7 +24,7 @@ export function Library() {
   const nq = norm(q.trim());
   const rules = useMemo(() => c.rules.filter((r) => (!mod || r.module === mod) && (!nq || norm(`${r.id} ${r.title} ${r.titleEn ?? ''} ${r.summary} ${(r.tags ?? []).join(' ')}`).includes(nq))), [c, mod, nq]);
   const paras = useMemo(() => c.paragraphs.filter((p) => (!part || p.part === part) && (!prefix || p.id === prefix || p.id.startsWith(prefix + '.')) && (!nq || norm(`${p.num} ${p.title ?? ''} ${texts?.get(p.id) ?? ''}`).includes(nq))).slice(0, 80), [c, part, prefix, nq, texts]);
-  const dbs = useMemo(() => c.db.filter((d) => (!group || d.group === group) && (!nq || norm(`${d.code} ${d.rowTextEn} ${d.variantFr ?? ''}`).includes(nq))), [c, group, nq]);
+  const dbs = useMemo(() => c.db.filter((d) => (!group || d.group === group) && (!nq || norm(`${d.code} ${d.rowTextEn} ${d.rowFr ?? ''} ${d.variantFr ?? ''}`).includes(nq))), [c, group, nq]);
   const glossary = c.glossary.filter((g) => !nq || norm(`${g.term} ${g.en} ${g.fr}`).includes(nq));
   return (
     <Page title="Bibliothèque" back="/" subtitle={`${c.rules.length} règles structurées · ${c.paragraphs.length} paragraphes officiels · ${c.db.length} DB`}>
@@ -62,7 +62,7 @@ export function Library() {
             {dbs.map((d) => (
               <Link key={d.code} to={`/bibliotheque/db/${d.code}`} className="db-chip">
                 <b>{d.code}</b><span>{d.value.toFixed(2)}</span>
-                <span className="tiny clamp2">{d.variantFr ?? d.rowTextEn}</span>
+                <span className="tiny clamp2">{d.variantFr ?? d.rowFr ?? d.rowTextEn}</span>
               </Link>
             ))}
           </div>
@@ -189,6 +189,7 @@ export function DbPage() {
     <Page title={`DB ${d.code}`} back subtitle={`${{ jump: 'Saut', balance: 'Équilibre', rotation: 'Rotation' }[d.group]} · ${d.value.toFixed(2)} p. · page ${d.page}`} actions={<FavButton id={d.code} type="db" />}>
       <OfficialFigure page={d.page} bbox={d.cellBbox} caption={`Case ${d.code}`} />
       <Card>
+        {d.rowFr && <p><b>Ligne du tableau :</b> {d.rowFr}</p>}
         <p><b>Ligne du tableau (officiel) :</b> <span lang="en">{d.rowTextEn}</span></p>
         <p><b>Valeur :</b> {d.value.toFixed(2)} (colonne du tableau officiel)</p>
         {d.variantFr && <p><OriginBadge o="pedagogical" /> {d.variantFr} {d.variantConfidence && d.variantConfidence !== 'high' && <span className="badge b-warn">description à vérifier ({d.variantConfidence === 'low' ? 'confiance faible' : 'confiance moyenne'})</span>}</p>}
@@ -196,7 +197,7 @@ export function DbPage() {
       </Card>
       {same.length > 0 && <Card><h4>Même ligne du tableau</h4><div className="db-grid">{same.map((x) => <Link key={x.code} to={`/bibliotheque/db/${x.code}`} className="db-chip"><b>{x.code}</b><span>{x.value.toFixed(2)}</span></Link>)}</div></Card>}
       <NoteBox id={`db:${d.code}`} />
-      <MakeCard base={{ module: 'db', submodule: d.group === 'jump' ? 'sauts' : d.group === 'balance' ? 'equilibres' : 'rotations', level: 2, ruleIds: [], front: `Valeur de la DB ${d.code} ?`, back: `${d.value.toFixed(2)} · ${d.variantFr ?? d.rowTextEn}`, figure: { code: d.code, page: d.page, bbox: d.cellBbox } }} />
+      <MakeCard base={{ module: 'db', submodule: d.group === 'jump' ? 'sauts' : d.group === 'balance' ? 'equilibres' : 'rotations', level: 2, ruleIds: [], front: `Valeur de la DB ${d.code} ?`, back: `${d.value.toFixed(2)} · ${d.variantFr ?? d.rowFr ?? d.rowTextEn}`, figure: { code: d.code, page: d.page, bbox: d.cellBbox } }} />
     </Page>
   );
 }

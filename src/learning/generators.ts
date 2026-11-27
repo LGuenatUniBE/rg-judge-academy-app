@@ -16,19 +16,22 @@ const f2 = (n: number) => n.toFixed(2);
 
 type Gen = (c: ContentBundle, seed: number) => Question | null;
 
-/** Value of a jump DB from its official row + described cell. Distractors = neighbouring values of the table. */
+/** Value of a DB (jump, balance or rotation) from its official row + figure. Distractors = neighbouring values. */
+const SUB = { jump: 'sauts', balance: 'equilibres', rotation: 'rotations' } as const;
+const TABLE = { jump: 'tableau des sauts', balance: 'tableau des équilibres', rotation: 'tableau des rotations' } as const;
 const dbValue: Gen = (c, seed) => {
   const r = rng(seed);
-  const jumps = c.db.filter((d) => d.group === 'jump' && d.variantConfidence === 'high');
-  const e = pick(r, jumps);
+  const pool = c.db.filter((d) => d.group !== 'jump' || d.variantConfidence === 'high');
+  const e = pick(r, pool);
   const values = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8];
-  const rowVals = c.db.filter((d) => d.group === 'jump' && d.row === e.row).map((d) => d.value);
+  const rowVals = c.db.filter((d) => d.group === e.group && d.row === e.row).map((d) => d.value);
   const distract = shuffle(r, values.filter((v) => v !== e.value).sort((a, b) => Math.abs(a - e.value) - Math.abs(b - e.value)).slice(0, 4)).slice(0, 3);
   const choices = shuffle(r, [e.value, ...distract]).map((v) => ({ id: f2(v), text: `${f2(v)} p.`, why: rowVals.includes(v) && v !== e.value ? 'C’est la valeur d’une autre case de la même ligne.' : undefined }));
-  return { id: `g-dbval-${e.code}`, type: 'single', module: 'db', submodule: 'sauts', level: 3, skill: 'calc', ruleIds: ['DB-VAL-01'], generated: true, origin: 'official',
-    prompt: `Quelle est la valeur de ce saut ?\n${e.variantFr} (ligne ${e.row} du tableau des sauts)`,
+  const desc = e.variantFr ?? e.rowFr ?? e.rowTextEn;
+  return { id: `g-dbval-${e.code}`, type: 'single', module: 'db', submodule: SUB[e.group], level: 3, skill: 'calc', ruleIds: ['DB-VAL-01'], generated: true, origin: 'official',
+    prompt: `Quelle est la valeur de cette DB (case montrée sur la figure) ?\n${desc} (ligne ${e.row} du ${TABLE[e.group]})`,
     choices, answer: [f2(e.value)], figure: { page: e.page, bbox: e.cellBbox },
-    explanation: `${e.code} = ${f2(e.value)} p. (tableau des sauts, p. ${e.page}). Rappel : les 2 derniers chiffres du code indiquent la valeur en dixièmes.` };
+    explanation: `${e.code} = ${f2(e.value)} p. (${TABLE[e.group]}, p. ${e.page}). Astuce : le dernier chiffre du code donne la valeur en dixièmes.` };
 };
 
 /** Identify a jump from the official figure (rendered from the user's PDF). */

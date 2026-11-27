@@ -117,3 +117,52 @@ export const jumpVariants: Record<string, V> = {
   '1.3608': { fr: 'Écart tournant changé avec anneau ou cambré', c: 'high' },
   '1.3705': { fr: 'Butterfly', c: 'high' },
 };
+
+/** French paraphrase of the balance table rows (#11). The official English wording stays in `rowTextEn`. */
+export const balanceRowsFr: Record<number, string> = {
+  1: 'Passé en avant ou de côté (position horizontale), aussi avec flexion du haut du dos et des épaules',
+  2: 'Jambe libre en avant à l’horizontale ou plus haut, tendue ou fléchie à 30°, aussi avec tronc en arrière à l’horizontale',
+  3: 'Grand écart avant, avec ou sans aide',
+  4: 'Grand écart avant, avec ou sans aide, tronc en arrière à l’horizontale',
+  5: 'Grand écart avant, tronc en arrière sous l’horizontale, depuis la station debout ou assise',
+  6: 'Jambe libre de côté à l’horizontale, aussi avec tronc de côté à l’horizontale',
+  7: 'Grand écart latéral, avec ou sans aide',
+  8: 'Grand écart latéral, avec ou sans aide, tronc de côté à l’horizontale',
+  9: 'Arabesque : jambe libre en arrière à l’horizontale, aussi avec tronc en avant à l’horizontale ou avec cambré',
+  10: 'Grand écart arrière avec aide, aussi pied au-dessus de la tête sans aide',
+  11: 'Grand écart arrière avec ou sans aide, tronc en avant à l’horizontale ou plus bas, ou anneau sans aide',
+  12: 'Attitude, aussi anneau avec aide ou jambe sur l’épaule, aussi anneau sans aide ou attitude avec cambré',
+  13: '« Cosaque » : jambe libre en avant ou de côté (position horizontale)',
+  14: '« Cosaque » : jambe libre en avant, pied plus haut que la tête, avec ou sans aide',
+  15: 'Couchée au sol, tronc soulevé. Kabaeva : sur la poitrine, avec ou sans aide',
+  16: 'Passage de la position couchée tronc soulevé à la poitrine',
+  17: 'Équilibre dynamique du genou à la station debout, en passant sur les orteils, avec ou sans cambré',
+  18: 'Fouetté d’au moins 3 formes identiques ou différentes (évalué comme 1 DB)',
+  19: 'Utyascheva : 2 ou 3 positions, du grand écart arrière avec aide au grand écart avant avec cambré sur l’autre pied (voir le tableau pour les variantes)',
+};
+
+/** French paraphrase of the rotation table rows (#13). */
+export const rotationRowsFr: Record<number, string> = {
+  1: 'Passé en avant ou de côté (position horizontale)',
+  2: 'Tour en spirale (« tonneau ») sur 1 jambe',
+  3: 'Jambe libre en avant, tendue à l’horizontale, ou fléchie à 30° à l’horizontale ou plus haut',
+  4: 'Grand écart avant, avec ou sans aide',
+  5: 'Elkatib : grand écart avant, tronc en arrière à l’horizontale (180°)',
+  6: 'Jambe libre de côté à l’horizontale, aussi avec tronc de côté à l’horizontale',
+  7: 'Grand écart latéral, avec ou sans aide',
+  8: 'Grand écart latéral avec ou sans aide, tronc de côté à l’horizontale (180°), aussi Raffaeli jambe libre fléchie (180°)',
+  9: 'Arabesque : jambe libre en arrière à l’horizontale, aussi avec tronc en avant à l’horizontale ou avec cambré',
+  10: 'Grand écart arrière avec aide, aussi pied au-dessus de la tête sans aide',
+  11: 'Grand écart arrière avec aide (tronc en avant à l’horizontale) ou sans aide (tronc à l’horizontale, plus bas, ou anneau « Sakura »), sur relevé, pied plat ou les deux',
+  12: 'Attitude, aussi anneau sans aide ou attitude avec cambré',
+  13: 'Anneau avec aide ou jambe sur l’épaule',
+  14: 'Grand écart avant, tronc en arrière sous l’horizontale, depuis la station debout ou assise (180°) : jambe libre tendue (« Kabaeva ») ou fléchie à 30° (« Kramarenko »)',
+  15: '« Cosaque » : jambe libre en avant ou de côté (position horizontale)',
+  16: 'Fouetté : passé, ou jambe tendue à l’horizontale en avant ou de côté',
+  17: 'Illusion en arrière : tronc fléchi en arrière à l’horizontale ou plus bas, jambes passant par le grand écart',
+  18: 'Ralenkova : rotation sur le dos',
+  19: 'Rotation sur le ventre, jambes proches de l’anneau',
+  20: 'Rotation sur le ventre ou la poitrine, jambes en biche avec aide (Ashram, 180°) ou en grand écart sans aide (Kanaeva, 180°)',
+  21: 'Rotation en grand écart avec aide, tronc fléchi en avant (pas de valeur en plus pour les rotations supplémentaires)',
+  22: 'Rotation en grand écart avec aide, tronc fléchi en arrière (pas de valeur en plus pour les rotations supplémentaires)',
+};

@@ -52,6 +52,7 @@ export interface DbElement {
   page: number;
   row: number;
   rowTextEn: string; // official row description
+  rowFr?: string; // French paraphrase of the row
   value: number; // points, from the column of the official table
   cellBbox: [number, number, number, number]; // PDF points, top-left origin, for rendering the official figure
   variantFr?: string; // pedagogical description of the specific drawing in the cell

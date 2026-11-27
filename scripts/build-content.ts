@@ -12,7 +12,7 @@ import { rules } from '../content-src/rules';
 import { lessons } from '../content-src/lessons';
 import { questions } from '../content-src/questions';
 import { glossary, scenarios } from '../content-src/extras';
-import { jumpRowsFr, jumpVariants } from '../content-src/db-variants';
+import { balanceRowsFr, jumpRowsFr, jumpVariants, rotationRowsFr } from '../content-src/db-variants';
 import type { CodeMeta, DbElement, Flashcard, OfficialParagraph } from '../src/domain/types';
 import { existsSync, writeFileSync as wf } from 'node:fs';
 import { normKey } from '../src/pdf/codeText';
@@ -35,13 +35,14 @@ const db: DbElement[] = rawDb.map((r) => {
   if (r.code === '1.3608') flags.push('Valeur 0.80 lue dans un en-tête intégré à la case (p. 81).');
   return {
     code: r.code, group: r.group, part: 'I', page: r.page, row: r.row,
-    rowTextEn: r.row_text, value: r.column_value, cellBbox: r.cell_bbox,
+    rowTextEn: r.row_text, rowFr: (r.group === 'jump' ? jumpRowsFr : r.group === 'balance' ? balanceRowsFr : rotationRowsFr)[r.row], value: r.column_value, cellBbox: r.cell_bbox,
     variantFr: v?.fr, variantConfidence: v?.c,
     status: v ? 'needs_review' : 'extracted',
     flags,
   } satisfies DbElement;
 });
-const rowFr = (e: DbElement) => (e.group === 'jump' ? jumpRowsFr[e.row] : undefined);
+const rowFr = (e: DbElement) => (e.group === 'jump' ? jumpRowsFr[e.row] : e.group === 'balance' ? balanceRowsFr[e.row] : rotationRowsFr[e.row]);
+const GROUP = { jump: { sub: 'sauts', table: 'Tableau des sauts' }, balance: { sub: 'equilibres', table: 'Tableau des équilibres' }, rotation: { sub: 'rotations', table: 'Tableau des rotations' } } as const;
 
 // ── automatic flashcards from curated rules + DB tables
 const flashcards: Flashcard[] = [];
@@ -49,13 +50,14 @@ for (const r of rules) {
   flashcards.push({ id: `fc-${r.id}`, module: r.module, submodule: r.submodule, level: (Math.min(5, r.complexity) as any), kind: r.penalty ? 'penalty' : 'rule',
     front: r.title.includes('?') ? r.title : `Que dit le Code : « ${r.title} » ?`, back: r.summary, explanation: r.explanation, exceptions: r.exceptions, ruleIds: [r.id] });
 }
-for (const e of db.filter((x) => x.group === 'jump')) {
+for (const e of db) {
+  const G = GROUP[e.group];
   const name = e.variantFr ? `${e.variantFr}` : rowFr(e) ?? e.rowTextEn;
-  flashcards.push({ id: `fc-db-${e.code}`, module: 'db', submodule: 'sauts', level: 2, kind: 'value',
+  flashcards.push({ id: `fc-db-${e.code}`, module: 'db', submodule: G.sub, level: 2, kind: 'value',
     front: `Valeur de la DB ${e.code} ?\n${rowFr(e) ?? e.rowTextEn}${e.variantFr ? `\nCase : ${e.variantFr}` : ''}`,
-    back: `${e.value.toFixed(2)} p.`, explanation: `Tableau des sauts, ligne ${e.row}, p. ${e.page}.${e.variantConfidence && e.variantConfidence !== 'high' ? ' Description de la case lue sur la figure : à vérifier.' : ''}`,
+    back: `${e.value.toFixed(2)} p.`, explanation: `${G.table}, ligne ${e.row}, p. ${e.page}.${e.variantConfidence && e.variantConfidence !== 'high' ? ' Description de la case lue sur la figure : à vérifier.' : ''}`,
     ruleIds: ['DB-VAL-01'], figure: { code: e.code, page: e.page, bbox: e.cellBbox } });
-  flashcards.push({ id: `fc-fig-${e.code}`, module: 'db', submodule: 'sauts', level: 2, kind: 'figure',
+  flashcards.push({ id: `fc-fig-${e.code}`, module: 'db', submodule: G.sub, level: 2, kind: 'figure',
     front: `Figure officielle : quelle difficulté ?`, back: `${e.code} : ${name} (${e.value.toFixed(2)} p.)`,
     ruleIds: ['DB-DEF-01'], figure: { code: e.code, page: e.page, bbox: e.cellBbox } });
 }
