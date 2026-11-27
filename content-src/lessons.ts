@@ -365,4 +365,48 @@ export const lessons: Lesson[] = [
       { kind: 'summary', items: ['Les bases les plus hautes valent 0.30 p.', 'Les autres valent 0.20 p.', 'Vérifie les N/A dans le tableau officiel.'] },
     ],
   },
+
+  {
+    id: 'L-E-01', module: 'execution', submodule: 'principes', level: 1, minutes: 5,
+    title: 'Comment pense une juge E', ruleIds: ['E-PRIN-01', 'E-CALC-01'],
+    blocks: [
+      { kind: 'objective', text: 'Comprendre la logique des déductions d’Exécution et le calcul de la note E.' },
+      { kind: 'analogy', text: 'La juge E part d’une copie parfaite à 10 et corrige au stylo rouge : chaque défaut visible coûte, peu importe que l’élément soit facile ou difficile.' },
+      { kind: 'table', caption: 'Trois tailles de faute (#1.5)', headers: ['Faute', 'Déduction', 'Exemple'], rows: [['Petite', '0.10 p.', 'pied pas tendu, genou légèrement fléchi'], ['Moyenne', '0.30 p.', 'pas supplémentaire pour garder l’équilibre'], ['Grande', '0.50 p. ou plus', 'appui de la main, chute (0.70), perte d’engin (0.50 à 1.00)']] },
+      { kind: 'text', text: 'Note E = 10.00 − déduction finale. Sur une même ligne verte du tableau, on ne cumule pas : on prend la pénalité la plus haute.' },
+      { kind: 'mistakes', items: ['Déduire moins pour un élément difficile : les juges E déduisent pareil pour la même faute.', 'Additionner 0.10 + 0.30 pour 2 pas puis 2 autres pas sous un même lancer : une seule pénalité, la plus haute de la ligne.'] },
+      { kind: 'quiz', questionIds: ['q-e-001', 'q-e-002'] },
+      { kind: 'summary', items: ['0.10 / 0.30 / 0.50 ou plus.', 'Chaque faute, chaque fois.', 'E = 10 − déductions.'] },
+    ],
+  },
+  {
+    id: 'L-E-02', module: 'execution', submodule: 'corps', level: 2, minutes: 9,
+    title: 'Fautes corporelles', ruleIds: ['E-SEG-01', 'E-BODY-01', 'E-DB-01', 'E-ACRO-01'],
+    blocks: [
+      { kind: 'objective', text: 'Connaître les fautes corporelles et leur déduction, pour corriger tes gymnastes là où ça coûte.' },
+      { kind: 'table', caption: 'Pertes d’équilibre (#3.1)', headers: ['Ce que tu vois', 'Déduction'], rows: [['Sautillé ou pied qui glisse ou tremble, sans déplacement', '0.10'], ['Pas supplémentaire, perte d’axe, sautillé avec déplacement', '0.30'], ['Appui sur 1 ou 2 mains ou sur l’engin', '0.50'], ['Chute', '0.70']] },
+      { kind: 'table', caption: 'Fautes dans les DB (#3.1)', headers: ['', 'Petite 0.10', 'Moyenne 0.30', 'Grande 0.50'], rows: [['Forme (chaque écart)', 'écart faible', 'écart moyen', 'écart important'], ['Sauts', 'saut en ciseau (balancé), réception lourde', 'dos cambré à la réception', ''], ['Équilibres', '', 'forme non tenue 1 s', ''], ['Rotations (1 fois par DB)', 'appui du talon, glissé', '', '']] },
+      { kind: 'table', caption: 'Autres fautes', headers: ['Faute', 'Déduction'], rows: [['Segment mal tenu (pied, genou, hanche, coude, épaules…)', '0.10 chaque fois, par segment'], ['Onde ou pré-acrobatique incomplet, amplitude insuffisante', '0.10'], ['Ajuster la position du corps', '0.10'], ['Gymnaste statique 4 s ou plus', '0.30'], ['Technique non autorisée d’un pré-acrobatique', '0.30'], ['Marcher en appui renversé (2 changements d’appui ou plus)', '0.30']] },
+      { kind: 'example', good: false, text: 'Saut écart avec les 2 genoux et les 2 pieds mal tenus : 0.10 (genoux) + 0.10 (pieds) = 0.20.' },
+      { kind: 'example', good: false, text: 'Pivot : glissé au début, sautillé au milieu, pas en plus à la fin : 0.30 au total (une seule pénalité glissé OU perte d’équilibre).' },
+      { kind: 'official', paragraphId: 'I.D.2.1.1.3' },
+      { kind: 'mistakes', items: ['Pénaliser 2 fois les 2 genoux fléchis en même temps : c’est 1 fois.', 'Pénaliser chaque chaîné d’une série : 0.10 une fois pour la série (mais chaque souplesse d’une série de pré-acrobatiques).'] },
+      { kind: 'quiz', questionIds: ['q-e-003', 'q-e-004', 'q-e-005'] },
+      { kind: 'summary', items: ['Perte d’équilibre : 0.10 / 0.30 / 0.50 / 0.70.', 'Chaque écart de forme est pénalisé.', 'Équilibre pas tenu 1 s : 0.30.'] },
+    ],
+  },
+  {
+    id: 'L-E-03', module: 'execution', submodule: 'engins', level: 2, minutes: 10,
+    title: 'Fautes d’engin, trajectoires et pertes', ruleIds: ['E-APP-01', 'E-ALL-01', 'E-LOSS-01'],
+    blocks: [
+      { kind: 'objective', text: 'Connaître les fautes techniques de chaque engin et le barème des trajectoires et des pertes.' },
+      { kind: 'table', caption: 'Trajectoires et reprises (#5.1)', headers: ['Ce que tu vois', 'Déduction'], rows: [['Reprise en ajustant la position, 1-2 pas, ou petits pas sur place sous le vol', '0.10'], ['3-4 pas pour sauver l’engin', '0.30'], ['5 pas ou plus', '0.50'], ['Reprise incorrecte (aide de l’autre main…)', '0.10'], ['Reprise avec contact involontaire avec le corps', '0.30'], ['Engin statique', '0.30']] },
+      { kind: 'table', caption: 'Perte de l’engin (#5.1)', headers: ['Situation', 'Déduction'], rows: [['Reprise sans déplacement', '0.50'], ['Après 1-2 pas', '0.70'], ['Après 3 pas ou plus', '1.00'], ['Engin sorti du praticable', '1.00'], ['Engin de remplacement utilisé', '1.00'], ['Perte à la fin, sans reprise', '1.00']] },
+      { kind: 'table', caption: 'Par engin (#4.1)', headers: ['Engin', 'Fautes typiques'], rows: [['Cerceau', 'plan altéré, vibrations 0.10 ; contact corps 0.30 ; reprise avant-bras 0.10 / bras 0.30 ; pieds pris 0.30'], ['Ballon', 'ballon serré ou contre l’avant-bras 0.10 ; contact corps 0.30 ; reprise à 2 mains 0.10'], ['Massues', 'moulinets irréguliers, synchronisation, plans 0.10'], ['Ruban', 'dessin altéré 0.10 ; enroulement 0.30 / 0.50 ; nœud 0.10 / 0.50 ; ruban au sol 0.10 / 0.30']] },
+      { kind: 'official', paragraphId: 'I.D.2.3.4' },
+      { kind: 'mistakes', items: ['Pénaliser la trajectoire ET la perte : s’il y a perte, seule la perte compte (selon tous les pas).', 'Pénaliser le ruban qui bouge au sol : seulement quand le tissu reste immobile au sol.'] },
+      { kind: 'quiz', questionIds: ['q-e-006', 'q-e-007', 'q-e-008'] },
+      { kind: 'summary', items: ['Trajectoire : 0.10 / 0.30 / 0.50 selon les pas.', 'Perte : 0.50 / 0.70 / 1.00.', 'Une ligne verte = une seule pénalité.'] },
+    ],
+  },
 ];
