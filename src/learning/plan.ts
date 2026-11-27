@@ -3,7 +3,7 @@ import { generate, generators, rng } from './generators';
 import type { Attempt, CardState } from '../storage/db';
 import { weaknesses } from './mastery';
 
-export interface PlanFilter { module?: string; submodule?: string; level?: Level | 0; skill?: string; count: number; seed?: number; onlyIds?: string[] }
+export interface PlanFilter { module?: string; submodule?: string; level?: Level | 0; skill?: string; count: number; seed?: number; onlyIds?: string[]; balanced?: boolean }
 
 const shuffle = <T,>(r: () => number, a: T[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 
@@ -36,7 +36,14 @@ export function buildSession(c: ContentBundle, f: PlanFilter): Question[] {
     return f.onlyIds.map((id) => all.find((q) => q.id === id) ?? regenerate(c, id)).filter(Boolean) as Question[];
   }
   const r = rng(seed);
-  return shuffle(r, poolFor(c, f, seed)).slice(0, f.count);
+  const pool = shuffle(r, poolFor(c, f, seed));
+  if (!f.balanced) return pool.slice(0, f.count);
+  // Full test: take questions in turn from each section so that D (DB, DA), A and E are all represented.
+  const groups = new Map<string, Question[]>();
+  for (const q of pool) groups.set(q.module, [...(groups.get(q.module) ?? []), q]);
+  const out: Question[] = [];
+  while (out.length < f.count && [...groups.values()].some((g) => g.length)) for (const g of groups.values()) { const q = g.shift(); if (q && out.length < f.count) out.push(q); }
+  return shuffle(r, out);
 }
 
 /** Generated questions encode their recipe in the id only partially; keep a cache for exam retries. */

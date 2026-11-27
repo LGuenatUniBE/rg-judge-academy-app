@@ -77,3 +77,22 @@ describe('content bundle integrity', () => {
     expect(m.some((r) => r.status === 'verified')).toBe(false);
   });
 });
+
+describe('coach sections', () => {
+  it('every lesson, rule and question belongs to an existing section and sub-module', () => {
+    const subs = new Map(bundle.modules.map((m) => [m.id, new Set(m.submodules.map((s) => s.id))]));
+    for (const x of [...bundle.lessons, ...bundle.rules, ...bundle.questions]) {
+      expect(subs.has(x.module), `${x.id}: module ${x.module}`).toBe(true);
+      expect(subs.get(x.module)!.has(x.submodule), `${x.id}: submodule ${x.submodule}`).toBe(true);
+    }
+  });
+  it('a full test draws from all five sections', () => {
+    const qs = buildSession(c, { count: 40, seed: 7, balanced: true });
+    expect(qs).toHaveLength(40);
+    expect(new Set(qs.map((q) => q.module))).toEqual(new Set(['fondamentaux', 'db', 'da', 'artistique', 'execution']));
+  });
+  it('DA base values are 0.20, 0.30 or 0.40', () => {
+    for (const b of bundle.daBases ?? []) expect([0.2, 0.3, 0.4]).toContain(b.value);
+    expect(bundle.daBases?.length).toBe(68);
+  });
+});

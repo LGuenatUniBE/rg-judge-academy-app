@@ -36,3 +36,10 @@ Les 139 codes de DB, valeurs et pages de tableaux sont identiques. Changements :
 2. Relecture des points ci-dessus par Léa ou une juge, puis passage au statut « Vérifiée ».
 3. Phase 5 : équilibres et rotations (même méthode que les sauts), puis engins, R, DA, Artistique, Exécution, Ensembles.
 4. Préparer l'anglais et l'allemand (les textes UI sont en français dans les composants ; prévoir l'extraction vers des fichiers de traduction).
+
+## Réorganisation pour entraîneuses (2026-11-27)
+Sections : Fondamentaux (3 modules), DB (généralités, sauts, équilibres, rotations, R), DA (bases + un module par engin, corde juniors), Artistique, Exécution. Ensembles et annexe juniors retirés de « Apprendre » (les exigences juniors sont dans Fondamentaux).
+Nouveaux points à vérifier (reviewNote) :
+- Catégories nationales P1 à P6 : absentes du Code FIG, en attente du règlement national.
+- Exécution : 4 cases de la colonne « Large 0.50 or more » sans montant écrit (appui des mains, enroulement du ruban avec interruption, nœud moyen ou gros, trajectoire avec 5 pas ou plus, perte sans déplacement) lues comme 0.50.
+- Tableaux de DA : bases et valeurs transcrites (68 bases) ; les critères possibles par base (v / N/A) restent consultables uniquement sur la figure officielle.

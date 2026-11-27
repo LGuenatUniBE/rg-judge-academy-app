@@ -33,7 +33,7 @@ export function Tests() {
         <button className="btn" onClick={() => go('exam', `&time=${min * 60}`)}>Test chronométré</button>
         <button className="btn" onClick={() => nav(`/tests/run?mode=exam&skill=visual&n=${questionsForMinutes(min)}`)}>Test visuel</button>
         <button className="btn" onClick={() => nav(`/tests/run?mode=exam&skill=calc&n=${questionsForMinutes(min)}`)}>Test de calcul</button>
-        <button className="btn" onClick={() => nav(`/tests/run?mode=exam&n=40&time=2400&title=Examen%20blanc`)}>Examen blanc (40 q., 40 min)</button>
+        <button className="btn" onClick={() => nav(`/tests/run?mode=exam&n=40&time=2400&balanced=1&title=Examen%20blanc`)}>Examen blanc (40 q., 40 min)</button>
         <button className="btn" onClick={() => nav('/tests/run?mode=errors')}>Test ciblé sur mes erreurs</button>
         <Link className="btn" to="/tests/placement">Test de positionnement</Link>
       </div>
@@ -56,7 +56,7 @@ export function TestRun() {
       });
       return;
     }
-    setQs(buildSession(c, { module: sp.get('module') || undefined, level: (+(sp.get('level') ?? 0) as Level) || 0, skill: sp.get('skill') || undefined, count: +(sp.get('n') ?? 10) }));
+    setQs(buildSession(c, { module: sp.get('module') || undefined, level: (+(sp.get('level') ?? 0) as Level) || 0, skill: sp.get('skill') || undefined, count: +(sp.get('n') ?? 10), balanced: sp.get('balanced') === '1' }));
   }, [sp.toString()]);
   const title = sp.get('title') ?? (mode === 'exam' ? 'Test' : mode === 'errors' ? 'Mes erreurs' : 'Entraînement');
   const time = sp.get('time') ? +sp.get('time')! : undefined;

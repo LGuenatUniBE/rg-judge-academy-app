@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useContent } from '../content/store';
 import { Card, Empty, Page, RefChip, Segmented } from '../ui/kit';
 import { Visual } from '../visual/Figure';
@@ -38,6 +38,16 @@ export function Simulator() {
   const list = c.scenarios.filter((s) => s.level === lvl);
   return (
     <Page title="Simulateur de jugement" back="/">
+      <h3 className="section-title">Juger</h3>
+      <Link to="/tests/run?mode=practice&skill=situation&n=12&balanced=1&title=Juger%20des%20%C3%A9l%C3%A9ments" className="card clickable">
+        <h3>Juger des éléments</h3>
+        <p className="small muted">Un élément bien ou mal exécuté (DB, R, DA, faute d’exécution, artistique) : valide ou non, quelle valeur, quelle pénalité ? Correction immédiate.</p>
+      </Link>
+      <Link to="/tests/run?mode=exam&n=40&time=2400&balanced=1&title=Test%20complet" className="card clickable">
+        <h3>Test complet</h3>
+        <p className="small muted">40 questions en 40 minutes, réparties entre Fondamentaux, DB, DA, Artistique et Exécution. Corrigé à la fin.</p>
+      </Link>
+      <h3 className="section-title">Enchaînements fictifs</h3>
       <Card className="warn-left">
         <p className="small"><b>Limites.</b> Le simulateur ne juge pas de vidéo. Il calcule seulement ce que le Code rend déterministe (validité d’une DB, valeur, écarts de forme, pénalités de temps et de ligne). Les critères artistiques et les DA ne sont pas simulés.</p>
       </Card>
