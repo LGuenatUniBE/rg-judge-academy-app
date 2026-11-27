@@ -1,89 +1,59 @@
 import type { ModuleDef } from '../src/domain/types';
 
-/** Modules follow the exact structure of the Code (Part 1 Individual, Part 2 Group). */
+/**
+ * Sections organised for coaches (Léa, 2026-11-27): Fundamentals, DB, DA, Artistry, Execution.
+ * Each section groups the relevant parts of the Code; Group exercises are not covered for now.
+ */
 export const modules: ModuleDef[] = [
   {
     id: 'fondamentaux', title: 'Fondamentaux', titleEn: 'Generalities', part: 'I', icon: 'fundamentals',
-    description: 'Programme, durée, jury et rôles des juges, calcul de la note finale, praticable, engins, tenue, musique, discipline et pénalités du juge de temps, de ligne et du juge responsable.',
-    paragraphPrefixes: ['I.A.'],
+    description: 'L’essentiel pour une entraîneuse : comment se calcule la note et qui juge quoi, ce que sont les DB et les DA et combien en mettre, et les déductions hors D, A et E (tenue, engins, musique, discipline).',
+    paragraphPrefixes: ['I.A.', 'I.B.1', 'I.B.7', 'I.E.1', 'I.E.2', 'I.E.3', 'I.E.8'],
     submodules: [
-      { id: 'programme', title: 'Programme et chronométrage', paragraphPrefixes: ['I.A.1', 'I.A.2'] },
-      { id: 'jury', title: 'Jury et rôles des juges', paragraphPrefixes: ['I.A.3', 'I.A.4'] },
-      { id: 'note', title: 'Calcul de la note finale', paragraphPrefixes: ['I.A.5', 'I.A.6'] },
-      { id: 'praticable', title: 'Praticable et exercice interrompu', paragraphPrefixes: ['I.A.7', 'I.A.8'] },
-      { id: 'engins', title: 'Engins (contrôle, remplacement, casse)', paragraphPrefixes: ['I.A.9'] },
-      { id: 'tenue', title: 'Tenue, musique et discipline', paragraphPrefixes: ['I.A.10', 'I.A.11', 'I.A.12', 'I.A.13'] },
-      { id: 'penalites', title: 'Tableau des pénalités (temps, ligne, responsable)', paragraphPrefixes: ['I.A.14'] },
+      { id: 'note', title: 'La note et les juges (temps, ligne, D, A, E)', paragraphPrefixes: ['I.A.1', 'I.A.2', 'I.A.3', 'I.A.4', 'I.A.5', 'I.A.6', 'I.A.7', 'I.A.8'] },
+      { id: 'difficulte', title: 'DB, DA, R : définitions et nombre requis', paragraphPrefixes: ['I.B.1', 'I.B.7', 'I.E.1', 'I.E.2', 'I.E.3', 'I.E.8'] },
+      { id: 'deductions', title: 'Tenue, engins, musique, discipline : les autres déductions', paragraphPrefixes: ['I.A.9', 'I.A.10', 'I.A.11', 'I.A.12', 'I.A.13', 'I.A.14'] },
     ],
   },
   {
     id: 'db', title: 'Difficultés corporelles', titleEn: 'Difficulty of Body (DB)', part: 'I', icon: 'db',
-    description: 'Exigences, valeur, forme fixe et écarts, lien avec l’engin, sauts, équilibres et rotations, tableaux des difficultés.',
-    paragraphPrefixes: ['I.B.1', 'I.B.2', 'I.B.7', 'I.B.8', 'I.B.9', 'I.B.10', 'I.B.11', 'I.B.12', 'I.B.13'],
+    description: 'Valeur de chaque DB, forme à réaliser, écarts (déviations) et leurs conséquences, lien avec l’engin. Sauts, équilibres, rotations et éléments dynamiques avec rotation (R).',
+    paragraphPrefixes: ['I.B.2', 'I.B.4', 'I.B.8', 'I.B.9', 'I.B.10', 'I.B.11', 'I.B.12', 'I.B.13', 'I.E.4', 'I.E.6'],
     submodules: [
-      { id: 'apercu', title: 'Vue d’ensemble de la Difficulté', paragraphPrefixes: ['I.B.1', 'I.B.7'] },
-      { id: 'generalites', title: 'DB : exigences, valeur, validité', paragraphPrefixes: ['I.B.2'] },
+      { id: 'generalites', title: 'Exigences, valeur, forme et validité', paragraphPrefixes: ['I.B.2', 'I.E.4'] },
       { id: 'sauts', title: 'Sauts (Jumps/leaps)', paragraphPrefixes: ['I.B.8', 'I.B.9'] },
       { id: 'equilibres', title: 'Équilibres (Balances)', paragraphPrefixes: ['I.B.10', 'I.B.11'] },
       { id: 'rotations', title: 'Rotations', paragraphPrefixes: ['I.B.12', 'I.B.13'] },
+      { id: 'r', title: 'Éléments dynamiques avec rotation (R)', paragraphPrefixes: ['I.B.4', 'I.E.6'] },
     ],
-  },
-  {
-    id: 'engins', title: 'Technique des engins', titleEn: 'Apparatus technical groups', part: 'I', icon: 'apparatus',
-    description: 'Groupes techniques par engin (cerceau, ballon, massues, ruban), groupes valables pour tous les engins, engin statique, éléments différents.',
-    paragraphPrefixes: ['I.B.3'],
-    submodules: [
-      { id: 'cerceau', title: 'Cerceau (Hoop)', paragraphPrefixes: ['I.B.3.3.1'] },
-      { id: 'ballon', title: 'Ballon (Ball)', paragraphPrefixes: ['I.B.3.3.2'] },
-      { id: 'massues', title: 'Massues (Clubs)', paragraphPrefixes: ['I.B.3.3.3'] },
-      { id: 'ruban', title: 'Ruban (Ribbon)', paragraphPrefixes: ['I.B.3.3.4'] },
-      { id: 'tous', title: 'Tous engins : lancers, reprises, maniements, équilibres instables', paragraphPrefixes: ['I.B.3.1', 'I.B.3.2', 'I.B.3.4', 'I.B.3.5', 'I.B.3.6'] },
-    ],
-  },
-  {
-    id: 'r', title: 'Éléments dynamiques avec rotation', titleEn: 'Dynamic elements with rotation (R)', part: 'I', icon: 'rotation',
-    description: 'Conditions de base, rotations sous le vol, critères additionnels, éléments pré-acrobatiques et rotations verticales.',
-    paragraphPrefixes: ['I.B.4'],
-    submodules: [{ id: 'r', title: 'R', paragraphPrefixes: ['I.B.4'] }],
   },
   {
     id: 'da', title: 'Difficultés d’engin', titleEn: 'Difficulty of Apparatus (DA)', part: 'I', icon: 'da',
-    description: 'Bases, critères, valeurs, validité des DA, nouvelles DA originales.',
-    paragraphPrefixes: ['I.B.5', 'I.B.6'],
-    submodules: [{ id: 'da', title: 'DA', paragraphPrefixes: ['I.B.5', 'I.B.6'] }],
-  },
-  {
-    id: 'artistique', title: 'Artistique', titleEn: 'Artistry (A)', part: 'I', icon: 'artistry',
-    description: 'Idée directrice, expression, pas de danse, changements dynamiques, connexions, rythme, espace, continuité, tableau des fautes.',
-    paragraphPrefixes: ['I.C.'],
-    submodules: [{ id: 'a', title: 'Artistique', paragraphPrefixes: ['I.C.'] }],
-  },
-  {
-    id: 'execution', title: 'Exécution', titleEn: 'Execution (E)', part: 'I', icon: 'execution',
-    description: 'Fautes corporelles, fautes techniques par engin et pour tous les engins, cumul des pénalités.',
-    paragraphPrefixes: ['I.D.'],
+    description: 'Comment une DA se construit (base + critères), comment elle est comptée et validée, puis un module par engin avec ses bases, ses valeurs et ses groupes techniques.',
+    paragraphPrefixes: ['I.B.3', 'I.B.5', 'I.B.6', 'I.E.5', 'I.E.7'],
     submodules: [
-      { id: 'principes', title: 'Principes et explications', paragraphPrefixes: ['I.D.1', 'I.D.2'] },
-      { id: 'corps', title: 'Mouvements corporels', paragraphPrefixes: ['I.D.3'] },
-      { id: 'engins', title: 'Technique par engin et tous engins', paragraphPrefixes: ['I.D.4', 'I.D.5'] },
+      { id: 'bases', title: 'Bases, critères, valeur et validité', paragraphPrefixes: ['I.B.5.1', 'I.B.5.2', 'I.B.5.3', 'I.B.5.4', 'I.B.5.5', 'I.B.5.6', 'I.B.5.7', 'I.B.6', 'I.B.3.1', 'I.B.3.2', 'I.B.3.4', 'I.B.3.5', 'I.B.3.6'] },
+      { id: 'cerceau', title: 'Cerceau (Hoop)', paragraphPrefixes: ['I.B.5.8', 'I.B.3.3.1'] },
+      { id: 'ballon', title: 'Ballon (Ball)', paragraphPrefixes: ['I.B.5.9', 'I.B.3.3.2'] },
+      { id: 'massues', title: 'Massues (Clubs)', paragraphPrefixes: ['I.B.5.10', 'I.B.3.3.3'] },
+      { id: 'ruban', title: 'Ruban (Ribbon)', paragraphPrefixes: ['I.B.5.11', 'I.B.3.3.4'] },
+      { id: 'corde', title: 'Corde (Rope, juniors)', paragraphPrefixes: ['I.E.5', 'I.E.7'] },
     ],
   },
   {
-    id: 'juniors', title: 'Annexe individuelle (juniors)', titleEn: 'Annex – Individual', part: 'I', icon: 'juniors',
-    description: 'Programme des engins et programme technique des juniors individuelles (dont la corde).',
-    paragraphPrefixes: ['I.E.'],
-    submodules: [{ id: 'annexe', title: 'Annexe', paragraphPrefixes: ['I.E.'] }],
+    id: 'artistique', title: 'Artistique', titleEn: 'Artistry (A)', part: 'I', icon: 'artistry',
+    description: 'Ce que regardent les juges A, comment la note se calcule, et ce qui fait une bonne note artistique : idée directrice, expression, pas de danse, changements dynamiques, connexions, rythme, espace, continuité.',
+    paragraphPrefixes: ['I.C.'],
+    submodules: [{ id: 'a', title: 'Composantes et fautes artistiques', paragraphPrefixes: ['I.C.'] }],
   },
   {
-    id: 'ensembles', title: 'Ensembles', titleEn: 'Group exercises', part: 'G', icon: 'groups',
-    description: 'Parcours distinct : généralités, difficultés (DB, DE, R, DC), artistique, exécution et annexe des ensembles.',
-    paragraphPrefixes: ['G.'],
+    id: 'execution', title: 'Exécution', titleEn: 'Execution (E)', part: 'I', icon: 'execution',
+    description: 'Toutes les fautes d’exécution et leurs déductions : fautes corporelles, fautes techniques par engin et pour tous les engins, et le calcul de la note E.',
+    paragraphPrefixes: ['I.D.', 'I.E.9'],
     submodules: [
-      { id: 'generalites', title: 'Généralités (ensembles)', paragraphPrefixes: ['G.A.'] },
-      { id: 'difficulte', title: 'Difficulté : DB, DE, R, DC', paragraphPrefixes: ['G.B.'] },
-      { id: 'artistique', title: 'Artistique (ensembles)', paragraphPrefixes: ['G.C.'] },
-      { id: 'execution', title: 'Exécution (ensembles)', paragraphPrefixes: ['G.D.'] },
-      { id: 'annexe', title: 'Annexe (ensembles)', paragraphPrefixes: ['G.E.'] },
+      { id: 'principes', title: 'Principes et calcul de la note E', paragraphPrefixes: ['I.D.1', 'I.D.2'] },
+      { id: 'corps', title: 'Fautes corporelles', paragraphPrefixes: ['I.D.3'] },
+      { id: 'engins', title: 'Fautes techniques par engin et tous engins', paragraphPrefixes: ['I.D.4', 'I.D.5', 'I.E.9'] },
     ],
   },
 ];

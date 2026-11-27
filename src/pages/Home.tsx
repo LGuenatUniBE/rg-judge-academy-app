@@ -47,7 +47,7 @@ export function Home() {
       </div>
       <Card className="slim">
         <p className="small">Source : {c.meta.title}, {c.meta.publication}{c.meta.validFrom ? `, valable dès le ${c.meta.validFrom}` : ''}. Contenu v{c.meta.contentVersion.slice(0, 8)}.</p>
-        <p className="tiny muted">Application d’étude non officielle. En cas de doute, seul le texte officiel de la FIG fait foi. <Link to="/couverture">Matrice de couverture</Link></p>
+        <p className="tiny muted">Outil d’étude non officiel, sans lien avec la FIG, fourni sans garantie. Seul le Code officiel fait foi. <Link to="/parametres">Avertissement complet</Link> · <Link to="/couverture">Matrice de couverture</Link></p>
       </Card>
     </Page>
   );

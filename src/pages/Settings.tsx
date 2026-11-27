@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useContent } from '../content/store';
 import { Card, Page, Segmented } from '../ui/kit';
+import { DisclaimerText } from '../ui/Disclaimer';
 import { DEFAULT_SETTINGS, getSettings, saveSettings, type Settings as S } from '../storage/progress';
 import { exportProgress, importProgress, kvGet, kvSet, resetProgress } from '../storage/db';
 import { importPdf, pdfInfo, removePdf } from '../pdf/pdf';
@@ -80,10 +81,10 @@ export function Settings() {
         <ResetButton onDone={() => setMsg('Progression réinitialisée.')} />
       </Card>
       <Card>
-        <h3>À propos</h3>
+        <h3>À propos et avertissement</h3>
         <p className="small">{c.meta.title} · {c.meta.edition} · {c.meta.publication}{c.meta.validFrom ? ` · valable dès le ${c.meta.validFrom}` : ''} · errata du {c.meta.errataDate}</p>
         <p className="small">Contenu : version {c.meta.contentVersion.slice(0, 12)} générée le {new Date(c.meta.generatedAt).toLocaleDateString('fr')}. Le contenu se met à jour sans réinstaller l’app.</p>
-        <p className="tiny muted">RG Judge Academy est un outil d’étude personnel non officiel, sans lien avec la FIG. Les illustrations générées sont pédagogiques et ne remplacent pas les figures officielles. En cas de doute, seul le Code de pointage officiel fait foi.</p>
+        <div className="small disclaimer"><DisclaimerText /></div>
         <Link to="/couverture" className="btn ghost block">Matrice de couverture et points à vérifier</Link>
       </Card>
     </Page>

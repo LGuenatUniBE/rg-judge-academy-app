@@ -21,12 +21,10 @@ export function Learn() {
   const { att, seen } = useProgressData();
   const seenRules = useMemo(() => new Set(c.lessons.filter((l) => seen.some((s) => s.id === l.id)).flatMap((l) => l.ruleIds)), [seen, c]);
   const mastery = useMemo(() => ruleMastery(att, seenRules), [att, seenRules]);
-  const [part, setPart] = useState<'I' | 'G'>('I');
   return (
-    <Page title="Apprendre" subtitle="Modules organisés selon la structure du Code">
-      <Segmented label="Partie" value={part} onChange={setPart} options={[{ v: 'I', l: 'Individuel' }, { v: 'G', l: 'Ensembles' }]} />
+    <Page title="Apprendre" subtitle="L’essentiel du Code pour les entraîneuses">
       <Link to="/tests/placement" className="card clickable slim"><b>Test de positionnement</b><span className="muted small"> · évite de recommencer au début</span></Link>
-      {c.modules.filter((m) => m.part === part).map((m) => {
+      {c.modules.map((m) => {
         const cov = coverageFor(c, m.paragraphPrefixes);
         const rules = c.rules.filter((r) => r.module === m.id);
         const mastered = rules.filter((r) => mastery(r.id) >= 3).length;

@@ -355,3 +355,10 @@ table.cov { min-width: 640px; background: var(--surface); border-radius: 12px; }
 .i-ac { fill: none; stroke: var(--accent-2); stroke-linecap: round; stroke-linejoin: round; }
 .i-acf { fill: var(--accent-2); }
 .i-fill { fill: currentColor; }
+
+/* first-launch disclaimer */
+.modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(22, 18, 20, 0.55); display: flex; align-items: center; justify-content: center; padding: 16px; padding-top: max(16px, env(safe-area-inset-top)); }
+.modal { max-width: 520px; width: 100%; max-height: 88vh; overflow-y: auto; margin: 0; }
+.modal h2 { margin-top: 0; }
+.modal ul, .disclaimer ul { padding-left: 1.1em; margin: 0.5em 0 1em; }
+.modal li, .disclaimer li { margin-bottom: 0.45em; }

@@ -15,6 +15,7 @@ import { Daily } from './pages/Daily';
 import { getSettings } from './storage/progress';
 import { applyTheme } from './ui/theme';
 import { Icon, type IconName } from './ui/icons';
+import { DisclaimerGate } from './ui/Disclaimer';
 
 const TABS: { to: string; label: string; icon: IconName }[] = [
   { to: '/', label: 'Accueil', icon: 'home' },
@@ -57,6 +58,7 @@ export default function App() {
     <HashRouter>
       <ContentProvider>
         <ScrollTop />
+        <DisclaimerGate />
         <div className="app">
           <Routes>
             <Route path="/" element={<Home />} />

@@ -2,7 +2,7 @@ import type { Lesson } from '../src/domain/types';
 
 export const lessons: Lesson[] = [
   {
-    id: 'L-F-01', module: 'fondamentaux', submodule: 'programme', level: 1, minutes: 5,
+    id: 'L-F-01', module: 'fondamentaux', submodule: 'note', level: 1, minutes: 5,
     title: 'Le programme et le chronomètre', ruleIds: ['F-PROG-01', 'F-PROG-02', 'F-TIME-01', 'F-TIME-02', 'F-TIME-03'],
     blocks: [
       { kind: 'objective', text: 'Savoir combien d’exercices fait une gymnaste individuelle, combien de temps ils durent et comment la juge de temps pénalise.' },
@@ -19,7 +19,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-F-02', module: 'fondamentaux', submodule: 'jury', level: 1, minutes: 7,
+    id: 'L-F-02', module: 'fondamentaux', submodule: 'note', level: 1, minutes: 7,
     title: 'Qui juge quoi ? Le jury et ses rôles', ruleIds: ['F-JURY-01', 'F-JURY-02', 'F-JURY-03', 'F-JURY-04', 'F-JURY-05', 'F-JURY-09', 'F-JURY-10', 'F-JURY-11'],
     blocks: [
       { kind: 'objective', text: 'Identifier les 3 jurys, les sous-groupes D et les juges de temps, de ligne et le juge responsable.' },
@@ -48,7 +48,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-F-04', module: 'fondamentaux', submodule: 'praticable', level: 2, minutes: 8,
+    id: 'L-F-04', module: 'fondamentaux', submodule: 'note', level: 2, minutes: 8,
     title: 'Le praticable et la juge de ligne', ruleIds: ['F-FLOOR-01', 'F-FLOOR-02', 'F-FLOOR-03', 'F-FLOOR-04', 'F-FLOOR-05'],
     blocks: [
       { kind: 'objective', text: 'Décider s’il y a pénalité de ligne, combien de fois, et si une Difficulté est évaluée près des limites.' },
@@ -63,7 +63,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-F-05', module: 'fondamentaux', submodule: 'engins', level: 3, minutes: 8,
+    id: 'L-F-05', module: 'fondamentaux', submodule: 'deductions', level: 3, minutes: 8,
     title: 'Engins de remplacement : les scénarios', ruleIds: ['F-APP-01', 'F-APP-02', 'F-APP-03', 'F-APP-04', 'F-INT-01'],
     blocks: [
       { kind: 'objective', text: 'Savoir quand un engin de remplacement est autorisé et quelles pénalités en découlent.' },
@@ -77,7 +77,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-F-06', module: 'fondamentaux', submodule: 'penalites', level: 2, minutes: 6,
+    id: 'L-F-06', module: 'fondamentaux', submodule: 'deductions', level: 2, minutes: 6,
     title: 'Tenue, discipline et tableau des pénalités', ruleIds: ['F-ATT-01', 'F-ATT-02', 'F-MUS-01', 'F-DISC-01', 'F-TIME-04'],
     blocks: [
       { kind: 'objective', text: 'Mémoriser le tableau #14 : qui pénalise, combien.' },
@@ -89,7 +89,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-DB-01', module: 'db', submodule: 'apercu', level: 1, minutes: 6,
+    id: 'L-DB-01', module: 'fondamentaux', submodule: 'difficulte', level: 1, minutes: 6,
     title: 'La Difficulté en un coup d’œil', ruleIds: ['D-OV-01', 'D-OV-02', 'D-OV-03', 'D-SCORE-01', 'D-SCORE-02'],
     blocks: [
       { kind: 'objective', text: 'Connaître les composantes de la Difficulté et leurs limites.' },
