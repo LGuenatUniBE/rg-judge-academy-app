@@ -101,6 +101,33 @@ export const lessons: Lesson[] = [
     ],
   },
   {
+    id: 'L-F-07', module: 'fondamentaux', submodule: 'difficulte', level: 1, minutes: 6,
+    title: 'DB, DA, R : de quoi parle-t-on ?', ruleIds: ['D-DEF-01', 'D-OV-01'],
+    blocks: [
+      { kind: 'objective', text: 'Savoir distinguer une DB, une DA et un R, et savoir qui les juge.' },
+      { kind: 'table', caption: 'Les trois briques de la note D', headers: ['', 'Ce que c’est', 'Jugé par'], rows: [['DB', 'Un saut, un équilibre ou une rotation des tableaux (#9, #11, #13)', 'Sous-groupe DB (DB1, DB2)'], ['R', 'Grand lancer + au moins 2 rotations du corps + reprise', 'Sous-groupe DB'], ['DA', 'Une base technique d’engin + des critères précis', 'Sous-groupe DA (DA1, DA2)']] },
+      { kind: 'analogy', text: 'DB, c’est le corps qui parle ; DA, c’est l’engin qui parle ; R, c’est un dialogue : l’engin s’envole pendant que le corps tourne dessous.' },
+      { kind: 'official', paragraphId: 'I.B.2.1.1' },
+      { kind: 'official', paragraphId: 'I.B.5.1.1' },
+      { kind: 'official', paragraphId: 'I.B.4.1.1' },
+      { kind: 'mistakes', items: ['Penser que tout maniement d’engin est une DA : seules certaines bases, avec leurs critères, donnent une DA.', 'Penser que le R est jugé par les juges DA : il est jugé par le sous-groupe DB.', 'Se fier uniquement au dessin du tableau : en cas de différence, le texte prime.'] },
+      { kind: 'quiz', questionIds: ['q-f-101', 'q-f-102'] },
+      { kind: 'summary', items: ['DB : corps, dans les tableaux.', 'DA : base d’engin + critères.', 'R : lancer + 2 rotations ou plus + reprise.'] },
+    ],
+  },
+  {
+    id: 'L-F-08', module: 'fondamentaux', submodule: 'difficulte', level: 1, minutes: 5,
+    title: 'Combien de DB, de DA et de R mettre ?', ruleIds: ['D-OV-01', 'D-JUN-01', 'D-SCORE-01', 'D-SCORE-02'],
+    blocks: [
+      { kind: 'objective', text: 'Connaître les exigences de Difficulté selon la catégorie, pour construire un exercice.' },
+      { kind: 'table', caption: 'Exigences du Code FIG (#1.5 et annexe #3.3)', headers: ['', 'Seniors', 'Juniors'], rows: [['DB comptées', 'les 8 plus hautes', 'les 6 plus hautes'], ['DA évaluées', 'maximum 15, dans l’ordre', 'maximum 12, dans l’ordre'], ['R évalués', 'maximum 4, dans l’ordre', 'maximum 3, dans l’ordre'], ['Groupes de DB', 'au moins 1 saut, 1 équilibre, 1 rotation', 'au moins 1 saut, 1 équilibre, 1 rotation'], ['Groupe de DB non tenté', '0.30 p. par groupe', '0.30 p. par groupe']] },
+      { kind: 'text', text: 'Côté entraîneuse : au-delà du maximum, les DA et les R ne sont simplement pas évalués (pas de pénalité). Pour les DB, on peut en présenter davantage, mais seules les plus hautes comptent.', origin: 'pedagogical' },
+      { kind: 'exceptions', items: ['Catégories nationales (P1 à P6) : elles ne figurent pas dans le Code FIG. Leurs exigences seront ajoutées à partir du règlement national.'] },
+      { kind: 'quiz', questionIds: ['q-db-001', 'q-f-103', 'q-f-104'] },
+      { kind: 'summary', items: ['Seniors : 8 DB, 15 DA, 4 R.', 'Juniors : 6 DB, 12 DA, 3 R.', 'Toujours 1 saut + 1 équilibre + 1 rotation.'] },
+    ],
+  },
+  {
     id: 'L-DB-02', module: 'db', submodule: 'generalites', level: 2, minutes: 9,
     title: 'Forme fixe et écarts : le feu tricolore', ruleIds: ['DB-VAL-01', 'DB-VAL-02', 'DB-VAL-03'],
     blocks: [
