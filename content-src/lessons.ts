@@ -409,4 +409,30 @@ export const lessons: Lesson[] = [
       { kind: 'summary', items: ['Trajectoire : 0.10 / 0.30 / 0.50 selon les pas.', 'Perte : 0.50 / 0.70 / 1.00.', 'Une ligne verte = une seule pénalité.'] },
     ],
   },
+
+  {
+    id: 'L-A-01', module: 'artistique', submodule: 'a', level: 1, minutes: 9,
+    title: 'Comment se calcule la note A', ruleIds: ['A-PRIN-01', 'A-CHAR-01', 'A-EXPR-01', 'A-STEPS-01', 'A-DYN-01', 'A-CONN-01', 'A-SPACE-01'],
+    blocks: [
+      { kind: 'objective', text: 'Connaître le barème artistique complet, composante par composante.' },
+      { kind: 'analogy', text: 'Les juges A regardent un film, pas des photos : elles se demandent si l’exercice raconte une histoire cohérente avec la musique, du premier au dernier mouvement.' },
+      { kind: 'table', caption: 'Tableau des fautes artistiques (#11)', headers: ['Composante', 'Pénalité'], rows: [['Idée directrice et caractère', '0.30 (majorité) · 0.60 (par parties) · 1.00 (non prioritaire)'], ['Expression du corps', '0.30 (par parties) · 0.60 (jamais ou par moments)'], ['Expression du visage', '0.30 (jamais ou par moments)'], ['Combinaisons de pas (2 exigées)', '0.30 par combinaison manquante'], ['Changements dynamiques et effets (2 exigés)', '0.30 par élément manquant'], ['Connexions illogiques', '0.10 chaque fois, jusqu’à 2.00'], ['Rythme', '0.10 chaque fois, jusqu’à 2.00'], ['Utilisation du praticable', '0.30'], ['Interruption de continuité (4 s ou plus)', '0.60, une fois'], ['Introduction musicale de 4 s ou plus', '0.30']] },
+      { kind: 'table', caption: 'Repères de durée (#2.7.2)', headers: ['Mot du Code', 'Sens'], rows: [['Partie', '2 à 4 Difficultés et leurs liaisons, ou une combinaison de pas'], ['Majorité', 'plus de 50 % de la durée'], ['Exercice entier', 'chaque partie, du début à la fin']] },
+      { kind: 'official', paragraphId: 'I.C.2.6' },
+      { kind: 'quiz', questionIds: ['q-a-001', 'q-a-002', 'q-a-003'] },
+      { kind: 'summary', items: ['A = 10 − déductions.', 'Caractère 0.30/0.60/1.00 ; corps 0.30/0.60 ; visage 0.30.', '2 combinaisons de pas + 2 changements dynamiques ou effets.', 'Connexions et rythme : 0.10 chaque fois.'] },
+    ],
+  },
+  {
+    id: 'L-A-02', module: 'artistique', submodule: 'a', level: 2, minutes: 8,
+    title: 'Viser une bonne note artistique', ruleIds: ['A-STEPS-01', 'A-DYN-01', 'A-CHAR-01', 'A-SPACE-01'],
+    blocks: [
+      { kind: 'objective', text: 'Transformer le barème en check-list de composition pour l’entraînement.' },
+      { kind: 'text', text: 'Côté entraîneuse, chaque ligne du barème devient une question à se poser en construisant l’exercice. Cette check-list est une aide pédagogique tirée des critères « aucune pénalité » du Code.', origin: 'pedagogical' },
+      { kind: 'table', caption: 'Check-list de composition', headers: ['Question', 'Pour éviter'], rows: [['Le caractère de la musique se voit-il dans tout l’exercice, y compris dans les Difficultés et les liaisons ?', 'caractère 0.30 à 1.00'], ['Le corps entier participe-t-il (tête, épaules, bras, tronc, hanches, jambes) ?', 'expression du corps 0.30 à 0.60'], ['Le visage exprime-t-il l’émotion dans au moins 2 parties, sans moments « vides » ?', 'expression du visage 0.30'], ['2 combinaisons de pas de 8 s, en rythme, avec 2 types de pas, déplacement et partie debout, sans grand lancer, DA, pré-acrobatique ni DB ≥ 0.20 ?', '0.30 par combinaison'], ['2 changements dynamiques ou effets clairement placés sur la musique ?', '0.30 par élément'], ['Chaque élément s’enchaîne-t-il logiquement, sans longue préparation ?', 'connexions 0.10 chaque fois'], ['Les accents de la musique sont-ils soulignés, et la pose finale tombe-t-elle sur la fin ?', 'rythme 0.10 chaque fois'], ['Toutes les zones du praticable sont-elles visitées ?', 'espace 0.30']] },
+      { kind: 'mistakes', items: ['Mettre un grand lancer dans la combinaison de pas : elle n’est plus valide.', 'Placer un effet légèrement avant ou après l’accent : il n’est pas reconnu.', 'Penser que des grimaces ou du playback comptent comme expression du visage : non.'] },
+      { kind: 'quiz', questionIds: ['q-a-004', 'q-a-005'] },
+      { kind: 'summary', items: ['Caractère partout, corps entier, visage vivant.', '2 combinaisons de pas valides, 2 changements dynamiques ou effets.', 'Liaisons logiques, accents soulignés, tout le praticable.'] },
+    ],
+  },
 ];
