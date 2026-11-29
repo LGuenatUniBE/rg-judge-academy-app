@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { t } from '../i18n/i18n';
 import { Link } from 'react-router-dom';
 import type { Question } from '../domain/types';
 import { QuestionView } from './QuestionView';
@@ -28,8 +29,8 @@ export function Runner({ questions, mode, logMode, timeLimitSec, title, onFinish
   useEffect(() => { remember(questions); }, [questions]);
   useEffect(() => {
     if (!timeLimitSec || done) return;
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
   }, [timeLimitSec, done]);
   const left = timeLimitSec ? Math.max(0, timeLimitSec - Math.floor((now - start) / 1000)) : null;
   useEffect(() => { if (left === 0 && !done) setDone(true); }, [left, done]);
@@ -42,8 +43,8 @@ export function Runner({ questions, mode, logMode, timeLimitSec, title, onFinish
     onFinish?.(res);
   }, [done]);
 
-  if (retry) return <Runner questions={retry} mode="practice" logMode="practice" title="Questions ratées" />;
-  if (!questions.length) return <Card><p>Aucune question disponible pour ces filtres pour l’instant.</p></Card>;
+  if (retry) return <Runner questions={retry} mode="practice" logMode="practice" title={t('Questions ratées')} />;
+  if (!questions.length) return <Card><p>{t('Aucune question disponible pour ces filtres pour l’instant.')}</p></Card>;
   if (done) return <Results res={res} total={questions.length} seconds={Math.round((Date.now() - start) / 1000)} onRetry={(qs) => setRetry(qs)} />;
 
   const q = questions[i];
@@ -60,7 +61,7 @@ export function Runner({ questions, mode, logMode, timeLimitSec, title, onFinish
         setRes(next);
         if (i + 1 >= questions.length) setDone(true); else setI(i + 1);
       }} />
-      {mode === 'exam' && <button className="btn ghost small" onClick={() => setDone(true)}>Terminer maintenant</button>}
+      {mode === 'exam' && <button className="btn ghost small" onClick={() => setDone(true)}>{t('Terminer maintenant')}</button>}
     </div>
   );
 }
@@ -80,27 +81,27 @@ export function Results({ res, total, seconds, onRetry }: { res: RunResult[]; to
     <div className="results">
       <Card className="hero-result">
         <div className="big">{pct}%</div>
-        <p>{ok} / {total} bonnes réponses · {fmtMin(seconds)}{res.length < total ? ` · ${total - res.length} sans réponse` : ''}</p>
+        <p>{t('{ok} / {total} bonnes réponses', { ok, total })} · {fmtMin(seconds)}{res.length < total ? ` · ${t('{n} sans réponse', { n: total - res.length })}` : ''}</p>
         <Bar value={pct / 100} tone={pct >= 80 ? 'sage' : pct >= 50 ? 'lav' : 'rose'} />
       </Card>
       <Card>
-        <h3>Par catégorie</h3>
+        <h3>{t('Par catégorie')}</h3>
         {byMod.map(([k, v]) => <div key={k} className="row-between"><span>{k}</span><b>{v.ok}/{v.n}</b></div>)}
       </Card>
       {weakRules.length > 0 && (
         <Card>
-          <h3>Notions à revoir</h3>
+          <h3>{t('Notions à revoir')}</h3>
           <ul>{weakRules.map((r) => <li key={r!.id}><Link to={`/bibliotheque/r/${r!.id}`}>{r!.title}</Link></li>)}</ul>
-          <p className="muted small">Recommandation : {pct < 60 ? 'reprends la leçon correspondante avant un nouvel essai.' : 'fais une session ciblée « Mes erreurs » demain, puis un test mixte dans 3 jours.'}</p>
+          <p className="muted small">{t('Recommandation :')} {pct < 60 ? t('reprends la leçon correspondante avant un nouvel essai.') : t('fais une session ciblée « Mes erreurs » demain, puis un test mixte dans 3 jours.')}</p>
         </Card>
       )}
-      {wrong.length > 0 && <button className="btn primary block" onClick={() => onRetry(wrong.map((w) => w.q))}>Refaire uniquement les questions ratées ({wrong.length})</button>}
-      <h3 className="section-title">Détail</h3>
+      {wrong.length > 0 && <button className="btn primary block" onClick={() => onRetry(wrong.map((w) => w.q))}>{t('Refaire uniquement les questions ratées ({n})', { n: wrong.length })}</button>}
+      <h3 className="section-title">{t('Détail')}</h3>
       {res.map((r, k) => (
         <Card key={k} className={r.correct ? 'ok-left' : 'ko-left'}>
           <p className="small"><b>{r.correct ? '✓' : '✗'}</b> {r.q.prompt}</p>
-          {!r.correct && <p className="small">Ta réponse : {r.given.map((g) => r.q.choices?.find((ch) => ch.id === g)?.text ?? g).join(', ') || '—'}</p>}
-          <p className="small"><b>Réponse :</b> {answerText(r.q)}</p>
+          {!r.correct && <p className="small">{t('Ta réponse :')} {r.given.map((g) => r.q.choices?.find((ch) => ch.id === g)?.text ?? g).join(', ') || '—'}</p>}
+          <p className="small"><b>{t('Réponse :')}</b> {answerText(r.q)}</p>
           <p className="small muted">{r.q.explanation}</p>
           <div>{r.q.ruleIds.flatMap((id) => c.ruleById.get(id)?.paragraphIds.slice(0, 2) ?? []).map((p, j) => <RefChip key={j} pid={p} />)}</div>
         </Card>

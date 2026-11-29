@@ -1,4 +1,5 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { getLang, onLangChange, t } from './i18n/i18n';
 import { HashRouter, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { ContentProvider } from './content/store';
 import { Home } from './pages/Home';
@@ -29,11 +30,11 @@ function TabBar() {
   const { pathname } = useLocation();
   const active = (to: string) => (to === '/' ? pathname === '/' || pathname.startsWith('/jour') : pathname.startsWith(to) || (to === '/apprendre' && pathname.startsWith('/lecon')));
   return (
-    <nav className="tabbar" aria-label="Navigation principale">
-      {TABS.map((t) => (
-        <NavLink key={t.to} to={t.to} className={active(t.to) ? 'tab active' : 'tab'} aria-current={active(t.to) ? 'page' : undefined}>
-          <Icon name={t.icon} size={26} />
-          <span>{t.label}</span>
+    <nav className="tabbar" aria-label={t('Navigation principale')}>
+      {TABS.map((x) => (
+        <NavLink key={x.to} to={x.to} className={active(x.to) ? 'tab active' : 'tab'} aria-current={active(x.to) ? 'page' : undefined}>
+          <Icon name={x.icon} size={26} />
+          <span>{t(x.label)}</span>
         </NavLink>
       ))}
     </nav>
@@ -47,6 +48,9 @@ function ScrollTop() {
 }
 
 export default function App() {
+  // Changing the language re-mounts the whole tree, so every screen and the content bundle follow the new language.
+  const [lang, setLangState] = useState(getLang());
+  useEffect(() => { document.documentElement.lang = lang; return onLangChange(setLangState); }, [lang]);
   useEffect(() => {
     getSettings().then(applyTheme);
     const mq = window.matchMedia?.('(prefers-color-scheme: dark)');
@@ -55,8 +59,8 @@ export default function App() {
     return () => mq?.removeEventListener?.('change', f);
   }, []);
   return (
-    <HashRouter>
-      <ContentProvider>
+    <HashRouter key={lang}>
+      <ContentProvider lang={lang}>
         <ScrollTop />
         <DisclaimerGate />
         <div className="app">

@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { onPdfChange, renderCrop, pdfInfo, officialTexts } from '../pdf/pdf';
 import { useContent } from '../content/store';
+import { t } from '../i18n/i18n';
 import type { DecisionNode, Origin, VerifStatus } from '../domain/types';
 
 export function Page({ title, back, children, actions, subtitle }: { title: string; back?: boolean | string; children: ReactNode; actions?: ReactNode; subtitle?: string }) {
@@ -9,7 +10,7 @@ export function Page({ title, back, children, actions, subtitle }: { title: stri
   return (
     <div className="page">
       <header className="page-head">
-        {back ? <button className="icon-btn" aria-label="Retour" onClick={() => (typeof back === 'string' ? nav(back) : nav(-1))}>‹</button> : null}
+        {back ? <button className="icon-btn" aria-label={t('Retour')} onClick={() => (typeof back === 'string' ? nav(back) : nav(-1))}>‹</button> : null}
         <div className="page-title">
           <h1>{title}</h1>
           {subtitle ? <p className="muted">{subtitle}</p> : null}
@@ -34,17 +35,17 @@ export const Bar = ({ value, tone = 'sage', label }: { value: number; tone?: str
 const STATUS: Record<VerifStatus, [string, string]> = {
   untreated: ['Non traitée', 'grey'], extracted: ['Extraite', 'blue'], content: ['Contenu créé', 'lav'], verified: ['Vérifiée', 'ok'], needs_review: ['Vérification humaine', 'warn'],
 };
-export const StatusBadge = ({ s }: { s: VerifStatus }) => <span className={`badge b-${STATUS[s][1]}`}>{STATUS[s][0]}</span>;
+export const StatusBadge = ({ s }: { s: VerifStatus }) => <span className={`badge b-${STATUS[s][1]}`}>{t(STATUS[s][0])}</span>;
 
 const ORIGIN: Record<Origin, string> = { official: 'Règle officielle', pedagogical: 'Explication pédagogique', fictional: 'Exemple fictif' };
-export const OriginBadge = ({ o }: { o: Origin }) => <span className={`badge o-${o}`}>{ORIGIN[o]}</span>;
+export const OriginBadge = ({ o }: { o: Origin }) => <span className={`badge o-${o}`}>{t(ORIGIN[o])}</span>;
 
 /** Clickable reference to an official paragraph. */
 export function RefChip({ pid }: { pid: string }) {
   const c = useContent();
   const p = c.paraById.get(pid);
   if (!p) return <span className="ref">{pid}</span>;
-  return <Link className="ref" to={`/bibliotheque/p/${encodeURIComponent(pid)}`}>#{p.num} · p. {p.page}{p.part === 'G' ? ' · Ens.' : ''}</Link>;
+  return <Link className="ref" to={`/bibliotheque/p/${encodeURIComponent(pid)}`}>#{p.num} · p. {p.page}{p.part === 'G' ? ` · ${t('Ens.')}` : ''}</Link>;
 }
 
 export function usePdfReady() {
@@ -77,11 +78,11 @@ export function useOfficialTexts() {
 /** Shows the official text of a paragraph, or explains how to get it. */
 export function OfficialText({ pid, max }: { pid: string; max?: number }) {
   const texts = useOfficialTexts();
-  if (texts === undefined) return <p className="small muted">Lecture du texte officiel dans ton PDF…</p>;
-  if (texts === null) return <div className="fig-missing"><b>Texte officiel</b><span>Il n’est pas inclus dans l’app (droits FIG). Importe ton PDF du Code dans <Link to="/parametres">Paramètres</Link> pour le lire ici, hors ligne.</span></div>;
-  const t = texts.get(pid);
-  if (!t) return <p className="small warn-text">Paragraphe introuvable dans ce PDF : vérifie qu’il s’agit bien de l’édition 2025-2028 du 1er avril 2025.</p>;
-  return <div className="official-text" lang="en">{max && t.length > max ? t.slice(0, max) + '…' : t}</div>;
+  if (texts === undefined) return <p className="small muted">{t('Lecture du texte officiel dans ton PDF…')}</p>;
+  if (texts === null) return <div className="fig-missing"><b>{t('Texte officiel')}</b><span>{t('Il n’est pas inclus dans l’app (droits FIG). Importe ton PDF du Code dans les Paramètres pour le lire ici, hors ligne.')} <Link to="/parametres">{t('Paramètres')}</Link></span></div>;
+  const txt = texts.get(pid);
+  if (!txt) return <p className="small warn-text">{t('Paragraphe introuvable dans ce PDF : vérifie qu’il s’agit bien de l’édition 2025-2028 du 1er avril 2025.')}</p>;
+  return <div className="official-text" lang="en">{max && txt.length > max ? txt.slice(0, max) + '…' : txt}</div>;
 }
 
 /** Official figure rendered from the user's local PDF. Never replaced by a generated drawing. */
@@ -98,15 +99,15 @@ export function OfficialFigure({ page, bbox, caption, hideBadge }: { page: numbe
   if (ready === false)
     return (
       <div className="fig-missing">
-        <b>Figure officielle (p. {page})</b>
-        <span>Importe ton PDF du Code dans <Link to="/parametres">Paramètres</Link> pour afficher les figures officielles ici, hors ligne.</span>
+        <b>{t('Figure officielle (p. {page})', { page })}</b>
+        <span>{t('Importe ton PDF du Code dans les Paramètres pour afficher les figures officielles ici, hors ligne.')} <Link to="/parametres">{t('Paramètres')}</Link></span>
       </div>
     );
-  if (err) return <div className="fig-missing">Figure p. {page} impossible à afficher : à vérifier dans le PDF.</div>;
+  if (err) return <div className="fig-missing">{t('Figure p. {page} impossible à afficher : à vérifier dans le PDF.', { page })}</div>;
   return (
     <figure className="official-fig">
-      {url ? <img src={url} alt={caption ?? `Figure officielle, page ${page}`} /> : <div className="spinner" />}
-      <figcaption><span className="badge o-official">Figure officielle FIG</span> {caption ?? ''} · p. {page}</figcaption>
+      {url ? <img src={url} alt={caption ?? t('Figure officielle, page {page}', { page })} /> : <div className="spinner" />}
+      <figcaption><span className="badge o-official">{t('Figure officielle FIG')}</span> {caption ?? ''} · p. {page}</figcaption>
     </figure>
   );
 }
@@ -117,8 +118,8 @@ export function Tree({ node, depth = 0 }: { node: DecisionNode; depth?: number }
     <div className="tree-node" style={{ marginLeft: depth ? 8 : 0 }}>
       <div className="tree-q">{node.q}{node.result ? <> : <b>{node.result}</b></> : null}</div>
       <div className="tree-branches">
-        {node.yes && <div className="tree-branch"><span className="tree-lbl yes">Oui</span><Tree node={node.yes} depth={depth + 1} /></div>}
-        {node.no && <div className="tree-branch"><span className="tree-lbl no">Non</span><Tree node={node.no} depth={depth + 1} /></div>}
+        {node.yes && <div className="tree-branch"><span className="tree-lbl yes">{t('Oui')}</span><Tree node={node.yes} depth={depth + 1} /></div>}
+        {node.no && <div className="tree-branch"><span className="tree-lbl no">{t('Non')}</span><Tree node={node.no} depth={depth + 1} /></div>}
       </div>
     </div>
   );

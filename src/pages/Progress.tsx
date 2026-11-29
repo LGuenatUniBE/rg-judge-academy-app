@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { locale, t } from '../i18n/i18n';
 import { Link } from 'react-router-dom';
 import { useContent } from '../content/store';
 import { Bar, Card, Page, fmtMin } from '../ui/kit';
@@ -38,42 +39,42 @@ export function Progress() {
   const errs = frequentErrors(att);
   const weak = weaknesses(att).slice(0, 5);
   return (
-    <Page title="Progression" subtitle="Ce que tu as vu, et ce que tu as réellement retenu">
+    <Page title={t('Progression')} subtitle={t('Ce que tu as vu, et ce que tu as réellement retenu')}>
       <div className="stats">
-        <Stat n={streak(new Set(days))} l="jours de suite" />
-        <Stat n={fmtMin(totalSec)} l="d’étude" />
-        <Stat n={att.length ? `${Math.round((ok / att.length) * 100)} %` : '–'} l="réussite globale" />
-        <Stat n={cards.length} l="cartes en mémoire" />
+        <Stat n={streak(new Set(days))} l={t('jours de suite')} />
+        <Stat n={fmtMin(totalSec)} l={t('d’étude')} />
+        <Stat n={att.length ? `${Math.round((ok / att.length) * 100)} %` : '–'} l={t('réussite globale')} />
+        <Stat n={cards.length} l={t('cartes en mémoire')} />
       </div>
       <Card>
-        <h3>Règles : consulté ≠ maîtrisé</h3>
+        <h3>{t('Règles : consulté ≠ maîtrisé')}</h3>
         {levels.map((n, i) => (
-          <div key={i} className="row-between small"><span>{MASTERY_LABELS[i]}</span><span>{n}</span></div>
+          <div key={i} className="row-between small"><span>{t(MASTERY_LABELS[i])}</span><span>{n}</span></div>
         ))}
-        <div className="stack-bar" aria-label="Répartition de la maîtrise">
+        <div className="stack-bar" aria-label={t('Répartition de la maîtrise')}>
           {levels.map((n, i) => <span key={i} className={`m-${i}`} style={{ flex: n }} />)}
         </div>
-        <p className="tiny muted">« Acquis » demande des bonnes réponses sur au moins 2 jours ; « Maîtrisé », au moins 3 jours répartis sur une semaine.</p>
+        <p className="tiny muted">{t('« Acquis » demande des bonnes réponses sur au moins 2 jours ; « Maîtrisé », au moins 3 jours répartis sur une semaine.')}</p>
       </Card>
-      <Card><h3>Compétences par catégorie</h3><Radar items={radar} /></Card>
+      <Card><h3>{t('Compétences par catégorie')}</h3><Radar items={radar} /></Card>
       <Card>
-        <h3>Par type de compétence</h3>
+        <h3>{t('Par type de compétence')}</h3>
         {bySkill.map((s) => (
           <div key={s.k} className="skill-row">
-            <span>{{ theory: 'Théorie', visual: 'Reconnaissance visuelle', calc: 'Calcul', situation: 'Mise en situation' }[s.k]}</span>
+            <span>{t({ theory: 'Théorie', visual: 'Reconnaissance visuelle', calc: 'Calcul', situation: 'Mise en situation' }[s.k])}</span>
             <Bar value={s.rate} tone={s.k === 'visual' ? 'lav' : s.k === 'calc' ? 'navy' : 'sage'} />
             <span className="tiny muted">{s.n ? `${Math.round(s.rate * 100)} % · ${s.n}` : '–'}</span>
           </div>
         ))}
       </Card>
-      <Card><h3>Résultats récents</h3><Trend sessions={ses} /></Card>
-      <Card><h3>Calendrier d’activité</h3><Calendar days={new Set(days)} /></Card>
+      <Card><h3>{t('Résultats récents')}</h3><Trend sessions={ses} /></Card>
+      <Card><h3>{t('Calendrier d’activité')}</h3><Calendar days={new Set(days)} /></Card>
       <Card>
-        <h3>Points faibles</h3>
-        {weak.length ? weak.map(([id]) => <Link key={id} to={`/bibliotheque/r/${id}`} className="rule-line"><span>{c.ruleById.get(id)?.title ?? id}</span><span className="badge b-warn">à revoir</span></Link>) : <p className="small muted">Pas encore assez de réponses.</p>}
-        {errs.length > 0 && <p className="small">{errs.length} question(s) ratée(s) plusieurs fois. <Link to="/tests/run?mode=errors">Test ciblé</Link></p>}
+        <h3>{t('Points faibles')}</h3>
+        {weak.length ? weak.map(([id]) => <Link key={id} to={`/bibliotheque/r/${id}`} className="rule-line"><span>{c.ruleById.get(id)?.title ?? id}</span><span className="badge b-warn">{t('à revoir')}</span></Link>) : <p className="small muted">{t('Pas encore assez de réponses.')}</p>}
+        {errs.length > 0 && <p className="small">{t('{n} question(s) ratée(s) plusieurs fois.', { n: errs.length })} <Link to="/tests/run?mode=errors">{t('Test ciblé')}</Link></p>}
       </Card>
-      <Link className="btn ghost block" to="/couverture">Matrice de couverture du Code</Link>
+      <Link className="btn ghost block" to="/couverture">{t('Matrice de couverture du Code')}</Link>
     </Page>
   );
 }
@@ -85,7 +86,7 @@ function Radar({ items }: { items: { label: string; v: number }[] }) {
   const pt = (i: number, r: number) => [cx + r * Math.sin((2 * Math.PI * i) / n), cy - r * Math.cos((2 * Math.PI * i) / n)];
   const poly = items.map((it, i) => pt(i, R * Math.max(0.03, it.v)).join(',')).join(' ');
   return (
-    <svg viewBox="0 0 300 245" className="chart" role="img" aria-label="Radar des compétences par catégorie">
+    <svg viewBox="0 0 300 245" className="chart" role="img" aria-label={t('Radar des compétences par catégorie')}>
       {[0.25, 0.5, 0.75, 1].map((k) => <polygon key={k} points={items.map((_, i) => pt(i, R * k).join(',')).join(' ')} className="grid-line" />)}
       {items.map((_, i) => { const [x, y] = pt(i, R); return <line key={i} x1={cx} y1={cy} x2={x} y2={y} className="grid-line" />; })}
       <polygon points={poly} className="radar-area" />
@@ -96,11 +97,11 @@ function Radar({ items }: { items: { label: string; v: number }[] }) {
 
 function Trend({ sessions }: { sessions: SessionLog[] }) {
   const s = sessions.filter((x) => x.items > 0).slice(-20);
-  if (s.length < 2) return <p className="small muted">La courbe apparaît après 2 sessions.</p>;
+  if (s.length < 2) return <p className="small muted">{t('La courbe apparaît après 2 sessions.')}</p>;
   const W = 300, H = 120;
   const pts = s.map((x, i) => [10 + (i * (W - 20)) / (s.length - 1), H - 10 - (x.correct / x.items) * (H - 20)]);
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Taux de réussite des 20 dernières sessions">
+    <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label={t('Taux de réussite des 20 dernières sessions')}>
       {[0, 0.5, 1].map((k) => <line key={k} x1={10} x2={W - 10} y1={H - 10 - k * (H - 20)} y2={H - 10 - k * (H - 20)} className="grid-line" />)}
       <polyline points={pts.map((p) => p.join(',')).join(' ')} className="trend-line" />
       {pts.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} className="trend-dot" />)}
@@ -116,8 +117,8 @@ function Calendar({ days }: { days: Set<number> }) {
   const start = today - startDow - (weeks - 1) * 7;
   const cells = Array.from({ length: weeks * 7 }, (_, i) => start + i);
   return (
-    <div className="calendar" role="img" aria-label={`${days.size} jours d’activité`}>
-      {cells.map((d) => <span key={d} className={`cal ${days.has(d) ? 'on' : ''} ${d > today ? 'future' : ''}`} title={new Date(d * DAY).toLocaleDateString('fr')} />)}
+    <div className="calendar" role="img" aria-label={t('{n} jours d’activité', { n: days.size })}>
+      {cells.map((d) => <span key={d} className={`cal ${days.has(d) ? 'on' : ''} ${d > today ? 'future' : ''}`} title={new Date(d * DAY).toLocaleDateString(locale())} />)}
     </div>
   );
 }

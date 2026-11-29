@@ -1,4 +1,5 @@
 import type { ContentBundle, VerifStatus } from '../domain/types';
+import { t as tr } from '../i18n/i18n';
 
 /**
  * Coverage matrix, computed from the content itself (never hard-coded), so it cannot claim more than exists.
@@ -40,8 +41,8 @@ export function coverageMatrix(c: ContentBundle): SectionCoverage[] {
     if (hasReview) status = 'needs_review';
     if (!paragraphs) status = 'untreated';
     const remaining = paragraphsWithContent >= paragraphs && paragraphs > 0
-      ? (hasReview ? 'Points signalés à vérifier' : 'Vérification humaine finale')
-      : `${paragraphs - paragraphsWithContent} paragraphe(s) sans contenu pédagogique`;
+      ? (hasReview ? tr('Points signalés à vérifier') : tr('Vérification humaine finale'))
+      : tr('{n} paragraphe(s) sans contenu pédagogique', { n: paragraphs - paragraphsWithContent });
     void cited;
     return { id: t.id, title: (t.title ?? `#${t.num}`).slice(0, 70), page: t.page, part: t.part, paragraphs, paragraphsWithContent, rules: rules.length, lessons, questions, flashcards, figures, dbElements: dbEls.length, status, remaining };
   });

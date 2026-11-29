@@ -4,6 +4,7 @@
  * are cropped at runtime from that local copy using the coordinates extracted at build time.
  */
 import type { PDFDocumentProxy } from 'pdfjs-dist/legacy/build/pdf.mjs';
+import { t } from '../i18n/i18n';
 import workerUrl from 'pdfjs-dist/legacy/build/pdf.worker.min.mjs?url';
 import { db, kvGet, kvSet } from '../storage/db';
 import { splitParagraphs, type Anchor } from './codeText';
@@ -27,7 +28,7 @@ export async function importPdf(file: File, expectedPages: number) {
   const buf = await file.arrayBuffer();
   const doc = await (await lib()).getDocument({ data: buf.slice(0) }).promise;
   const pages = doc.numPages;
-  const warning = pages !== expectedPages ? `Ce PDF a ${pages} pages, l’édition attendue en a ${expectedPages}. Les renvois de pages et les figures risquent d’être décalés.` : null;
+  const warning = pages !== expectedPages ? t('Ce PDF a {n} pages, l’édition attendue en a {e}. Les renvois de pages et les figures risquent d’être décalés.', { n: pages, e: expectedPages }) : null;
   await (await db()).put('blobs', new Blob([buf], { type: 'application/pdf' }), 'pdf');
   await kvSet('pdfInfo', { name: file.name, pages, size: file.size, added: Date.now() });
   docP = Promise.resolve(doc);

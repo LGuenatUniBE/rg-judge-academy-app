@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { t } from '../i18n/i18n';
 
 /** Pictogrammes DB dessinés par Léa (non officiels), servis depuis public/pictos/. */
 type PictoEntry = { file: string; label: string };
@@ -25,11 +26,11 @@ export function DbPictos({ code }: { code: string }) {
     <div className="picto-row">
       {list.map((p) => (
         <figure key={p.file} className="picto">
-          <img src={base + p.file} alt={`Pictogramme ${code}${p.label ? ` : ${p.label}` : ''}`} loading="lazy" />
-          {p.label && <figcaption>{p.label}</figcaption>}
+          <img src={base + p.file} alt={`${t('Pictogramme')} ${code}${p.label ? ` : ${t(p.label)}` : ''}`} loading="lazy" />
+          {p.label && <figcaption>{t(p.label)}</figcaption>}
         </figure>
       ))}
-      <p className="picto-note"><span className="badge o-pedagogical">Dessin de Léa · non officiel</span></p>
+      <p className="picto-note"><span className="badge o-pedagogical">{t('Dessin de Léa · non officiel')}</span></p>
     </div>
   );
 }

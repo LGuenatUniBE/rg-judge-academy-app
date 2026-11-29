@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { t } from '../i18n/i18n';
 import { Link } from 'react-router-dom';
 import { useContent } from '../content/store';
 import { Card, Page } from '../ui/kit';
@@ -32,27 +33,27 @@ export function Daily() {
       setQs(uniq.slice(0, Math.max(5, Math.round((s.dailyGoal * 60) / 40))));
     })();
   }, [c]);
-  if (!plan) return <Page title="Mon entraînement du jour" back><div className="spinner" /></Page>;
+  if (!plan) return <Page title={t('Mon entraînement du jour')} back><div className="spinner" /></Page>;
   const dueCards = plan.due.filter((x) => !x.startsWith('q:')).length;
-  if (go) return <Page title="Entraînement du jour" back="/"><Runner questions={qs} mode="practice" logMode="daily" title="Entraînement du jour" /></Page>;
+  if (go) return <Page title={t('Entraînement du jour')} back="/"><Runner questions={qs} mode="practice" logMode="daily" title={t('Entraînement du jour')} /></Page>;
   const lesson = plan.lessonId ? c.lessons.find((l) => l.id === plan.lessonId) : undefined;
   return (
-    <Page title="Mon entraînement du jour" back="/" subtitle={`Objectif : ${minutes} min`}>
+    <Page title={t('Mon entraînement du jour')} back="/" subtitle={t('Objectif : {n} min', { n: minutes })}>
       <Card>
         <ul className="plan">
-          <li><b>{qs.length}</b> questions mélangées : {plan.errors.length} erreur(s) à retravailler, {plan.weak.length} sur tes points faibles, {plan.fresh.length} nouvelles notions, {plan.visual.length} exercice(s) visuel(s)</li>
-          {dueCards > 0 && <li><b>{dueCards}</b> flashcard(s) arrivée(s) à échéance</li>}
-          {lesson && <li>Nouvelle leçon suggérée : <b>{lesson.title}</b></li>}
-          {plan.scenarioId && <li>Mini-simulation de jugement</li>}
+          <li><b>{qs.length}</b> {t('questions mélangées : {e} erreur(s) à retravailler, {w} sur tes points faibles, {f} nouvelles notions, {v} exercice(s) visuel(s)', { e: plan.errors.length, w: plan.weak.length, f: plan.fresh.length, v: plan.visual.length })}</li>
+          {dueCards > 0 && <li><b>{dueCards}</b> {t('flashcard(s) arrivée(s) à échéance')}</li>}
+          {lesson && <li>{t('Nouvelle leçon suggérée :')} <b>{lesson.title}</b></li>}
+          {plan.scenarioId && <li>{t('Mini-simulation de jugement')}</li>}
         </ul>
       </Card>
-      <button className="btn primary block" onClick={() => setGo(true)} disabled={!qs.length}>Commencer les questions</button>
+      <button className="btn primary block" onClick={() => setGo(true)} disabled={!qs.length}>{t('Commencer les questions')}</button>
       <div className="grid2">
-        {dueCards > 0 && <Link className="btn" to="/reviser">Flashcards ({dueCards})</Link>}
-        {lesson && <Link className="btn" to={`/lecon/${lesson.id}`}>Leçon : {lesson.title}</Link>}
-        {plan.scenarioId && <Link className="btn" to={`/simulateur?s=${plan.scenarioId}`}>Mini-simulation</Link>}
+        {dueCards > 0 && <Link className="btn" to="/reviser">{t('Flashcards')} ({dueCards})</Link>}
+        {lesson && <Link className="btn" to={`/lecon/${lesson.id}`}>{t('Leçon :')} {lesson.title}</Link>}
+        {plan.scenarioId && <Link className="btn" to={`/simulateur?s=${plan.scenarioId}`}>{t('Mini-simulation')}</Link>}
       </div>
-      <p className="tiny muted">Le plan s’adapte : les notions ratées récemment pèsent plus lourd, les notions maîtrisées reviennent plus rarement.</p>
+      <p className="tiny muted">{t('Le plan s’adapte : les notions ratées récemment pèsent plus lourd, les notions maîtrisées reviennent plus rarement.')}</p>
     </Page>
   );
 }

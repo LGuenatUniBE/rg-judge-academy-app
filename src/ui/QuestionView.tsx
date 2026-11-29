@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { t } from '../i18n/i18n';
 import type { Question } from '../domain/types';
 import { checkAnswer, answerText, type Given } from '../learning/check';
 import { Visual } from '../visual/Figure';
@@ -47,8 +48,8 @@ export function QuestionView({ q, mode, onDone }: { q: Question; mode: 'practice
     <div className="question">
       <div className="q-meta">
         <OriginBadge o={q.origin} />
-        <span className="badge">Niv. {q.level}</span>
-        <span className="badge">{({ theory: 'Théorie', visual: 'Visuel', calc: 'Calcul', situation: 'Mise en situation' } as const)[q.skill]}</span>
+        <span className="badge">{t('Niv. {n}', { n: q.level })}</span>
+        <span className="badge">{t(({ theory: 'Théorie', visual: 'Visuel', calc: 'Calcul', situation: 'Mise en situation' } as const)[q.skill])}</span>
       </div>
       <p className="q-prompt">{q.prompt}</p>
       {q.visual && <Visual spec={q.visual} />}
@@ -56,7 +57,7 @@ export function QuestionView({ q, mode, onDone }: { q: Question; mode: 'practice
 
       {(q.type === 'single' || q.type === 'multi' || q.type === 'truefalse') && (
         <div className="choices" role={q.type === 'multi' ? 'group' : 'radiogroup'}>
-          {q.type === 'multi' && <p className="muted small">Plusieurs réponses possibles.</p>}
+          {q.type === 'multi' && <p className="muted small">{t('Plusieurs réponses possibles.')}</p>}
           {q.choices!.map((ch) => {
             const sel = given.includes(ch.id);
             const isAns = q.answer.includes(ch.id);
@@ -71,14 +72,14 @@ export function QuestionView({ q, mode, onDone }: { q: Question; mode: 'practice
         </div>
       )}
       {(q.type === 'numeric' || q.type === 'text' || q.type === 'cloze') && (
-        <input className="input" inputMode={q.type === 'numeric' ? 'decimal' : 'text'} placeholder={q.type === 'numeric' ? 'ex. 0.30' : 'Ta réponse'} value={text} disabled={submitted}
-          onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submit()} aria-label="Réponse" />
+        <input className="input" inputMode={q.type === 'numeric' ? 'decimal' : 'text'} placeholder={q.type === 'numeric' ? t('ex. 0.30') : t('Ta réponse')} value={text} disabled={submitted}
+          onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && submit()} aria-label={t('Réponse')} />
       )}
       {q.type === 'order' && (
         <div className="order">
           <ol className="order-picked">{order.map((id) => <li key={id} onClick={() => !submitted && setOrder(order.filter((x) => x !== id))}>{q.choices!.find((c) => c.id === id)!.text}</li>)}</ol>
           <div className="choices">{shuffled.filter((c) => !order.includes(c.id)).map((ch) => <button key={ch.id} className="choice" onClick={() => setOrder([...order, ch.id])}>{ch.text}</button>)}</div>
-          {order.length > 0 && !submitted && <button className="btn ghost small" onClick={() => setOrder([])}>Recommencer</button>}
+          {order.length > 0 && !submitted && <button className="btn ghost small" onClick={() => setOrder([])}>{t('Recommencer')}</button>}
         </div>
       )}
       {q.type === 'match' && (
@@ -87,7 +88,7 @@ export function QuestionView({ q, mode, onDone }: { q: Question; mode: 'practice
             <label key={p.left} className="match-row">
               <span>{p.left}</span>
               <select value={match[p.left] ?? ''} disabled={submitted} onChange={(e) => setMatch({ ...match, [p.left]: e.target.value })}>
-                <option value="">Choisir…</option>
+                <option value="">{t('Choisir…')}</option>
                 {rights.map((r) => <option key={r} value={r}>{r.trim()}</option>)}
               </select>
             </label>
@@ -96,11 +97,11 @@ export function QuestionView({ q, mode, onDone }: { q: Question; mode: 'practice
       )}
 
       {!submitted ? (
-        <button className="btn primary block" disabled={!canSubmit} onClick={submit}>{mode === 'exam' ? 'Valider et continuer' : 'Vérifier'}</button>
+        <button className="btn primary block" disabled={!canSubmit} onClick={submit}>{mode === 'exam' ? t('Valider et continuer') : t('Vérifier')}</button>
       ) : (
         <div className={`feedback ${correct ? 'ok' : 'ko'}`} role="status">
-          <h3>{correct ? 'Correct' : 'Pas tout à fait'}</h3>
-          {!correct && <p><b>Bonne réponse :</b> {answerText(q)}</p>}
+          <h3>{correct ? t('Correct') : t('Pas tout à fait')}</h3>
+          {!correct && <p><b>{t('Bonne réponse :')}</b> {answerText(q)}</p>}
           <p>{q.explanation}</p>
           {q.choices && q.type !== 'order' && (
             <ul className="why-list">
@@ -112,13 +113,13 @@ export function QuestionView({ q, mode, onDone }: { q: Question; mode: 'practice
               {rules.map((r) => (
                 <div key={r!.id} className="ref-line">
                   <b>{r!.title}</b>
-                  {r!.exceptions?.length ? <p className="small muted">Exception : {r!.exceptions[0]}</p> : null}
+                  {r!.exceptions?.length ? <p className="small muted">{t('Exception :')} {r!.exceptions[0]}</p> : null}
                   <div>{r!.paragraphIds.slice(0, 3).map((p) => <RefChip key={p} pid={p} />)}</div>
                 </div>
               ))}
             </div>
           )}
-          <button className="btn primary block" onClick={() => onDone(!!correct, current, Date.now() - t0)} autoFocus>Continuer</button>
+          <button className="btn primary block" onClick={() => onDone(!!correct, current, Date.now() - t0)} autoFocus>{t('Continuer')}</button>
         </div>
       )}
     </div>

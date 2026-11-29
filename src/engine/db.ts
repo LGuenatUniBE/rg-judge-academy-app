@@ -1,4 +1,5 @@
 import type { DbElement, ScenarioElement } from '../domain/types';
+import { t as tr } from '../i18n/i18n';
 import { classifyDeviation, fromC, toC, BALANCE_PENALTIES, LOSS_PENALTIES, missingGroupPenalty, highestDb } from './scoring';
 
 export interface DbVerdict {
@@ -19,53 +20,53 @@ export function evaluateDb(el: ScenarioElement, table: Map<string, DbElement>, s
   const db = el.dbCode ? table.get(el.dbCode) : undefined;
   if (!db) {
     v.valid = false;
-    v.reasons.push({ text: 'Élément absent des tableaux de difficultés : aucune valeur.', ref: 'I.B.1.3' });
+    v.reasons.push({ text: tr('Élément absent des tableaux de difficultés : aucune valeur.'), ref: 'I.B.1.3' });
     return v;
   }
   for (const d of el.deviations ?? []) {
     const c = classifyDeviation(d.degrees);
     if (c.cls === 'none') continue;
-    v.ePenalties.push({ text: `Écart ${c.cls === 'small' ? 'faible' : c.cls === 'medium' ? 'moyen' : 'important'} (${d.degrees}°) : ${d.segment}`, amount: c.ePenalty, ref: 'I.B.2.5.2' });
+    v.ePenalties.push({ text: `${tr(c.cls === 'small' ? 'Écart faible' : c.cls === 'medium' ? 'Écart moyen' : 'Écart important')} (${d.degrees}°) : ${d.segment}`, amount: c.ePenalty, ref: 'I.B.2.5.2' });
     if (!c.dbValid) {
       v.valid = false;
-      v.reasons.push({ text: `Écart de plus de 20° (${d.segment}) : la forme n'est pas suffisamment reconnaissable.`, ref: 'I.B.2.5.4' });
+      v.reasons.push({ text: tr("Écart de plus de 20° ({s}) : la forme n'est pas suffisamment reconnaissable.", { s: d.segment }), ref: 'I.B.2.5.4' });
     }
   }
-  if (el.outsideStart) { v.valid = false; v.reasons.push({ text: 'Difficulté commencée hors du praticable : non évaluée.', ref: 'I.A.7.6.1' }); }
-  if (el.afterMusic) { v.valid = false; v.reasons.push({ text: 'Une partie de la difficulté est exécutée après la fin de la musique.', ref: 'I.B.2.7' }); }
-  if (el.landingOnKnee) { v.valid = false; v.reasons.push({ text: 'Réception sur le(s) genou(x).', ref: 'I.B.2.7' }); }
+  if (el.outsideStart) { v.valid = false; v.reasons.push({ text: tr('Difficulté commencée hors du praticable : non évaluée.'), ref: 'I.A.7.6.1' }); }
+  if (el.afterMusic) { v.valid = false; v.reasons.push({ text: tr('Une partie de la difficulté est exécutée après la fin de la musique.'), ref: 'I.B.2.7' }); }
+  if (el.landingOnKnee) { v.valid = false; v.reasons.push({ text: tr('Réception sur le(s) genou(x).'), ref: 'I.B.2.7' }); }
   if (el.lossOfBalance === 'support') {
     v.valid = false;
-    v.reasons.push({ text: "Perte d'équilibre avec appui sur 1 ou 2 mains ou sur l'engin.", ref: 'I.B.2.7' });
-    v.ePenalties.push({ text: "Perte d'équilibre avec appui (mains ou engin)", amount: BALANCE_PENALTIES.support, ref: 'I.D.3.1' });
+    v.reasons.push({ text: tr("Perte d'équilibre avec appui sur 1 ou 2 mains ou sur l'engin."), ref: 'I.B.2.7' });
+    v.ePenalties.push({ text: tr("Perte d'équilibre avec appui (mains ou engin)"), amount: BALANCE_PENALTIES.support, ref: 'I.D.3.1' });
   }
   if (el.lossOfBalance === 'fall') {
     v.valid = false;
-    v.reasons.push({ text: "Perte totale d'équilibre avec chute.", ref: 'I.B.2.7' });
-    v.ePenalties.push({ text: "Perte totale d'équilibre avec chute", amount: BALANCE_PENALTIES.fall, ref: 'I.D.3.1' });
+    v.reasons.push({ text: tr("Perte totale d'équilibre avec chute."), ref: 'I.B.2.7' });
+    v.ePenalties.push({ text: tr("Perte totale d'équilibre avec chute"), amount: BALANCE_PENALTIES.fall, ref: 'I.D.3.1' });
   }
   if (el.apparatusLost) {
     v.valid = false;
-    v.reasons.push({ text: "Perte de l'engin pendant la difficulté.", ref: 'I.B.2.7' });
-    v.ePenalties.push({ text: "Perte de l'engin (ici : sans déplacement)", amount: LOSS_PENALTIES.noTravel, ref: 'I.D.5.1' });
+    v.reasons.push({ text: tr("Perte de l'engin pendant la difficulté."), ref: 'I.B.2.7' });
+    v.ePenalties.push({ text: tr("Perte de l'engin (ici : sans déplacement)"), amount: LOSS_PENALTIES.noTravel, ref: 'I.D.5.1' });
   }
   if (el.apparatusElementValid === false) {
     v.valid = false;
-    v.reasons.push({ text: "Pas d'élément technique d'engin valide (au moins 1 requis).", ref: 'I.B.2.6.1' });
+    v.reasons.push({ text: tr("Pas d'élément technique d'engin valide (au moins 1 requis)."), ref: 'I.B.2.6.1' });
   }
   if (el.repeatedApparatusElement) {
     v.valid = false;
-    v.reasons.push({ text: "Élément technique d'engin identique à celui d'une DB précédente.", ref: 'I.B.3.6.1.1' });
+    v.reasons.push({ text: tr("Élément technique d'engin identique à celui d'une DB précédente."), ref: 'I.B.3.6.1.1' });
   }
   for (const f of el.extraEFaults ?? []) v.ePenalties.push({ text: f.label, amount: f.amount, ref: 'I.D.3.1' });
   if (v.valid && seenCodes.has(db.code) && !inSeries) {
     v.valid = false;
-    v.reasons.push({ text: 'Même DB (même case du tableau) déjà exécutée : répétition non valide (sans pénalité).', ref: 'I.B.2.4.2' });
+    v.reasons.push({ text: tr('Même DB (même case du tableau) déjà exécutée : répétition non valide (sans pénalité).'), ref: 'I.B.2.4.2' });
   }
   if (v.valid) {
     v.value = db.value;
     seenCodes.add(db.code);
-    v.reasons.push({ text: `DB valide : ${db.code} = ${db.value.toFixed(2)} p. (tableau p. ${db.page}).`, ref: db.group === 'jump' ? 'I.B.9' : db.group === 'balance' ? 'I.B.11' : 'I.B.13' });
+    v.reasons.push({ text: tr('DB valide : {c} = {v} p. (tableau p. {p}).', { c: db.code, v: db.value.toFixed(2), p: db.page }), ref: db.group === 'jump' ? 'I.B.9' : db.group === 'balance' ? 'I.B.11' : 'I.B.13' });
   }
   return v;
 }

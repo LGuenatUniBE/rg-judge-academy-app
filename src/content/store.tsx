@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { t, type Lang } from '../i18n/i18n';
 import type { ContentBundle, DbElement, OfficialParagraph, Question, Rule } from '../domain/types';
 
 interface Indexed extends ContentBundle {
@@ -19,18 +20,20 @@ export function indexBundle(b: ContentBundle): Indexed {
   };
 }
 
-/** Content is fetched at runtime from /content/bundle.json (cached by the service worker for offline use). */
-export function ContentProvider({ children }: { children: ReactNode }) {
+/** Content is fetched at runtime from /content/bundle[.de|.en].json (cached by the service worker for offline use). */
+export const bundleFile = (lang: Lang) => (lang === 'fr' ? 'bundle.json' : `bundle.${lang}.json`);
+
+export function ContentProvider({ children, lang }: { children: ReactNode; lang: Lang }) {
   const [b, setB] = useState<Indexed | null>(null);
   const [err, setErr] = useState<string | null>(null);
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}content/bundle.json`)
+    fetch(`${import.meta.env.BASE_URL}content/${bundleFile(lang)}`)
       .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
       .then((j) => setB(indexBundle(j)))
       .catch((e) => setErr(String(e)));
-  }, []);
-  if (err) return <div className="boot">Impossible de charger le contenu du Code ({err}). Reconnecte-toi une fois à Internet pour le télécharger.</div>;
-  if (!b) return <div className="boot"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="" style={{ width: 150 }} /><div className="spinner" />Chargement du Code…</div>;
+  }, [lang]);
+  if (err) return <div className="boot">{t('Impossible de charger le contenu du Code ({err}). Reconnecte-toi une fois à Internet pour le télécharger.', { err })}</div>;
+  if (!b) return <div className="boot"><img src={`${import.meta.env.BASE_URL}logo.png`} alt="" style={{ width: 150 }} /><div className="spinner" />{t('Chargement du Code…')}</div>;
   return <Ctx.Provider value={b}>{children}</Ctx.Provider>;
 }
 
@@ -46,6 +49,6 @@ export function useRef_() {
   return useMemo(() => (pid: string) => {
     const p = c.paraById.get(pid);
     if (!p) return pid;
-    return `#${p.num} · p. ${p.page} · ${p.part === 'I' ? 'Individuel' : 'Ensembles'} ${p.chapter}`;
+    return `#${p.num} · p. ${p.page} · ${p.part === 'I' ? t('Individuel') : t('Ensembles')} ${p.chapter}`;
   }, [c]);
 }
