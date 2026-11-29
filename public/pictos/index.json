@@ -1,0 +1,960 @@
+{
+"2.1003": [
+{
+"file": "equilibres/2.1003.svg",
+"label": "avec aide"
+}
+],
+"2.1005": [
+{
+"file": "equilibres/2.1005.svg",
+"label": "pied au-dessus de la tête, sans aide"
+}
+],
+"2.101": [
+{
+"file": "equilibres/2.101-a.svg",
+"label": "passé devant (profil)"
+},
+{
+"file": "equilibres/2.101-b.svg",
+"label": "passé de côté (face)"
+},
+{
+"file": "equilibres/2.101-c.svg",
+"label": "avec flexion du haut du dos"
+}
+],
+"2.1104": [
+{
+"file": "equilibres/2.1104.svg",
+"label": "avec aide, tronc à l’horizontale"
+}
+],
+"2.1106": [
+{
+"file": "equilibres/2.1106-a.svg",
+"label": "sans aide, tronc à l’horizontale"
+},
+{
+"file": "equilibres/2.1106-b.svg",
+"label": "sans aide, tronc plus bas"
+},
+{
+"file": "equilibres/2.1106-c.svg",
+"label": "anneau sans aide"
+}
+],
+"2.1202": [
+{
+"file": "equilibres/2.1202.svg",
+"label": "attitude"
+}
+],
+"2.1203": [
+{
+"file": "equilibres/2.1203-a.svg",
+"label": "boucle avec aide"
+},
+{
+"file": "equilibres/2.1203-b.svg",
+"label": "jambe sur l’épaule"
+}
+],
+"2.1204": [
+{
+"file": "equilibres/2.1204-a.svg",
+"label": "boucle sans aide"
+},
+{
+"file": "equilibres/2.1204-b.svg",
+"label": "attitude avec cambré"
+}
+],
+"2.1301": [
+{
+"file": "equilibres/2.1301.svg",
+"label": ""
+}
+],
+"2.1402": [
+{
+"file": "equilibres/2.1402.svg",
+"label": "avec aide"
+}
+],
+"2.1403": [
+{
+"file": "equilibres/2.1403.svg",
+"label": "sans aide"
+}
+],
+"2.1501": [
+{
+"file": "equilibres/2.1501.svg",
+"label": "couchée, tronc soulevé"
+}
+],
+"2.1503": [
+{
+"file": "equilibres/2.1503.svg",
+"label": "Kabaeva, avec aide"
+}
+],
+"2.1504": [
+{
+"file": "equilibres/2.1504.svg",
+"label": "Kabaeva, sans aide"
+}
+],
+"2.1604": [
+{
+"file": "equilibres/2.1604.svg",
+"label": "couchée tronc soulevé → poitrine"
+}
+],
+"2.1703": [
+{
+"file": "equilibres/2.1703.svg",
+"label": "du genou à debout"
+}
+],
+"2.1803": [
+{
+"file": "equilibres/2.1803.svg",
+"label": "jambe à l’horizontale, 3 formes"
+}
+],
+"2.1805": [
+{
+"file": "equilibres/2.1805.svg",
+"label": "jambe au-dessus de l’horizontale, 3 formes"
+}
+],
+"2.1904": [
+{
+"file": "equilibres/2.1904.svg",
+"label": "grand écart arrière ⇄ grand écart avant cambré"
+}
+],
+"2.201": [
+{
+"file": "equilibres/2.201.svg",
+"label": ""
+}
+],
+"2.202": [
+{
+"file": "equilibres/2.202.svg",
+"label": ""
+}
+],
+"2.203": [
+{
+"file": "equilibres/2.203.svg",
+"label": ""
+}
+],
+"2.303": [
+{
+"file": "equilibres/2.303.svg",
+"label": "avec aide"
+}
+],
+"2.305": [
+{
+"file": "equilibres/2.305.svg",
+"label": "sans aide"
+}
+],
+"2.404": [
+{
+"file": "equilibres/2.404.svg",
+"label": "avec aide"
+}
+],
+"2.406": [
+{
+"file": "equilibres/2.406.svg",
+"label": "sans aide"
+}
+],
+"2.506": [
+{
+"file": "equilibres/2.506-a.svg",
+"label": "depuis la station debout"
+},
+{
+"file": "equilibres/2.506-b.svg",
+"label": "depuis la position assise"
+}
+],
+"2.602": [
+{
+"file": "equilibres/2.602.svg",
+"label": ""
+}
+],
+"2.603": [
+{
+"file": "equilibres/2.603.svg",
+"label": ""
+}
+],
+"2.703": [
+{
+"file": "equilibres/2.703.svg",
+"label": "avec aide"
+}
+],
+"2.705": [
+{
+"file": "equilibres/2.705.svg",
+"label": "sans aide"
+}
+],
+"2.804": [
+{
+"file": "equilibres/2.804.svg",
+"label": "avec aide"
+}
+],
+"2.806": [
+{
+"file": "equilibres/2.806.svg",
+"label": "sans aide"
+}
+],
+"2.902": [
+{
+"file": "equilibres/2.902.svg",
+"label": ""
+}
+],
+"2.903": [
+{
+"file": "equilibres/2.903.svg",
+"label": ""
+}
+],
+"2.904": [
+{
+"file": "equilibres/2.904.svg",
+"label": "avec cambré"
+}
+],
+"3.1003": [
+{
+"file": "pirouettes/3.1003.svg",
+"label": "avec aide"
+}
+],
+"3.1005": [
+{
+"file": "pirouettes/3.1005.svg",
+"label": "pied au-dessus de la tête, sans aide"
+}
+],
+"3.101": [
+{
+"file": "pirouettes/3.101-a.svg",
+"label": "passé devant (profil)"
+},
+{
+"file": "pirouettes/3.101-b.svg",
+"label": "passé de côté (face)"
+}
+],
+"3.1104": [
+{
+"file": "pirouettes/3.1104.svg",
+"label": "avec aide, tronc à l’horizontale"
+}
+],
+"3.1105": [
+{
+"file": "pirouettes/3.1105-a.svg",
+"label": "sans aide, tronc à l’horizontale"
+},
+{
+"file": "pirouettes/3.1105-b.svg",
+"label": "sans aide, tronc plus bas"
+},
+{
+"file": "pirouettes/3.1105-c.svg",
+"label": "anneau sans aide (Sakura)"
+}
+],
+"3.1203": [
+{
+"file": "pirouettes/3.1203.svg",
+"label": "attitude"
+}
+],
+"3.1205": [
+{
+"file": "pirouettes/3.1205-a.svg",
+"label": "anneau sans aide"
+},
+{
+"file": "pirouettes/3.1205-b.svg",
+"label": "attitude avec cambré"
+}
+],
+"3.1303": [
+{
+"file": "pirouettes/3.1303-a.svg",
+"label": "anneau avec aide"
+},
+{
+"file": "pirouettes/3.1303-b.svg",
+"label": "jambe sur l’épaule"
+}
+],
+"3.1405": [
+{
+"file": "pirouettes/3.1405-a.svg",
+"label": "Kabaeva : jambe libre tendue"
+},
+{
+"file": "pirouettes/3.1405-b.svg",
+"label": "Kramarenko : jambe libre fléchie à 30°"
+}
+],
+"3.1501": [
+{
+"file": "pirouettes/3.1501.svg",
+"label": ""
+}
+],
+"3.1601": [
+{
+"file": "pirouettes/3.1601.svg",
+"label": "fouetté en passé"
+}
+],
+"3.1602": [
+{
+"file": "pirouettes/3.1602.svg",
+"label": "fouetté jambe tendue à l’horizontale"
+}
+],
+"3.1704": [
+{
+"file": "pirouettes/3.1704.svg",
+"label": "illusion en arrière"
+}
+],
+"3.1801": [
+{
+"file": "pirouettes/3.1801.svg",
+"label": "Ralenkova : sur le dos"
+}
+],
+"3.1902": [
+{
+"file": "pirouettes/3.1902.svg",
+"label": "sur le ventre, jambes près de l’anneau"
+}
+],
+"3.2003": [
+{
+"file": "pirouettes/3.2003-a.svg",
+"label": "Ashram : biche avec aide"
+},
+{
+"file": "pirouettes/3.2003-b.svg",
+"label": "Kanaeva : écart sans aide"
+}
+],
+"3.203": [
+{
+"file": "pirouettes/3.203.svg",
+"label": "cambré puis flexion avant pendant le tour"
+}
+],
+"3.2101": [
+{
+"file": "pirouettes/3.2101.svg",
+"label": "écart au sol, tronc en avant, avec aide"
+}
+],
+"3.2202": [
+{
+"file": "pirouettes/3.2202.svg",
+"label": "écart au sol, tronc en arrière, avec aide"
+}
+],
+"3.301": [
+{
+"file": "pirouettes/3.301.svg",
+"label": ""
+}
+],
+"3.303": [
+{
+"file": "pirouettes/3.303.svg",
+"label": ""
+}
+],
+"3.403": [
+{
+"file": "pirouettes/3.403.svg",
+"label": "avec aide"
+}
+],
+"3.405": [
+{
+"file": "pirouettes/3.405.svg",
+"label": "sans aide"
+}
+],
+"3.505": [
+{
+"file": "pirouettes/3.505.svg",
+"label": "Elkatib"
+}
+],
+"3.603": [
+{
+"file": "pirouettes/3.603.svg",
+"label": "jambe libre de côté à l’horizontale"
+}
+],
+"3.604": [
+{
+"file": "pirouettes/3.604.svg",
+"label": ""
+}
+],
+"3.703": [
+{
+"file": "pirouettes/3.703.svg",
+"label": "avec aide"
+}
+],
+"3.705": [
+{
+"file": "pirouettes/3.705.svg",
+"label": "sans aide"
+}
+],
+"3.804": [
+{
+"file": "pirouettes/3.804.svg",
+"label": "avec aide"
+}
+],
+"3.805": [
+{
+"file": "pirouettes/3.805-a.svg",
+"label": "sans aide"
+},
+{
+"file": "pirouettes/3.805-b.svg",
+"label": "Raffaeli : jambe libre fléchie"
+}
+],
+"3.903": [
+{
+"file": "pirouettes/3.903.svg",
+"label": ""
+}
+],
+"3.904": [
+{
+"file": "pirouettes/3.904.svg",
+"label": ""
+}
+],
+"3.905": [
+{
+"file": "pirouettes/3.905.svg",
+"label": "avec cambré"
+}
+],
+"1.1001": [
+{
+"file": "sauts/1.1001.svg",
+"label": ""
+}
+],
+"1.101": [
+{
+"file": "sauts/1.101.svg",
+"label": ""
+}
+],
+"1.1101": [
+{
+"file": "sauts/1.1101.svg",
+"label": ""
+}
+],
+"1.1201": [
+{
+"file": "sauts/1.1201.svg",
+"label": ""
+}
+],
+"1.1301": [
+{
+"file": "sauts/1.1301.svg",
+"label": ""
+}
+],
+"1.1302": [
+{
+"file": "sauts/1.1302.svg",
+"label": ""
+}
+],
+"1.1403": [
+{
+"file": "sauts/1.1403.svg",
+"label": ""
+}
+],
+"1.1501": [
+{
+"file": "sauts/1.1501-a.svg",
+"label": "tronc droit"
+},
+{
+"file": "sauts/1.1501-b.svg",
+"label": "tronc fléchi en avant"
+}
+],
+"1.1503": [
+{
+"file": "sauts/1.1503.svg",
+"label": ""
+}
+],
+"1.1602": [
+{
+"file": "sauts/1.1602.svg",
+"label": ""
+}
+],
+"1.1604": [
+{
+"file": "sauts/1.1604.svg",
+"label": ""
+}
+],
+"1.1703": [
+{
+"file": "sauts/1.1703.svg",
+"label": ""
+}
+],
+"1.1705": [
+{
+"file": "sauts/1.1705.svg",
+"label": ""
+}
+],
+"1.1802": [
+{
+"file": "sauts/1.1802.svg",
+"label": ""
+}
+],
+"1.1804": [
+{
+"file": "sauts/1.1804.svg",
+"label": ""
+}
+],
+"1.1805": [
+{
+"file": "sauts/1.1805.svg",
+"label": ""
+}
+],
+"1.1903": [
+{
+"file": "sauts/1.1903.svg",
+"label": ""
+}
+],
+"1.1905": [
+{
+"file": "sauts/1.1905.svg",
+"label": ""
+}
+],
+"1.2002": [
+{
+"file": "sauts/1.2002.svg",
+"label": ""
+}
+],
+"1.2003": [
+{
+"file": "sauts/1.2003.svg",
+"label": ""
+}
+],
+"1.201": [
+{
+"file": "sauts/1.201.svg",
+"label": ""
+}
+],
+"1.2103": [
+{
+"file": "sauts/1.2103.svg",
+"label": ""
+}
+],
+"1.2104": [
+{
+"file": "sauts/1.2104.svg",
+"label": ""
+}
+],
+"1.2105": [
+{
+"file": "sauts/1.2105.svg",
+"label": ""
+}
+],
+"1.2205": [
+{
+"file": "sauts/1.2205.svg",
+"label": "2 sauts écart enchaînés"
+}
+],
+"1.2207": [
+{
+"file": "sauts/1.2207.svg",
+"label": "3 sauts écart enchaînés"
+}
+],
+"1.2305": [
+{
+"file": "sauts/1.2305.svg",
+"label": "écart changé, passage jambe tendue"
+}
+],
+"1.2307": [
+{
+"file": "sauts/1.2307-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.2307-b.svg",
+"label": "avec cambré"
+}
+],
+"1.2404": [
+{
+"file": "sauts/1.2404.svg",
+"label": "écart changé, passage jambe fléchie"
+}
+],
+"1.2406": [
+{
+"file": "sauts/1.2406-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.2406-b.svg",
+"label": "avec cambré"
+}
+],
+"1.2503": [
+{
+"file": "sauts/1.2503-a.svg",
+"label": "écart latéral, tronc droit"
+},
+{
+"file": "sauts/1.2503-b.svg",
+"label": "écart latéral, tronc fléchi en avant"
+}
+],
+"1.2505": [
+{
+"file": "sauts/1.2505-a.svg",
+"label": "tronc droit + 180°"
+},
+{
+"file": "sauts/1.2505-b.svg",
+"label": "tronc fléchi + 180°"
+}
+],
+"1.2604": [
+{
+"file": "sauts/1.2604.svg",
+"label": "passage jambe fléchie, 90°"
+}
+],
+"1.2605": [
+{
+"file": "sauts/1.2605.svg",
+"label": "passage jambes tendues, 90°"
+}
+],
+"1.2702": [
+{
+"file": "sauts/1.2702.svg",
+"label": "saut de biche"
+}
+],
+"1.2704": [
+{
+"file": "sauts/1.2704-a.svg",
+"label": "biche avec anneau"
+},
+{
+"file": "sauts/1.2704-b.svg",
+"label": "biche avec cambré"
+}
+],
+"1.2804": [
+{
+"file": "sauts/1.2804.svg",
+"label": "biche + rotation du corps 180°"
+}
+],
+"1.2806": [
+{
+"file": "sauts/1.2806-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.2806-b.svg",
+"label": "avec cambré"
+}
+],
+"1.2904": [
+{
+"file": "sauts/1.2904.svg",
+"label": "biche changé, passage jambe tendue"
+}
+],
+"1.2906": [
+{
+"file": "sauts/1.2906-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.2906-b.svg",
+"label": "avec cambré"
+}
+],
+"1.3002": [
+{
+"file": "sauts/1.3002.svg",
+"label": "fouetté, jambe à l’horizontale"
+}
+],
+"1.3003": [
+{
+"file": "sauts/1.3003-a.svg",
+"label": "plus grande amplitude"
+},
+{
+"file": "sauts/1.3003-b.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.3003-c.svg",
+"label": "avec cambré"
+}
+],
+"1.301": [
+{
+"file": "sauts/1.301.svg",
+"label": ""
+}
+],
+"1.303": [
+{
+"file": "sauts/1.303.svg",
+"label": ""
+}
+],
+"1.3102": [
+{
+"file": "sauts/1.3102.svg",
+"label": "fouetté avec cabriole"
+}
+],
+"1.3103": [
+{
+"file": "sauts/1.3103.svg",
+"label": "fouetté avec biche"
+}
+],
+"1.3105": [
+{
+"file": "sauts/1.3105-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.3105-b.svg",
+"label": "avec cambré"
+}
+],
+"1.3203": [
+{
+"file": "sauts/1.3203.svg",
+"label": "entrelacé, jambes à l’horizontale"
+}
+],
+"1.3205": [
+{
+"file": "sauts/1.3205-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.3205-b.svg",
+"label": "avec cambré"
+}
+],
+"1.3303": [
+{
+"file": "sauts/1.3303.svg",
+"label": "biche tournant"
+}
+],
+"1.3305": [
+{
+"file": "sauts/1.3305-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.3305-b.svg",
+"label": "avec cambré"
+}
+],
+"1.3405": [
+{
+"file": "sauts/1.3405.svg",
+"label": "biche tournant changé"
+}
+],
+"1.3407": [
+{
+"file": "sauts/1.3407-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.3407-b.svg",
+"label": "avec cambré"
+}
+],
+"1.3504": [
+{
+"file": "sauts/1.3504.svg",
+"label": "jeté en tournant"
+}
+],
+"1.3505": [
+{
+"file": "sauts/1.3505.svg",
+"label": "Agiurgiuculese : anneau, appel et réception même jambe"
+}
+],
+"1.3506": [
+{
+"file": "sauts/1.3506-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.3506-b.svg",
+"label": "avec cambré"
+}
+],
+"1.3606": [
+{
+"file": "sauts/1.3606.svg",
+"label": "jeté en tournant changé"
+}
+],
+"1.3608": [
+{
+"file": "sauts/1.3608-a.svg",
+"label": "avec anneau"
+},
+{
+"file": "sauts/1.3608-b.svg",
+"label": "avec cambré"
+}
+],
+"1.3705": [
+{
+"file": "sauts/1.3705.svg",
+"label": "butterfly en 3 temps : appel, demi-tour en l’air, réception (au moins 180°)"
+}
+],
+"1.401": [
+{
+"file": "sauts/1.401.svg",
+"label": ""
+}
+],
+"1.403": [
+{
+"file": "sauts/1.403.svg",
+"label": ""
+}
+],
+"1.502": [
+{
+"file": "sauts/1.502.svg",
+"label": ""
+}
+],
+"1.503": [
+{
+"file": "sauts/1.503.svg",
+"label": ""
+}
+],
+"1.602": [
+{
+"file": "sauts/1.602.svg",
+"label": ""
+}
+],
+"1.603": [
+{
+"file": "sauts/1.603.svg",
+"label": ""
+}
+],
+"1.702": [
+{
+"file": "sauts/1.702.svg",
+"label": ""
+}
+],
+"1.704": [
+{
+"file": "sauts/1.704.svg",
+"label": ""
+}
+],
+"1.802": [
+{
+"file": "sauts/1.802.svg",
+"label": ""
+}
+],
+"1.804": [
+{
+"file": "sauts/1.804.svg",
+"label": ""
+}
+],
+"1.901": [
+{
+"file": "sauts/1.901.svg",
+"label": ""
+}
+]
+}

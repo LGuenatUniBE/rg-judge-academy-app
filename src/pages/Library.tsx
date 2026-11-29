@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useContent } from '../content/store';
+import { DbPictos } from '../ui/Picto';
 import { Card, Empty, OfficialFigure, OfficialText, OriginBadge, Page, RefChip, Segmented, StatusBadge, useOfficialTexts } from '../ui/kit';
 import { favorites, getNote, setNote, toggleFavorite } from '../storage/progress';
 import { db } from '../storage/db';
@@ -187,6 +188,7 @@ export function DbPage() {
   const same = c.db.filter((x) => x.group === d.group && x.row === d.row && x.page === d.page && x.code !== d.code);
   return (
     <Page title={`DB ${d.code}`} back subtitle={`${{ jump: 'Saut', balance: 'Équilibre', rotation: 'Rotation' }[d.group]} · ${d.value.toFixed(2)} p. · page ${d.page}`} actions={<FavButton id={d.code} type="db" />}>
+      <DbPictos code={d.code} />
       <OfficialFigure page={d.page} bbox={d.cellBbox} caption={`Case ${d.code}`} />
       <Card>
         {d.rowFr && <p><b>Ligne du tableau :</b> {d.rowFr}</p>}

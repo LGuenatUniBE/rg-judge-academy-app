@@ -362,3 +362,10 @@ table.cov { min-width: 640px; background: var(--surface); border-radius: 12px; }
 .modal h2 { margin-top: 0; }
 .modal ul, .disclaimer ul { padding-left: 1.1em; margin: 0.5em 0 1em; }
 .modal li, .disclaimer li { margin-bottom: 0.45em; }
+
+/* Pictogrammes DB (dessins de Léa) */
+.picto-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; justify-content: center; margin: 8px 0; }
+.picto { margin: 0; text-align: center; width: 120px; }
+.picto img { width: 120px; height: 110px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 6px; box-sizing: border-box; }
+.picto figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 3px; line-height: 1.2; }
+.picto-note { width: 100%; text-align: center; margin: 0; }
