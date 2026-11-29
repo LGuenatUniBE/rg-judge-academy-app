@@ -1,6 +1,6 @@
 # CLAUDE.md — RG Judge Academy
 
-PWA d'apprentissage du Code de pointage FIG de GR 2025-2028 (édition « valid from 1st April 2025 », 235 pages, errata 2025-02-06). Interface en français, termes officiels anglais entre parenthèses.
+PWA d'apprentissage du Code de pointage FIG de GR 2025-2028 (édition « valid from 1st April 2025 », 235 pages, errata 2025-02-06). Interface en français, allemand et anglais (sélecteur FR/DE/EN), termes officiels anglais entre parenthèses.
 
 ## Règles non négociables
 1. **Exactitude réglementaire avant tout.** Ne jamais inventer une valeur, un symbole, un critère ou une pénalité. Toute valeur vient soit du texte extrait (`content-src/generated/`), soit d'une règle rédigée qui cite ses paragraphes.
@@ -22,6 +22,7 @@ PWA d'apprentissage du Code de pointage FIG de GR 2025-2028 (édition « valid f
 | PDF | `src/pdf/pdf.ts`, `src/pdf/codeText.ts` | pdf.js (build legacy, chargé à la demande) : rendu des pages, découpe des cases, reconstruction du texte des paragraphes |
 | Visuel | `src/visual/` | Squelette 2D paramétrique (angles depuis la verticale) |
 | UI | `src/pages/`, `src/ui/` | React 19 + react-router (HashRouter), 5 onglets |
+| Traductions | `src/i18n/ui.{de,en}.json`, `content-src/i18n/{de,en}.json` | Interface : `t('texte FR')`, la chaîne FR est la clé. Contenu : clé = sha1(fr) sur 10 caractères, `npm run content` produit `bundle.{de,en}.json`. Toute nouvelle chaîne FR doit être traduite : `npm run i18n:check` |
 
 ## Commandes
 - `npm run dev`, `npm test`, `npm run build` (contenu + tsc + vite), `npm run build:app` (sans régénérer le contenu), `npm run icons`.
