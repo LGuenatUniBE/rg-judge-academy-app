@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { t } from '../i18n/i18n';
+import { ReportError } from './ReportError';
 import type { Question } from '../domain/types';
 import { checkAnswer, answerText, type Given } from '../learning/check';
 import { Visual } from '../visual/Figure';
@@ -120,6 +121,7 @@ export function QuestionView({ q, mode, onDone }: { q: Question; mode: 'practice
             </div>
           )}
           <button className="btn primary block" onClick={() => onDone(!!correct, current, Date.now() - t0)} autoFocus>{t('Continuer')}</button>
+          <ReportError kind={t('Question')} id={q.id} title={q.prompt.split('\n')[0].slice(0, 80)} module={q.module} />
         </div>
       )}
     </div>

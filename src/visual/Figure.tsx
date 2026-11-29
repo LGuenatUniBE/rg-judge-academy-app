@@ -1,4 +1,5 @@
 import { poses, solve, type Pose, type Pt } from './skeleton';
+import { t } from '../i18n/i18n';
 import type { VisualSpec } from '../domain/types';
 
 const S = 60; // px per unit
@@ -29,8 +30,8 @@ export function PoseSvg({ pose, annotate = [], size = 220, title }: { pose: Pose
   const minY = Math.min(...pts.map((p) => p.y), floorY - S * 3.4) - 20, maxY = floorY + 20;
   const opening = Math.abs(pose.legs[0].hip - pose.legs[1].hip);
   return (
-    <svg className="fig" viewBox={`${minX} ${minY} ${maxX - minX} ${maxY - minY}`} width={size} height={size} role="img" aria-label={title ?? 'Illustration pédagogique'}>
-      <title>{title ?? 'Illustration pédagogique générée (non officielle)'}</title>
+    <svg className="fig" viewBox={`${minX} ${minY} ${maxX - minX} ${maxY - minY}`} width={size} height={size} role="img" aria-label={title ?? t('Illustration pédagogique')}>
+      <title>{title ?? t('Illustration pédagogique générée (non officielle)')}</title>
       <line x1={minX} x2={maxX} y1={floorY} y2={floorY} className={pose.airborne ? 'fig-floor dashed' : 'fig-floor'} />
       {s.arms.map((a, i) => (
         <polyline key={'a' + i} points={`${sh.x},${sh.y} ${P(a.elbow).x},${P(a.elbow).y} ${P(a.hand).x},${P(a.hand).y}`} className="fig-limb fig-arm" />
@@ -64,7 +65,7 @@ export function FloorSvg({ marks }: { marks: { x: number; y: number; kind: 'ok' 
   // 13x13 m floor area, 1 unit = 10px, with 1 m surrounding zone
   const u = 14;
   return (
-    <svg className="fig" viewBox={`0 0 ${15 * u} ${15 * u}`} width={220} height={220} role="img" aria-label="Praticable 13 x 13 m">
+    <svg className="fig" viewBox={`0 0 ${15 * u} ${15 * u}`} width={220} height={220} role="img" aria-label={t('Praticable 13 x 13 m')}>
       <rect x={0} y={0} width={15 * u} height={15 * u} className="fig-zone" />
       <rect x={u} y={u} width={13 * u} height={13 * u} className="fig-mat" />
       <text x={7.5 * u} y={0.7 * u} textAnchor="middle" className="fig-small">13 m</text>
@@ -78,21 +79,21 @@ export function FloorSvg({ marks }: { marks: { x: number; y: number; kind: 'ok' 
 export function Visual({ spec, size }: { spec: VisualSpec; size?: number }) {
   if (spec.type === 'pose') {
     const make = poses[spec.pose];
-    if (!make) return <div className="warn">Illustration indisponible : {spec.pose}</div>;
+    if (!make) return <div className="warn">{t('Illustration indisponible :')} {spec.pose}</div>;
     return (
       <figure className="visual">
         <PoseSvg pose={make(spec.params ?? {})} annotate={spec.annotate} size={size} title={spec.label} />
-        <figcaption className="gen-badge">Illustration pédagogique générée · non officielle</figcaption>
+        <figcaption className="gen-badge">{t('Illustration pédagogique générée · non officielle')}</figcaption>
       </figure>
     );
   }
-  if (spec.type === 'floor') return <figure className="visual"><FloorSvg marks={spec.marks} /><figcaption className="gen-badge">Schéma pédagogique · non officiel</figcaption></figure>;
+  if (spec.type === 'floor') return <figure className="visual"><FloorSvg marks={spec.marks} /><figcaption className="gen-badge">{t('Schéma pédagogique · non officiel')}</figcaption></figure>;
   return (
     <div className="scorecard">
       <div><span>D</span><b>{spec.d.toFixed(2)}</b></div>
       <div><span>A</span><b>{spec.a.toFixed(2)}</b></div>
       <div><span>E</span><b>{spec.e.toFixed(2)}</b></div>
-      <div><span>Pén.</span><b>−{spec.pen.toFixed(2)}</b></div>
+      <div><span>{t('Pén.')}</span><b>−{spec.pen.toFixed(2)}</b></div>
     </div>
   );
 }

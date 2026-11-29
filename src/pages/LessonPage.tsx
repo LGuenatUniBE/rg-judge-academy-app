@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { t } from '../i18n/i18n';
+import { ReportError } from '../ui/ReportError';
 import { Link, useParams } from 'react-router-dom';
 import { useContent } from '../content/store';
 import { Card, Empty, OfficialFigure, OfficialText, OriginBadge, Page, RefChip, Table, Tree, Bar } from '../ui/kit';
@@ -40,6 +41,7 @@ export function LessonPage() {
       </div>
       {b.kind !== 'quiz' && <button className="btn primary block sticky-cta" onClick={next}>{last ? t('Terminer') : t('Continuer')}</button>}
       <p className="tiny muted center">{t('Références :')} {l.ruleIds.flatMap((r) => c.ruleById.get(r)?.paragraphIds.slice(0, 1) ?? []).map((p, i) => <RefChip key={i} pid={p} />)}</p>
+      <ReportError kind={t('Leçon')} id={`${l.id} (${step + 1}/${blocks.length})`} title={l.title} module={l.module} />
     </Page>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { t } from '../i18n/i18n';
+import { LangSwitch } from '../ui/LangSwitch';
 import { Link } from 'react-router-dom';
 import { useContent } from '../content/store';
 import { Bar, Card, Page } from '../ui/kit';
@@ -31,7 +32,7 @@ export function Home() {
   const st = useMemo(() => streak(new Set(days)), [days]);
   const hour = new Date().getHours();
   return (
-    <Page title={hour < 18 ? t('Bonjour') : t('Bonsoir')} subtitle={t('Code de pointage GR 2025-2028 · version du 1er avril 2025')} actions={<img src={`${import.meta.env.BASE_URL}logo-small.png`} alt="RG Judge Academy" className="head-logo" />}>
+    <Page title={hour < 18 ? t('Bonjour') : t('Bonsoir')} subtitle={t('Code de pointage GR 2025-2028 · version du 1er avril 2025')} actions={<div className="head-actions"><LangSwitch /><img src={`${import.meta.env.BASE_URL}logo-small.png`} alt="RG Judge Academy" className="head-logo" /></div>}>
       <Link to="/jour" className="card hero clickable">
         <span className="eyebrow">{t('Mon entraînement du jour')}</span>
         <h2>{todaySec >= goal ? t('Objectif atteint ✓') : t('{n} min pour ton objectif', { n: Math.max(1, Math.round((goal - todaySec) / 60)) })}</h2>

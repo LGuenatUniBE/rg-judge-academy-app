@@ -10,6 +10,8 @@ import { createHash } from 'node:crypto';
 import { modules } from '../content-src/modules';
 import { daBases } from '../content-src/da-bases';
 import { rules } from '../content-src/rules';
+import { FC, LANGS_OUT, collect, mapStrings, translator, type Dict } from './i18n/content-i18n';
+const rulesFr = rules; const glossaryFr = glossary;
 import { lessons } from '../content-src/lessons';
 import { questions } from '../content-src/questions';
 import { glossary, scenarios } from '../content-src/extras';
@@ -42,30 +44,35 @@ const db: DbElement[] = rawDb.map((r) => {
     flags,
   } satisfies DbElement;
 });
-const rowFr = (e: DbElement) => (e.group === 'jump' ? jumpRowsFr[e.row] : e.group === 'balance' ? balanceRowsFr[e.row] : rotationRowsFr[e.row]);
-const GROUP = { jump: { sub: 'sauts', table: 'Tableau des sauts' }, balance: { sub: 'equilibres', table: 'Tableau des équilibres' }, rotation: { sub: 'rotations', table: 'Tableau des rotations' } } as const;
 
-// ── automatic flashcards from curated rules + DB tables
-const flashcards: Flashcard[] = [];
-for (const r of rules) {
-  flashcards.push({ id: `fc-${r.id}`, module: r.module, submodule: r.submodule, level: (Math.min(5, r.complexity) as any), kind: r.penalty ? 'penalty' : 'rule',
-    front: r.title.includes('?') ? r.title : `Que dit le Code : « ${r.title} » ?`, back: r.summary, explanation: r.explanation, exceptions: r.exceptions, ruleIds: [r.id] });
+// ── automatic flashcards from curated rules + DB tables (templates per language)
+type Lang = 'fr' | 'de' | 'en';
+function makeFlashcards(L: Lang, rules: typeof rulesFr, db: DbElement[], glossary: typeof glossaryFr): Flashcard[] {
+  const T = FC[L];
+  const out: Flashcard[] = [];
+  for (const r of rules) {
+    out.push({ id: `fc-${r.id}`, module: r.module, submodule: r.submodule, level: (Math.min(5, r.complexity) as any), kind: r.penalty ? 'penalty' : 'rule',
+      front: r.title.includes('?') ? r.title : T.ruleFront(r.title), back: r.summary, explanation: r.explanation, exceptions: r.exceptions, ruleIds: [r.id] });
+  }
+  for (const e of db) {
+    const sub = { jump: 'sauts', balance: 'equilibres', rotation: 'rotations' }[e.group];
+    const row = e.rowFr ?? e.rowTextEn;
+    const name = e.variantFr ?? row;
+    out.push({ id: `fc-db-${e.code}`, module: 'db', submodule: sub, level: 2, kind: 'value',
+      front: T.dbFront(e.code, row, e.variantFr), back: `${e.value.toFixed(2)} p.`,
+      explanation: T.dbExpl(T.tables[e.group], e.row, e.page, !!e.variantConfidence && e.variantConfidence !== 'high'),
+      ruleIds: ['DB-VAL-01'], figure: { code: e.code, page: e.page, bbox: e.cellBbox } });
+    out.push({ id: `fc-fig-${e.code}`, module: 'db', submodule: sub, level: 2, kind: 'figure',
+      front: T.figFront, back: `${e.code} : ${name} (${e.value.toFixed(2)} p.)`,
+      ruleIds: ['DB-DEF-01'], figure: { code: e.code, page: e.page, bbox: e.cellBbox } });
+  }
+  for (const g of glossary) {
+    out.push({ id: `fc-gl-${g.en.replace(/\W+/g, '-')}`, module: g.ref?.startsWith('I.A') ? 'fondamentaux' : 'db', submodule: 'glossaire', level: 1, kind: 'definition',
+      front: `${g.term} (${g.en})`, back: g.fr, ruleIds: [] });
+  }
+  return out;
 }
-for (const e of db) {
-  const G = GROUP[e.group];
-  const name = e.variantFr ? `${e.variantFr}` : rowFr(e) ?? e.rowTextEn;
-  flashcards.push({ id: `fc-db-${e.code}`, module: 'db', submodule: G.sub, level: 2, kind: 'value',
-    front: `Valeur de la DB ${e.code} ?\n${rowFr(e) ?? e.rowTextEn}${e.variantFr ? `\nCase : ${e.variantFr}` : ''}`,
-    back: `${e.value.toFixed(2)} p.`, explanation: `${G.table}, ligne ${e.row}, p. ${e.page}.${e.variantConfidence && e.variantConfidence !== 'high' ? ' Description de la case lue sur la figure : à vérifier.' : ''}`,
-    ruleIds: ['DB-VAL-01'], figure: { code: e.code, page: e.page, bbox: e.cellBbox } });
-  flashcards.push({ id: `fc-fig-${e.code}`, module: 'db', submodule: G.sub, level: 2, kind: 'figure',
-    front: `Figure officielle : quelle difficulté ?`, back: `${e.code} : ${name} (${e.value.toFixed(2)} p.)`,
-    ruleIds: ['DB-DEF-01'], figure: { code: e.code, page: e.page, bbox: e.cellBbox } });
-}
-for (const g of glossary) {
-  flashcards.push({ id: `fc-gl-${g.en.replace(/\W+/g, '-')}`, module: g.ref?.startsWith('I.A') ? 'fondamentaux' : 'db', submodule: 'glossaire', level: 1, kind: 'definition',
-    front: `${g.term} (${g.en})`, back: g.fr, ruleIds: [] });
-}
+const flashcards = makeFlashcards('fr', rules, db, glossary);
 
 const meta: CodeMeta = {
   id: 'fig-rg-cop-2025-2028-2025-04', title: 'FIG Rhythmic Gymnastics Code of Points 2025-2028',
@@ -101,5 +108,20 @@ const json = JSON.stringify(out);
 meta.contentVersion = createHash('sha256').update(json).digest('hex').slice(0, 12);
 mkdirSync('public/content', { recursive: true });
 writeFileSync('public/content/bundle.json', JSON.stringify(out));
+// ── translated bundles (German, English): same structure, the app's French text replaced by its translation
+const src: Dict = {};
+const translatable = { modules, rules: out.rules, db, lessons, questions, glossary, scenarios, daBases };
+collect(Object.values(translatable), src);
+writeFileSync('content-src/i18n/source.fr.json', JSON.stringify(Object.fromEntries(Object.entries(src).sort()), null, 1) + '\n');
+for (const L of LANGS_OUT) {
+  const file = `content-src/i18n/${L}.json`;
+  const dict: Dict = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  const missing = new Set<string>();
+  const tr = translator(dict, missing);
+  const x = mapStrings(translatable, tr);
+  const o = { ...out, ...x, flashcards: makeFlashcards(L, x.rules, x.db, x.glossary), meta: { ...meta, lang: L } };
+  writeFileSync(`public/content/bundle.${L}.json`, JSON.stringify(o));
+  console.log(`bundle.${L}.json: ${Object.keys(src).length - missing.size}/${Object.keys(src).length} strings translated`);
+}
 writeFileSync('public/content/manifest.json', JSON.stringify({ contentVersion: meta.contentVersion, codeId: meta.id, generatedAt: meta.generatedAt }));
 console.log(`content ${meta.contentVersion}: ${paragraphs.length} paragraphs, ${rules.length} rules, ${db.length} DB, ${lessons.length} lessons, ${questions.length} questions, ${flashcards.length} flashcards`);

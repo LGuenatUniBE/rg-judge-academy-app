@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "content": "vite-node scripts/build-content.ts",
+    "i18n:check": "node scripts/i18n/ui-strings.mjs --missing de && node scripts/i18n/ui-strings.mjs --missing en && node scripts/i18n/content-check.mjs",
     "build": "npm run content && tsc -b && vite build",
     "build:app": "tsc -b && vite build",
     "preview": "vite preview",
