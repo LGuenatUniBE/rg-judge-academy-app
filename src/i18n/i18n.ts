@@ -21,11 +21,12 @@ function initialLang(): Lang {
     const v = localStorage.getItem(KEY);
     if (v === 'fr' || v === 'de' || v === 'en') return v;
   } catch { /* storage unavailable */ }
-  const nav = typeof navigator !== 'undefined' ? navigator.language.slice(0, 2) : 'fr';
-  return nav === 'de' ? 'de' : nav === 'en' ? 'en' : 'fr';
+  // First launch: English (Léa's choice, 2026-11-29). The choice made with the FR/DE/EN buttons is remembered.
+  return 'en';
 }
 
 let current: Lang = initialLang();
+if (typeof document !== 'undefined') document.documentElement.lang = current;
 const listeners = new Set<(l: Lang) => void>();
 
 export const getLang = () => current;

@@ -1,3 +1,4 @@
+import { LangSwitch } from './LangSwitch';
 import { useEffect, useState } from 'react';
 import { kvGet, kvSet } from '../storage/db';
 import { t } from '../i18n/i18n';
@@ -30,6 +31,7 @@ export function DisclaimerGate() {
   return (
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="disc-title">
       <div className="modal card">
+        <LangSwitch />
         <h2 id="disc-title">{t('Avant de commencer')}</h2>
         <DisclaimerText />
         <button className="btn primary block" onClick={async () => { await kvSet('disclaimerAccepted', true); setShow(false); }}>{t('J’ai compris')}</button>
