@@ -1,8 +1,9 @@
 import type { ModuleDef } from '../src/domain/types';
+import { groupModule } from './groups';
 
 /**
  * Sections organised for coaches (Léa, 2026-11-27): Fundamentals, DB, DA, Artistry, Execution.
- * Each section groups the relevant parts of the Code; Group exercises are not covered for now.
+ * Each section groups the relevant parts of the Code. Group exercises have their own section (content-src/groups.ts).
  */
 export const modules: ModuleDef[] = [
   {
@@ -56,4 +57,5 @@ export const modules: ModuleDef[] = [
       { id: 'engins', title: 'Fautes techniques par engin et tous engins', paragraphPrefixes: ['I.D.4', 'I.D.5', 'I.E.9'] },
     ],
   },
+  groupModule,
 ];

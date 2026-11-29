@@ -1,5 +1,6 @@
 import type { Rule } from '../src/domain/types';
 import { daBases, type DaBase } from './da-bases';
+import { groupRules } from './groups';
 
 const daSummary = (a: DaBase['apparatus']) => daBases.filter((b) => b.apparatus === a).sort((x, y) => y.value - x.value).map((b) => `${b.name} : ${b.value.toFixed(2)} p.`).join(' ; ') + '.';
 
@@ -555,4 +556,5 @@ export const rules: Rule[] = [
     title: 'Espace, continuité et musique', titleEn: 'Use of space, interruption of continuity, music',
     paragraphIds: ['I.C.9.2', 'I.C.9.2.1', 'I.C.10.2', 'I.C.10.3', 'I.C.2.4', 'I.C.2.5'],
     summary: 'Utilisation insuffisante du praticable (toutes les zones ne sont pas visitées) : 0.30. Continuité interrompue 4 secondes ou plus par une faute technique grave (perte avec grand déplacement, changement d’engin, nœud à défaire…) : 0.60, une fois par exercice ; pendant cette interruption, on ne pénalise pas d’autre composante artistique. Introduction musicale de 4 secondes ou plus : 0.30. Musique non conforme (sons non musicaux comme sirènes ou moteurs…) : 0.30.' }),
+  ...groupRules,
 ];

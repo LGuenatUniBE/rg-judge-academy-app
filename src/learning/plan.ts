@@ -40,7 +40,9 @@ export function buildSession(c: ContentBundle, f: PlanFilter): Question[] {
   if (!f.balanced) return pool.slice(0, f.count);
   // Full test: take questions in turn from each section so that D (DB, DA), A and E are all represented.
   const groups = new Map<string, Question[]>();
-  for (const q of pool) groups.set(q.module, [...(groups.get(q.module) ?? []), q]);
+  // The full test is the individual test: group exercises (part G) have their own module test.
+  const individual = new Set(c.modules.filter((m) => m.part !== 'G').map((m) => m.id));
+  for (const q of pool) if (f.module || individual.has(q.module)) groups.set(q.module, [...(groups.get(q.module) ?? []), q]);
   const out: Question[] = [];
   while (out.length < f.count && [...groups.values()].some((g) => g.length)) for (const g of groups.values()) { const q = g.shift(); if (q && out.length < f.count) out.push(q); }
   return shuffle(r, out);

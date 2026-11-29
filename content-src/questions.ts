@@ -1,4 +1,5 @@
 import type { Question } from '../src/domain/types';
+import { groupQuestions } from './groups';
 
 /** Hand-written questions. Distractors = plausible confusions between neighbouring rules. */
 const Q = (q: Omit<Question, 'origin'> & { origin?: Question['origin'] }): Question => ({ origin: 'official', ...q });
@@ -375,4 +376,5 @@ export const questions: Question[] = [
     prompt: 'Saut écart : l’ouverture est à 165° (15° d’écart) et l’élément d’engin est correct. Décision DB et Exécution ?',
     choices: [C('a', 'DB valide · E 0.30'), C('b', 'DB valide · E 0.10', '0.10 correspond à un écart de 10° au maximum.'), C('c', 'DB non valide · E 0.50', 'Non valide à partir de plus de 20°.'), C('d', 'DB valide · pas de pénalité', 'Un écart moyen est pénalisé.')],
     answer: ['a'], explanation: 'Écart moyen (11 à 20°) : DB valide, 0.30 en Exécution.' }),
+  ...groupQuestions,
 ];

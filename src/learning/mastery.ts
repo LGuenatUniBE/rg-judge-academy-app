@@ -56,3 +56,15 @@ export function streak(days: Set<number>, today = dayKey(Date.now())) {
   return n;
 }
 export { dayKey, DAY };
+
+/**
+ * Progress of a module, between 0 and 1. It moves at every step (lesson finished, answer given),
+ * not only once a rule is "Acquis" (which needs several days): each finished lesson counts as 1,
+ * each rule counts its mastery level / 4 (Consulté 25 %, En apprentissage 50 %, Acquis 75 %, Maîtrisé 100 %).
+ */
+export function moduleProgress(ruleIds: string[], lessonIds: string[], mastery: (id: string) => number, completedLessons: Set<string>) {
+  const total = ruleIds.length + lessonIds.length;
+  if (!total) return 0;
+  const done = lessonIds.filter((l) => completedLessons.has(l)).length + ruleIds.reduce((s, r) => s + mastery(r) / 4, 0);
+  return done / total;
+}

@@ -1,5 +1,6 @@
 import type { Lesson } from '../src/domain/types';
 import { daBases, type DaBase } from './da-bases';
+import { groupLessons } from './groups';
 
 const daRows = (a: DaBase['apparatus']) => daBases.filter((b) => b.apparatus === a).sort((x, y) => y.value - x.value).map((b) => [b.name, `${b.value.toFixed(2)} p.`]);
 
@@ -435,4 +436,5 @@ export const lessons: Lesson[] = [
       { kind: 'summary', items: ['Caractère partout, corps entier, visage vivant.', '2 combinaisons de pas valides, 2 changements dynamiques ou effets.', 'Liaisons logiques, accents soulignés, tout le praticable.'] },
     ],
   },
+  ...groupLessons,
 ];
