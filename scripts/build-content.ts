@@ -15,7 +15,7 @@ const rulesFr = rules; const glossaryFr = glossary;
 import { lessons } from '../content-src/lessons';
 import { questions } from '../content-src/questions';
 import { glossary, scenarios } from '../content-src/extras';
-import { balanceRowsFr, jumpRowsFr, jumpVariants, rotationRowsFr } from '../content-src/db-variants';
+import { balanceRowsFr, dbExplainFr, dbExtraTurns, jumpRowsFr, jumpVariants, rotationRowsFr } from '../content-src/db-variants';
 import type { CodeMeta, DbElement, Flashcard, OfficialParagraph } from '../src/domain/types';
 import { existsSync, writeFileSync as wf } from 'node:fs';
 import { normKey } from '../src/pdf/codeText';
@@ -39,7 +39,7 @@ const db: DbElement[] = rawDb.map((r) => {
   return {
     code: r.code, group: r.group, part: 'I', page: r.page, row: r.row,
     rowTextEn: r.row_text, rowFr: (r.group === 'jump' ? jumpRowsFr : r.group === 'balance' ? balanceRowsFr : rotationRowsFr)[r.row], value: r.column_value, cellBbox: r.cell_bbox,
-    variantFr: v?.fr, variantConfidence: v?.c,
+    variantFr: v?.fr, variantConfidence: v?.c, explFr: dbExplainFr[r.code], turns: dbExtraTurns[r.code],
     status: v ? 'needs_review' : 'extracted',
     flags,
   } satisfies DbElement;

@@ -9,7 +9,7 @@ const DISCLAIMER_ITEMS = [
   'Elle ne contient pas le Code : elle l’affiche uniquement à partir du PDF que chaque utilisatrice importe elle-même sur son appareil.',
   'Les résumés, questions, exemples et dessins sont des aides pédagogiques. Ils peuvent contenir des erreurs ou des simplifications.',
   '<b>Seul le Code de pointage officiel de la FIG fait foi.</b> L’application ne remplace ni le Code, ni une formation de juge, ni l’avis d’une juge brevetée.',
-  'L’application est fournie telle quelle, sans garantie. Ses autrices déclinent toute responsabilité quant à l’usage qui en est fait (entraînement, compétition, jugement).',
+  'L’application est fournie telle quelle, sans garantie. Son autrice décline toute responsabilité quant à l’usage qui en est fait (entraînement, compétition, jugement).',
 ];
 
 /** Shown once at first launch, and readable again in Settings. */

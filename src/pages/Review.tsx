@@ -21,14 +21,15 @@ export function Review() {
   const [mod, setMod] = useState(sp.get('module') ?? '');
   const [kind, setKind] = useState('');
   const [lvl, setLvl] = useState(0);
-  const [filter, setFilter] = useState<Filter>('due');
+  const [sub, setSub] = useState(sp.get('submodule') ?? '');
+  const [filter, setFilter] = useState<Filter>(sp.get('submodule') ? 'all' : 'due');
   const [written, setWritten] = useState(false);
   const [queue, setQueue] = useState<Flashcard[] | null>(null);
   const reload = () => allCardStates().then((s) => setStates(new Map(s.map((x) => [x.id, x]))));
   useEffect(() => { reload(); db().then((d) => d.getAll('customCards')).then(setCustom); }, []);
 
   const all = useMemo(() => [...c.flashcards, ...custom], [c, custom]);
-  const filtered = all.filter((f) => (!mod || f.module === mod) && (!kind || f.kind === kind) && (!lvl || f.level === lvl) && (() => {
+  const filtered = all.filter((f) => (!mod || f.module === mod) && (!sub || f.submodule === sub) && (!kind || f.kind === kind) && (!lvl || f.level === lvl) && (() => {
     const s = states.get(f.id);
     if (filter === 'due') return s ? isDue(s) : false;
     if (filter === 'new') return !s;
@@ -45,7 +46,8 @@ export function Review() {
       <Tabs tab={tab} setTab={setTab} />
       <Card>
         <div className="filters">
-          <label>{t('Catégorie')}<select value={mod} onChange={(e) => setMod(e.target.value)}><option value="">{t('Toutes')}</option>{c.modules.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
+          <label>{t('Catégorie')}<select value={mod} onChange={(e) => { setMod(e.target.value); setSub(''); }}><option value="">{t('Toutes')}</option>{c.modules.map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
+          {mod && <label>{t('Chapitre')}<select value={sub} onChange={(e) => setSub(e.target.value)}><option value="">{t('Tous')}</option>{c.modules.find((m) => m.id === mod)?.submodules.map((sm) => <option key={sm.id} value={sm.id}>{sm.title}</option>)}</select></label>}
           <label>{t('Type')}<select value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{t('Tous')}</option>{[['definition', 'Définition'], ['value', 'Valeur'], ['figure', 'Figure officielle'], ['penalty', 'Pénalité'], ['rule', 'Règle'], ['custom', 'Mes cartes']].map(([v, l]) => <option key={v} value={v}>{t(l)}</option>)}</select></label>
           <label>{t('Niveau')}<select value={lvl} onChange={(e) => setLvl(+e.target.value)}><option value={0}>{t('Tous')}</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}</option>)}</select></label>
         </div>

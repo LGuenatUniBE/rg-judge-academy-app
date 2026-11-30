@@ -376,3 +376,19 @@ table.cov { min-width: 640px; background: var(--surface); border-radius: 12px; }
 .lang-switch { display: inline-flex; gap: 2px; padding: 2px; border-radius: 10px; background: var(--surface-2); }
 .lang-switch button { border: 0; background: transparent; color: var(--muted, inherit); font: inherit; font-size: 0.72rem; font-weight: 700; padding: 5px 7px; border-radius: 8px; cursor: pointer; min-width: 30px; }
 .lang-switch button.on { background: var(--sage); color: #fff; }
+
+/* Chapitres de module et catalogue DB */
+.chapter { margin-top: 14px; }
+.chapter-head { display: flex; gap: 10px; align-items: baseline; }
+.chapter-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-2); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+.chapter-head h3 { margin: 0; }
+.chapter .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chapter details > summary { cursor: pointer; font-size: 0.9rem; }
+.catalogue-row > summary { cursor: pointer; line-height: 1.35; }
+.db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+.db-card { border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+.db-card .picto, .db-card .picto img { width: 100%; }
+.db-card .picto-note { display: none; }
+.db-code { font-size: 1rem; }
+.badge.value { background: var(--accent-2); color: #fff; }
+.turns { color: var(--muted); margin: 4px 0 0; }

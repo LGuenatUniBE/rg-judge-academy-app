@@ -64,7 +64,7 @@ const deviation: Gen = (_c, seed) => {
   const key = (v: boolean, p: number) => `${v ? 'v' : 'nv'}-${f2(p)}`;
   const correct = label(cl.dbValid, cl.ePenalty);
   const annotate = shape.pose.endsWith('Leap') ? ['opening', 'horizontal'] : ['horizontal'];
-  return { id: `g-dev-${shape.pose}-${dev}`, type: 'single', module: 'db', submodule: 'generalites', level: 3, skill: 'visual', ruleIds: ['DB-VAL-02'], generated: true, origin: 'fictional',
+  return { id: `g-dev-${shape.pose}-${dev}`, type: 'single', module: 'db', submodule: 'execution', level: 3, skill: 'visual', ruleIds: ['DB-VAL-02'], generated: true, origin: 'fictional',
     prompt: tr('{n} : l’angle est indiqué sur l’illustration. Écart mesuré pour {s} : {d}°. Décision ?', { n: shape.name, s: shape.seg, d: dev }),
     visual: { type: 'pose', pose: shape.pose, params: { dev }, annotate, label: tr('{n}, écart {d}°', { n: shape.name, d: dev }) },
     choices: opts.map(([v, p]) => ({ id: key(v, p), text: label(v, p) })), answer: [key(cl.dbValid, cl.ePenalty)],

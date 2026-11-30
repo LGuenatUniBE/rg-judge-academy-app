@@ -57,7 +57,7 @@ export function TestRun() {
       });
       return;
     }
-    setQs(buildSession(c, { module: sp.get('module') || undefined, level: (+(sp.get('level') ?? 0) as Level) || 0, skill: sp.get('skill') || undefined, count: +(sp.get('n') ?? 10), balanced: sp.get('balanced') === '1' }));
+    setQs(buildSession(c, { module: sp.get('module') || undefined, submodule: sp.get('submodule') || undefined, level: (+(sp.get('level') ?? 0) as Level) || 0, skill: sp.get('skill') || undefined, count: +(sp.get('n') ?? 10), balanced: sp.get('balanced') === '1' }));
   }, [sp.toString()]);
   const title = t(sp.get('title') ?? (mode === 'exam' ? 'Test' : mode === 'errors' ? 'Mes erreurs' : 'Entraînement'));
   const time = sp.get('time') ? +sp.get('time')! : undefined;

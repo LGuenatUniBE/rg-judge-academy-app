@@ -1,6 +1,7 @@
 import type { Lesson } from '../src/domain/types';
 import { daBases, type DaBase } from './da-bases';
 import { groupLessons } from './groups';
+import { rules } from './rules';
 
 const daRows = (a: DaBase['apparatus']) => daBases.filter((b) => b.apparatus === a).sort((x, y) => y.value - x.value).map((b) => [b.name, `${b.value.toFixed(2)} p.`]);
 
@@ -132,7 +133,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-DB-02', module: 'db', submodule: 'generalites', level: 2, minutes: 9,
+    id: 'L-DB-02', module: 'db', submodule: 'execution', level: 2, minutes: 9,
     title: 'Forme fixe et écarts : le feu tricolore', ruleIds: ['DB-VAL-01', 'DB-VAL-02', 'DB-VAL-03'],
     blocks: [
       { kind: 'objective', text: 'Décider si une DB est valide selon l’écart de forme, et appliquer la pénalité E.' },
@@ -149,7 +150,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-DB-03', module: 'db', submodule: 'generalites', level: 3, minutes: 10,
+    id: 'L-DB-03', module: 'db', submodule: 'base', level: 3, minutes: 10,
     title: 'DB et engin : validité et répétitions', ruleIds: ['DB-REQ-01', 'DB-REQ-02', 'DB-SAME-01', 'DB-SAME-02', 'DB-APP-01', 'DB-APP-02', 'DB-APP-04', 'DB-INV-01'],
     blocks: [
       { kind: 'objective', text: 'Vérifier les conditions de validité d’une DB : élément technique d’engin, répétitions, cas d’invalidation.' },
@@ -163,7 +164,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-J-01', module: 'db', submodule: 'sauts', level: 2, minutes: 10,
+    id: 'L-J-01', module: 'db', submodule: 'sauts-principes', level: 2, minutes: 10,
     title: 'Les sauts : règles générales', ruleIds: ['J-GEN-01', 'J-GEN-02', 'J-ROT-01', 'J-RING-01', 'J-BB-01', 'J-IMG-01', 'J-DIVE-01', 'J-APP-01'],
     blocks: [
       { kind: 'objective', text: 'Connaître les caractéristiques de base des sauts et les règles anneau, cambré, rotation.' },
@@ -191,7 +192,7 @@ export const lessons: Lesson[] = [
   },
 
   {
-    id: 'L-EQ-01', module: 'db', submodule: 'equilibres', level: 2, minutes: 8,
+    id: 'L-EQ-01', module: 'db', submodule: 'equilibres-principes', level: 2, minutes: 8,
     title: 'Les équilibres : tenir, fixer, valider', ruleIds: ['EQ-TYPE-01', 'EQ-FIX-01', 'EQ-FLAT-01', 'EQ-SUPP-01', 'EQ-RING-01', 'EQ-APP-01'],
     blocks: [
       { kind: 'objective', text: 'Savoir quand un équilibre est valide, combien il vaut sur relevé ou pied plat, et quelles fautes coûtent en Exécution.' },
@@ -207,7 +208,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-EQ-02', module: 'db', submodule: 'equilibres', level: 4, minutes: 8,
+    id: 'L-EQ-02', module: 'db', submodule: 'equilibres-principes', level: 4, minutes: 8,
     title: 'Slow turn, Fouetté et équilibres dynamiques', ruleIds: ['EQ-SLOW-01', 'EQ-DYN-01'],
     blocks: [
       { kind: 'objective', text: 'Connaître les conditions et la valeur des slow turns, et les règles du Fouetté.' },
@@ -220,7 +221,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-ROT-01', module: 'db', submodule: 'rotations', level: 2, minutes: 9,
+    id: 'L-ROT-01', module: 'db', submodule: 'pirouettes-principes', level: 2, minutes: 9,
     title: 'Les rotations : compter les tours', ruleIds: ['ROT-TYPE-01', 'ROT-COUNT-01', 'ROT-VAL-01', 'ROT-GEN-01'],
     blocks: [
       { kind: 'objective', text: 'Savoir quand un pivot est valide et calculer la valeur des tours supplémentaires.' },
@@ -235,7 +236,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-ROT-02', module: 'db', submodule: 'rotations', level: 4, minutes: 7,
+    id: 'L-ROT-02', module: 'db', submodule: 'pirouettes-principes', level: 4, minutes: 7,
     title: 'Séries, Fouetté et Illusion', ruleIds: ['ROT-SERIES-01'],
     blocks: [
       { kind: 'objective', text: 'Savoir comment se comptent une série de pivots, un Fouetté et des illusions.' },
@@ -294,7 +295,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-DA-02', module: 'da', submodule: 'bases', level: 3, minutes: 9,
+    id: 'L-DA-02', module: 'da', submodule: 'execution', level: 3, minutes: 9,
     title: 'Pourquoi ma DA ne compte pas ?', ruleIds: ['DA-REQ-01', 'DA-COMB-01', 'DA-EVAL-01', 'DA-R-01', 'DA-INV-01'],
     blocks: [
       { kind: 'objective', text: 'Repérer les pièges qui annulent une DA, pour construire un exercice sans perte.' },
@@ -412,7 +413,7 @@ export const lessons: Lesson[] = [
   },
 
   {
-    id: 'L-A-01', module: 'artistique', submodule: 'a', level: 1, minutes: 9,
+    id: 'L-A-01', module: 'artistique', submodule: 'base', level: 1, minutes: 9,
     title: 'Comment se calcule la note A', ruleIds: ['A-PRIN-01', 'A-CHAR-01', 'A-EXPR-01', 'A-STEPS-01', 'A-DYN-01', 'A-CONN-01', 'A-SPACE-01'],
     blocks: [
       { kind: 'objective', text: 'Connaître le barème artistique complet, composante par composante.' },
@@ -425,7 +426,7 @@ export const lessons: Lesson[] = [
     ],
   },
   {
-    id: 'L-A-02', module: 'artistique', submodule: 'a', level: 2, minutes: 8,
+    id: 'L-A-02', module: 'artistique', submodule: 'composantes', level: 2, minutes: 8,
     title: 'Viser une bonne note artistique', ruleIds: ['A-STEPS-01', 'A-DYN-01', 'A-CHAR-01', 'A-SPACE-01'],
     blocks: [
       { kind: 'objective', text: 'Transformer le barème en check-list de composition pour l’entraînement.' },
@@ -436,5 +437,69 @@ export const lessons: Lesson[] = [
       { kind: 'summary', items: ['Caractère partout, corps entier, visage vivant.', '2 combinaisons de pas valides, 2 changements dynamiques ou effets.', 'Liaisons logiques, accents soulignés, tout le praticable.'] },
     ],
   },
+  // ── Chapitres ajoutés le 2026-11-30 (organisation de Léa) ──
+  {
+    id: 'L-CAT-SAUTS', module: 'db', submodule: 'sauts', level: 2, minutes: 15,
+    title: 'Tous les sauts du Code et leur valeur', ruleIds: ['DB-VAL-01', 'J-ROT-01'],
+    blocks: [
+      { kind: 'objective', text: 'Parcourir tous les types de sauts du Code, avec chaque déclinaison, sa valeur et ce qui la distingue des autres.' },
+      { kind: 'text', text: 'Chaque type de saut (une ligne du tableau) a une ou plusieurs déclinaisons (une case = un code, par exemple 1.502). La valeur monte quand on ajoute une rotation, un anneau, un cambré ou quand on enlève l’aide de la main.', origin: 'pedagogical' },
+      { kind: 'catalogue', group: 'jump' },
+      { kind: 'summary', items: ['Une case du tableau = une DB, avec son code et sa valeur.', 'Rotation, anneau, cambré, sans aide : la valeur monte.', 'Entraîne-toi ensuite avec « Apprendre les valeurs ».'] },
+    ],
+  },
+  {
+    id: 'L-J-EXEC', module: 'db', submodule: 'sauts-execution', level: 3, minutes: 8,
+    title: 'Exécution des sauts : ce que déduit le jury E', ruleIds: ['J-EXEC-01', 'DB-VAL-02', 'E-SEG-01'],
+    blocks: [
+      { kind: 'objective', text: 'Savoir ce que le jury E déduit sur un saut, de l’appel à la réception, et combien.' },
+      { kind: 'text', text: 'Un saut a 3 phases : l’appel, l’envol avec la forme au point le plus haut, et la réception. Le jury D décide si la DB compte ; le jury E déduit pour chaque défaut, même si la DB est valide.', origin: 'pedagogical' },
+      { kind: 'picto', codes: ['1.2103'], caption: 'Saut écart (1.2103) : la forme attendue, jambes à 180° au point le plus haut' },
+      { kind: 'table', caption: 'Fautes propres aux sauts (tableau #3.1 de l’Exécution)', headers: ['Faute', 'Déduction'], rows: [['Forme avec petit écart (10° ou moins)', '0.10'], ['Forme avec écart moyen (11 à 20°)', '0.30'], ['Forme avec grand écart (plus de 20°), la DB ne compte pas', '0.50'], ['Technique de balancé (« kip ») : deux images au lieu d’une forme', '0.10'], ['Réception lourde', '0.10'], ['Réception incorrecte : dos visiblement cambré à la fin', '0.30']] },
+      { kind: 'table', caption: 'Fautes générales qui s’ajoutent souvent sur un saut', headers: ['Faute', 'Déduction'], rows: [['Segment mal tenu (genoux, pieds, bras…), chaque fois', '0.10'], ['Perte d’équilibre à la réception, sans déplacement', '0.10'], ['Perte d’équilibre avec déplacement (pas en plus)', '0.30'], ['Appui sur la main ou sur l’engin', '0.50'], ['Chute', '0.70']] },
+      { kind: 'example', good: false, text: 'Saut écart avec un écart moyen des jambes (environ 160°) et le dos qui se cambre à la réception : 0.30 + 0.30 = 0.60 p. La DB reste valide (écart moyen).' },
+      { kind: 'exceptions', items: ['Chaque écart de forme est déduit séparément : écart moyen de l’écart + écart moyen du tronc = 0.30 + 0.30.', 'Même segment des deux côtés en même temps (les 2 genoux fléchis) : 0.10 une seule fois.', 'La case « appui sur la main ou l’engin » n’a pas de montant chiffré dans le tableau : 0.50 est lu dans l’en-tête « Large 0.50 or more ».'] },
+      { kind: 'official', paragraphId: 'I.D.2.1.5' },
+      { kind: 'summary', items: ['En l’air : la forme (0.10, 0.30, 0.50 par écart).', 'À l’atterrissage : réception lourde 0.10, dos cambré 0.30.', 'Plus les fautes générales : segments, équilibre, chute.'] },
+    ],
+  },
+  {
+    id: 'L-CAT-EQ', module: 'db', submodule: 'equilibres', level: 2, minutes: 15,
+    title: 'Tous les équilibres du Code et leur valeur', ruleIds: ['DB-VAL-01', 'EQ-TYPE-01'],
+    blocks: [
+      { kind: 'objective', text: 'Parcourir tous les types d’équilibres du Code, avec chaque déclinaison, sa valeur et ce qui la distingue des autres.' },
+      { kind: 'text', text: 'Pour un même type, la valeur monte d’habitude quand la gymnaste lâche la jambe (sans aide), quand le tronc descend à l’horizontale ou plus bas, ou quand elle ajoute un cambré ou un anneau.', origin: 'pedagogical' },
+      { kind: 'catalogue', group: 'balance' },
+      { kind: 'summary', items: ['Avec aide → sans aide : la valeur monte.', 'Tronc droit → horizontal → plus bas : la valeur monte.', 'Entraîne-toi ensuite avec « Apprendre les valeurs ».'] },
+    ],
+  },
+  {
+    id: 'L-CAT-ROT', module: 'db', submodule: 'rotations', level: 2, minutes: 15,
+    title: 'Toutes les pirouettes du Code et leur valeur', ruleIds: ['DB-VAL-01', 'ROT-VAL-01'],
+    blocks: [
+      { kind: 'objective', text: 'Parcourir tous les types de pirouettes (rotations) du Code, avec chaque déclinaison, sa valeur de base et la valeur des tours en plus.' },
+      { kind: 'text', text: 'La valeur du tableau est celle de la rotation de base (360°, ou 180° pour quelques éléments). Chaque tour en plus ajoute 0.10 ou 0.20 selon l’élément : c’est indiqué pour chaque déclinaison.', origin: 'pedagogical' },
+      { kind: 'catalogue', group: 'rotation' },
+      { kind: 'summary', items: ['Base 360° (ou 180° quand c’est indiqué).', 'Tours en plus : +0.10 pour les pivots de base 0.10, les fouettés et quelques autres ; +0.20 pour les pivots de base 0.20 ou plus.', 'Entraîne-toi ensuite avec « Apprendre les valeurs ».'] },
+    ],
+  },
+  ...(['cerceau', 'ballon', 'massues', 'ruban', 'corde'] as const).map((a): Lesson => {
+    const R = { cerceau: 'DA-HOOP-02', ballon: 'DA-BALL-02', massues: 'DA-CLUBS-02', ruban: 'DA-RIBBON-02', corde: 'DA-ROPE-02' }[a];
+    const P = { cerceau: 'I.B.3.3.1', ballon: 'I.B.3.3.2', massues: 'I.B.3.3.3', ruban: 'I.B.3.3.4', corde: 'I.E.5.2' }[a];
+    const N = { cerceau: 'du cerceau', ballon: 'du ballon', massues: 'des massues', ruban: 'du ruban', corde: 'de la corde' }[a];
+    const T = { cerceau: 'Cerceau', ballon: 'Ballon', massues: 'Massues', ruban: 'Ruban', corde: 'Corde' }[a];
+    return {
+      id: `L-DA-P-${a.toUpperCase()}`, module: 'da', submodule: `${a}-principes`, level: 1, minutes: 5,
+      title: `${T} : les principes de base`, ruleIds: [R, 'DA-DEF-01'],
+      blocks: [
+        { kind: 'objective', text: `Connaître les groupes techniques propres ${N} : ce sont eux qui forment les bases de DA et les éléments techniques demandés pendant les DB.` },
+        { kind: 'text', text: 'Chaque engin a ses groupes techniques (tableaux #3.3) ; d’autres sont valables pour tous les engins : grands et petits lancers, reprises, maniements, équilibres instables (tableaux #3.4).', origin: 'pedagogical' },
+        { kind: 'text', text: rules.find((r) => r.id === R)!.summary },
+        { kind: 'exceptions', items: [rules.find((r) => r.id === R)!.explanation!] },
+        { kind: 'official', paragraphId: P },
+        { kind: 'summary', items: ['La technique typique de l’engin doit dominer la composition.', 'Ces groupes techniques servent à construire les DA et à valider les DB (au moins 1 élément technique par DB).'] },
+      ],
+    };
+  }),
   ...groupLessons,
 ];

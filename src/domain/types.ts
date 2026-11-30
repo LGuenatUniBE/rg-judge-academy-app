@@ -56,6 +56,9 @@ export interface DbElement {
   value: number; // points, from the column of the official table
   cellBbox: [number, number, number, number]; // PDF points, top-left origin, for rendering the official figure
   variantFr?: string; // pedagogical description of the specific drawing in the cell
+  explFr?: string;
+  /** rotations only: value of extra turns (#12.2.5 to #12.2.8); add 0 = no extra value, null = to be checked */
+  turns?: { add: number | null; deg: 180 | 360; ref: string }; // pedagogical explanation of what distinguishes this code (Léa's review)
   variantConfidence?: 'high' | 'medium' | 'low';
   status: VerifStatus;
   flags?: string[];
@@ -100,7 +103,8 @@ export interface ModuleDef {
   icon: string;
   description: string;
   paragraphPrefixes: string[]; // official sections covered by this module
-  submodules: { id: string; title: string; paragraphPrefixes: string[] }[];
+  /** Chapters of the module, shown in this order. `catalogue`: chapter listing every element of a DB table with Léa's pictograms. */
+  submodules: { id: string; title: string; paragraphPrefixes: string[]; catalogue?: 'jump' | 'balance' | 'rotation' }[];
 }
 
 export type Level = 1 | 2 | 3 | 4 | 5;
@@ -119,6 +123,8 @@ export type LessonBlock =
   | { kind: 'visual'; spec: VisualSpec; caption?: string }
   | { kind: 'figure'; code?: string; page: number; bbox?: [number, number, number, number]; caption: string }
   | { kind: 'quiz'; questionIds: string[] }
+  | { kind: 'catalogue'; group: 'jump' | 'balance' | 'rotation' }
+  | { kind: 'picto'; codes: string[]; caption?: string }
   | { kind: 'summary'; items: string[] };
 
 export interface DecisionNode {

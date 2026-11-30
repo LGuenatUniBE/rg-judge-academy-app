@@ -8,6 +8,7 @@ import { Visual } from '../visual/Figure';
 import { QuestionView } from '../ui/QuestionView';
 import { markLessonSeen, recordAttempt } from '../storage/progress';
 import type { LessonBlock } from '../domain/types';
+import { DbCard, DbCatalogue } from '../ui/DbCatalogue';
 
 /** Micro-lesson player: one block per screen, like a story; quizzes give immediate correction. */
 export function LessonPage() {
@@ -69,6 +70,8 @@ function Block({ b, qi, onQuizAnswered }: { b: LessonBlock; qi: number; onQuizAn
     case 'tree': return <Card><span className="eyebrow">{t('Arbre de décision')}</span>{b.caption && <h3>{b.caption}</h3>}<Tree node={b.root} /></Card>;
     case 'visual': return <Card><Visual spec={b.spec} />{b.caption && <p className="small center">{b.caption}</p>}</Card>;
     case 'figure': return <Card><OfficialFigure page={b.page} bbox={b.bbox} caption={b.caption} /></Card>;
+    case 'catalogue': return <div><p className="small muted">{t('Touche un type pour voir chaque déclinaison, son pictogramme et sa valeur.')}</p><DbCatalogue group={b.group} /></div>;
+    case 'picto': return <Card>{b.codes.map((code) => { const e = c.db.find((x) => x.code === code); return e ? <DbCard key={code} e={e} /> : null; })}{b.caption && <p className="small center">{b.caption}</p>}</Card>;
     case 'summary': return <Card className="summary"><span className="eyebrow">{t('À retenir')}</span><ul>{b.items.map((x, i) => <li key={i}>{x}</li>)}</ul></Card>;
     case 'quiz': {
       const q = c.questionById.get(b.questionIds[qi]);

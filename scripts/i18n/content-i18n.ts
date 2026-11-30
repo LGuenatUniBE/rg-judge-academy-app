@@ -13,7 +13,7 @@ export const keyOf = (fr: string) => createHash('sha1').update(fr).digest('hex')
 /** Fields holding French text written for the app. Official English fields (titleEn, en, rowTextEn) are left alone. */
 const FIELDS = new Set(['title', 'description', 'summary', 'explanation', 'per', 'exceptions', 'reviewNote', 'valid', 'invalid',
   'conditions', 'text', 'caption', 'headers', 'rows', 'items', 'q', 'result', 'label', 'note', 'prompt', 'why', 'left', 'right',
-  'term', 'fr', 'intro', 'segment', 'name', 'rowFr', 'variantFr', 'flags', 'yes', 'no', 'hint', 'feedback', 'goal', 'objective']);
+  'term', 'fr', 'intro', 'segment', 'name', 'rowFr', 'variantFr', 'explFr', 'flags', 'yes', 'no', 'hint', 'feedback', 'goal', 'objective']);
 const hasText = (s: string) => /[A-Za-zÀ-ÿ]{2}/.test(s);
 
 /** Walks a value; every French string under a translatable field is passed to f. */
