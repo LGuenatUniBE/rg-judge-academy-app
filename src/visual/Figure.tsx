@@ -1,5 +1,8 @@
 import { poses, solve, type Pose, type Pt } from './skeleton';
-import { t } from '../i18n/i18n';
+import { getLang, t } from '../i18n/i18n';
+
+/** Fault drawings carrying a written word: a .de / .en version exists next to the French one. */
+const WORDED = new Set(['s-lourde', 's-cambre', 's-perte-pas', 'e-perte-pas', 'r-perte-pas', 'r-talon', 'r-glisse']);
 import type { VisualSpec } from '../domain/types';
 import { DbPictos } from '../ui/Picto';
 
@@ -82,7 +85,7 @@ export function Visual({ spec, size }: { spec: VisualSpec; size?: number }) {
     if (spec.code) return <figure className="visual"><DbPictos code={spec.code} />{spec.label && <figcaption className="small">{spec.label}</figcaption>}</figure>;
     return (
       <figure className="visual">
-        <img className="fault-picto" src={`${import.meta.env.BASE_URL}pictos/fautes/${spec.fault}.png`} alt={spec.label ?? ''} loading="lazy" />
+        <img className="fault-picto" src={`${import.meta.env.BASE_URL}pictos/fautes/${spec.fault}${getLang() !== 'fr' && WORDED.has(spec.fault ?? '') ? '.' + getLang() : ''}.png`} alt={spec.label ?? ''} loading="lazy" />
         <figcaption className="gen-badge">{t('Variante du dessin de Léa · non officielle')}</figcaption>
       </figure>
     );
