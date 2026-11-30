@@ -53,9 +53,8 @@ const deviation: Gen = (_c, seed) => {
   const r = rng(seed);
   const shape = pick(r, [
     { pose: 'splitLeap', name: tr('Saut écart'), code: '1.2103', seg: tr('l’ouverture des jambes') },
-    { pose: 'stagLeap', name: tr('Saut de biche'), code: '1.2702', seg: tr('l’ouverture des jambes') },
     { pose: 'arabesque', name: tr('Équilibre arabesque'), code: '2.902', seg: tr('la jambe libre (sous l’horizontale)') },
-    { pose: 'passe', name: tr('Équilibre passé'), code: '2.101', seg: tr('la cuisse (sous l’horizontale)') },
+    { pose: 'pivotArabesque', name: tr('Pivot en arabesque'), code: '3.903', seg: tr('la jambe libre (sous l’horizontale)') },
   ]);
   const dev = pick(r, [0, 4, 8, 10, 12, 15, 18, 20, 25, 30, 35]);
   const cl = classifyDeviation(dev);
@@ -63,10 +62,10 @@ const deviation: Gen = (_c, seed) => {
   const opts: [boolean, number][] = [[true, 0], [true, 0.1], [true, 0.3], [false, 0.5]];
   const key = (v: boolean, p: number) => `${v ? 'v' : 'nv'}-${f2(p)}`;
   const correct = label(cl.dbValid, cl.ePenalty);
-  const annotate = shape.pose.endsWith('Leap') ? ['opening', 'horizontal'] : ['horizontal'];
+  const fault = `dev-${({ splitLeap: 'saut-ecart', arabesque: 'arabesque', pivotArabesque: 'pivot-arabesque' } as Record<string, string>)[shape.pose]}-${dev}`;
   return { id: `g-dev-${shape.pose}-${dev}`, type: 'single', module: 'db', submodule: 'execution', level: 3, skill: 'visual', ruleIds: ['DB-VAL-02'], generated: true, origin: 'fictional',
     prompt: tr('{n} : l’angle est indiqué sur l’illustration. Écart mesuré pour {s} : {d}°. Décision ?', { n: shape.name, s: shape.seg, d: dev }),
-    visual: { type: 'pose', pose: shape.pose, params: { dev }, annotate, label: tr('{n}, écart {d}°', { n: shape.name, d: dev }) },
+    visual: { type: 'picto', fault, label: tr('{n}, écart {d}°', { n: shape.name, d: dev }) },
     choices: opts.map(([v, p]) => ({ id: key(v, p), text: label(v, p) })), answer: [key(cl.dbValid, cl.ePenalty)],
     explanation: `${tr('{d}° d’écart :', { d: dev })} ${tr(cl.cls === 'none' ? 'aucun écart' : cl.cls === 'small' ? 'écart faible (≤10°)' : cl.cls === 'medium' ? 'écart moyen (11-20°)' : 'écart important (>20°)')} → ${correct}. ${tr('Pénalité par segment incorrect (#2.5.2-2.5.4).')}` };
 };

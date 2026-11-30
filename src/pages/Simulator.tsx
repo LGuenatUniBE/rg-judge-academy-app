@@ -1,3 +1,4 @@
+import type { VisualSpec } from '../domain/types';
 import { useEffect, useMemo, useState } from 'react';
 import { t } from '../i18n/i18n';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -95,7 +96,7 @@ function Sheet({ sc, role, onExit }: { sc: Scenario; role: Role; onExit: () => v
           <Card key={el.id} className={done ? (userOk ? 'ok-left' : 'ko-left') : ''}>
             <span className="eyebrow">{t('Élément')} {i + 1}</span>
             <p>{el.label}</p>
-            {el.visual && <Visual spec={el.visual} />}
+            {(el.dbCode || el.visual) && <Visual spec={simVisual(el)} />}
             {!done && role === 'DB' && (
               <div className="sheet-row">
                 <Segmented label={t('Validité')} value={valid[el.id] === undefined ? '' : valid[el.id] ? 'y' : 'n'} onChange={(x) => setValid({ ...valid, [el.id]: x === 'y' })} options={[{ v: 'y', l: t('Valide') }, { v: 'n', l: t('Non valide') }]} />
@@ -139,4 +140,15 @@ function Sheet({ sc, role, onExit }: { sc: Scenario; role: Role; onExit: () => v
       {!done ? <button className="btn primary block" onClick={finish}>{t('Valider mon carnet')}</button> : <button className="btn block" onClick={onExit}>{t('Changer de rôle')}</button>}
     </div>
   );
+}
+
+/** Léa's drawings in the simulator: a fault variant when the deviation is drawn, else the picto of the DB code. */
+const DEV_SHAPES: Record<string, string> = { '1.2103': 'saut-ecart', '2.902': 'arabesque', '3.903': 'pivot-arabesque' };
+const DEV_DEGREES = [0, 4, 5, 6, 8, 10, 12, 15, 18, 20, 25, 30, 35];
+function simVisual(el: { dbCode?: string; deviations?: { degrees: number }[]; label: string; visual?: VisualSpec }): VisualSpec {
+  if (!el.dbCode) return el.visual!;
+  const shp = el.dbCode ? DEV_SHAPES[el.dbCode] : undefined;
+  const deg = el.deviations?.[0]?.degrees ?? 0;
+  if (shp && DEV_DEGREES.includes(deg)) return { type: 'picto', fault: `dev-${shp}-${deg}`, label: el.label };
+  return { type: 'picto', code: el.dbCode, label: el.label };
 }

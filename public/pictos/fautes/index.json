@@ -1,0 +1,206 @@
+{
+ "sauts": [
+  {
+   "file": "s-ok.png",
+   "title": "Forme correcte : écart à 180°",
+   "ded": "Pas de déduction",
+   "note": "Ton dessin du saut écart (1.2103), sans modification."
+  },
+  {
+   "file": "s-dev-petit.png",
+   "title": "Petit écart de forme (10° ou moins)",
+   "ded": "0.10",
+   "note": "Jambe arrière 8° sous l’horizontale : la DB reste valide."
+  },
+  {
+   "file": "s-dev-moyen.png",
+   "title": "Écart moyen (11° à 20°)",
+   "ded": "0.30",
+   "note": "La DB reste valide."
+  },
+  {
+   "file": "s-dev-grand.png",
+   "title": "Grand écart de forme (plus de 20°)",
+   "ded": "0.50",
+   "note": "La DB ne compte pas (jury D) et le jury E déduit 0.50."
+  },
+  {
+   "file": "s-genou.png",
+   "title": "Segment mal tenu : genou fléchi",
+   "ded": "0.10",
+   "note": "Chaque segment mal tenu (genou, pied, bras…) : 0.10 chaque fois."
+  },
+  {
+   "file": "s-dev-double.png",
+   "title": "Deux écarts : jambes + tronc",
+   "ded": "0.30 + 0.30",
+   "note": "Chaque écart de forme est déduit séparément (#2.1.3)."
+  },
+  {
+   "file": "s-kip.png",
+   "title": "Technique de balancé (« kip »)",
+   "ded": "0.10",
+   "note": "Les jambes passent l’une après l’autre : 2 images au lieu d’une forme au point le plus haut (#2.1.5)."
+  },
+  {
+   "file": "s-lourde.png",
+   "title": "Réception lourde",
+   "ded": "0.10",
+   "note": "La réception s’entend : pas d’amorti."
+  },
+  {
+   "file": "s-cambre.png",
+   "title": "Réception incorrecte : dos visiblement cambré à la fin",
+   "ded": "0.30",
+   "note": ""
+  },
+  {
+   "file": "s-perte-sur-place.png",
+   "title": "Perte d’équilibre sans déplacement",
+   "ded": "0.10",
+   "note": "Petit sautillé sur place, pied qui tremble, mouvement de compensation."
+  },
+  {
+   "file": "s-perte-pas.png",
+   "title": "Perte d’équilibre avec déplacement (pas en plus)",
+   "ded": "0.30",
+   "note": ""
+  },
+  {
+   "file": "s-perte-main.png",
+   "title": "Perte d’équilibre avec appui sur la main ou l’engin",
+   "ded": "0.50",
+   "note": "Montant lu dans l’en-tête « Large 0.50 or more » (pas de chiffre dans la case)."
+  },
+  {
+   "file": "s-chute.png",
+   "title": "Chute",
+   "ded": "0.70",
+   "note": ""
+  }
+ ],
+ "equilibres": [
+  {
+   "file": "e-ok.png",
+   "title": "Forme correcte : arabesque à l’horizontale",
+   "ded": "Pas de déduction",
+   "note": "Ton dessin de l’équilibre 2.902, sans modification."
+  },
+  {
+   "file": "e-dev-petit.png",
+   "title": "Petit écart de forme (10° ou moins)",
+   "ded": "0.10",
+   "note": ""
+  },
+  {
+   "file": "e-dev-moyen.png",
+   "title": "Écart moyen (11° à 20°)",
+   "ded": "0.30",
+   "note": ""
+  },
+  {
+   "file": "e-dev-grand.png",
+   "title": "Grand écart de forme (plus de 20°)",
+   "ded": "0.50",
+   "note": "La DB ne compte pas (jury D) et le jury E déduit 0.50."
+  },
+  {
+   "file": "e-tenue.png",
+   "title": "Forme non tenue au moins 1 seconde",
+   "ded": "0.30",
+   "note": "Avec en plus une perte d’axe et un pas : 0.30 + 0.30 (#2.1.6)."
+  },
+  {
+   "file": "e-genou.png",
+   "title": "Segment mal tenu : genou fléchi",
+   "ded": "0.10",
+   "note": "Chaque segment mal tenu : 0.10 chaque fois."
+  },
+  {
+   "file": "e-perte-sur-place.png",
+   "title": "Perte d’équilibre sans déplacement",
+   "ded": "0.10",
+   "note": "Petit sautillé sur place, pied qui tremble, mouvement de compensation."
+  },
+  {
+   "file": "e-perte-pas.png",
+   "title": "Perte d’équilibre avec déplacement (pas en plus)",
+   "ded": "0.30",
+   "note": ""
+  },
+  {
+   "file": "e-perte-main.png",
+   "title": "Perte d’équilibre avec appui sur la main ou l’engin",
+   "ded": "0.50",
+   "note": "Montant lu dans l’en-tête « Large 0.50 or more » (pas de chiffre dans la case)."
+  },
+  {
+   "file": "e-chute.png",
+   "title": "Chute",
+   "ded": "0.70",
+   "note": ""
+  }
+ ],
+ "pirouettes": [
+  {
+   "file": "r-ok.png",
+   "title": "Forme correcte : pivot en arabesque",
+   "ded": "Pas de déduction",
+   "note": "Ton dessin du pivot 3.903, sans modification."
+  },
+  {
+   "file": "r-dev-petit.png",
+   "title": "Petit écart de forme (10° ou moins)",
+   "ded": "0.10",
+   "note": "Une seule fois par pirouette."
+  },
+  {
+   "file": "r-dev-moyen.png",
+   "title": "Écart moyen (11° à 20°)",
+   "ded": "0.30",
+   "note": "Une seule fois par pirouette."
+  },
+  {
+   "file": "r-dev-grand.png",
+   "title": "Grand écart de forme (plus de 20°)",
+   "ded": "0.50",
+   "note": "La DB ne compte pas (jury D) et le jury E déduit 0.50."
+  },
+  {
+   "file": "r-talon.png",
+   "title": "Appui involontaire du talon pendant le pivot",
+   "ded": "0.10",
+   "note": "Une seule fois par pirouette."
+  },
+  {
+   "file": "r-glisse.png",
+   "title": "Glissé (petit déplacement doux pendant la rotation)",
+   "ded": "0.10",
+   "note": "Dans une même pirouette : glissé OU perte d’équilibre, une seule fois (#2.1.7)."
+  },
+  {
+   "file": "r-perte-sur-place.png",
+   "title": "Perte d’équilibre sans déplacement",
+   "ded": "0.10",
+   "note": "Petit sautillé sur place, pied qui tremble, mouvement de compensation. Une seule fois par pirouette, glissé OU perte d’équilibre (#2.1.7)."
+  },
+  {
+   "file": "r-perte-pas.png",
+   "title": "Perte d’équilibre avec déplacement (pas en plus)",
+   "ded": "0.30",
+   "note": ""
+  },
+  {
+   "file": "r-perte-main.png",
+   "title": "Perte d’équilibre avec appui sur la main ou l’engin",
+   "ded": "0.50",
+   "note": "Montant lu dans l’en-tête « Large 0.50 or more » (pas de chiffre dans la case)."
+  },
+  {
+   "file": "r-chute.png",
+   "title": "Chute",
+   "ded": "0.70",
+   "note": ""
+  }
+ ]
+}

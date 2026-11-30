@@ -138,10 +138,10 @@ export const lessons: Lesson[] = [
     blocks: [
       { kind: 'objective', text: 'Décider si une DB est valide selon l’écart de forme, et appliquer la pénalité E.' },
       { kind: 'text', text: 'Une DB vaut ce qu’elle montre : il faut une forme fixe et définie. On mesure l’écart de chaque segment par rapport à la forme parfaite.' },
-      { kind: 'visual', spec: { type: 'pose', pose: 'splitLeap', params: { dev: 0 }, annotate: ['opening', 'horizontal'], label: 'Saut écart à 180° (forme correcte)' }, caption: 'Forme correcte : 180°' },
+      { kind: 'visual', spec: { type: 'picto', fault: 's-ok', label: 'Saut écart à 180° (forme correcte)' }, caption: 'Forme correcte : 180°' },
       { kind: 'table', caption: 'Écart d’un segment (#2.5.2-2.5.4)', headers: ['Écart', 'DB', 'Pénalité E par segment'], rows: [['≤ 10° (faible)', 'valide', '0.10'], ['11–20° (moyen)', 'valide', '0.30'], ['> 20° (important)', 'non valide', '0.50']] },
-      { kind: 'example', good: true, text: 'Écart à 172° : 8° d’écart → valide + 0.10.', visual: { type: 'pose', pose: 'splitLeap', params: { dev: 8 }, annotate: ['opening'], label: 'Écart à 172°' } },
-      { kind: 'example', good: false, text: 'Écart à 150° : 30° d’écart → non valide + 0.50.', visual: { type: 'pose', pose: 'splitLeap', params: { dev: 30 }, annotate: ['opening'], label: 'Écart à 150°' } },
+      { kind: 'example', good: true, text: 'Écart à 172° : 8° d’écart → valide + 0.10.', visual: { type: 'picto', fault: 'dev-saut-ecart-8', label: 'Écart à 172°' } },
+      { kind: 'example', good: false, text: 'Écart à 150° : 30° d’écart → non valide + 0.50.', visual: { type: 'picto', fault: 'dev-saut-ecart-30', label: 'Écart à 150°' } },
       { kind: 'tree', caption: 'Valider une DB selon la forme', root: { q: 'La forme est-elle reconnaissable (tous les segments ≤ 20°) ?', yes: { q: 'Y a-t-il un écart visible ?', yes: { result: 'Valide + E 0.10 (≤10°) ou 0.30 (11-20°) par segment', tone: 'warn' }, no: { result: 'Valide, sans pénalité de forme', tone: 'ok' } }, no: { q: 'Est-ce seulement le cambré du tronc qui a un écart important ?', yes: { result: 'E 0.50 ; la valeur sans cambré peut être valide si elle existe dans le tableau', tone: 'warn' }, no: { result: 'Non valide + E 0.50 par segment', tone: 'bad' } } } },
       { kind: 'mistakes', items: ['Oublier de pénaliser chaque segment séparément (ex. écart moyen de l’écart + écart moyen du tronc = 0.30 + 0.30).', 'Invalider une DB pour 15° d’écart.'] },
       { kind: 'exceptions', items: ['Cambré du tronc avec écart important : on « redescend » à la version sans cambré si elle existe (#2.5.5).', 'Les angles sont un repère : le Code dit que les juges apprennent à penser en petit/moyen/grand.'] },
@@ -169,7 +169,7 @@ export const lessons: Lesson[] = [
     blocks: [
       { kind: 'objective', text: 'Connaître les caractéristiques de base des sauts et les règles anneau, cambré, rotation.' },
       { kind: 'text', text: 'Un saut DB, c’est une forme définie et fixe pendant le vol, avec assez de hauteur pour la montrer. Appel d’1 ou 2 pieds : même saut.' },
-      { kind: 'visual', spec: { type: 'pose', pose: 'ringLeap', params: { gap: 0 }, label: 'Saut écart avec anneau (pédagogique)' }, caption: 'Anneau : le pied (ou la jambe) touche la tête' },
+      { kind: 'picto', codes: ['1.2105'], caption: 'Anneau : le pied (ou la jambe) touche la tête' },
       { kind: 'table', caption: 'Anneau vs cambré', headers: ['', 'Anneau', 'Cambré du tronc'], rows: [['Toucher requis', 'pied/jambe touche la tête (chignon compris)', 'la tête touche la jambe'], ['Sans toucher, ≤ 20°', 'valide + E', 'valide + E'], ['Écart important', 'non valide', 'E 0.50, valeur sans cambré possible']] },
       { kind: 'mistakes', items: ['Compter deux fois la même forme avec 180° puis 360° : c’est la même DB.', 'Évaluer un « dive leap » comme saut DB : c’est un pré-acrobatique.'] },
       { kind: 'exceptions', items: ['Rotation < 180° : la valeur de base sans rotation peut être valide si elle existe.', 'Une seule image : sans moment où toutes les actions sont à ≤ 20°, le saut n’est pas valide.'] },
@@ -183,8 +183,8 @@ export const lessons: Lesson[] = [
     blocks: [
       { kind: 'objective', text: 'Distinguer écart, biche, cosaque, fouetté, entrelacé et les sauts « signés ».' },
       { kind: 'table', caption: 'Comparatif (#8.13)', headers: ['Saut', 'Critère clé'], rows: [['Écart (split)', '180° au point le plus haut ; horizontal ou une jambe au-dessus, l’autre en dessous'], ['Biche (stag)', 'jambe avant fléchie au maximum, pied près de la cuisse ; 180° entre les jambes'], ['Cosaque', 'pied de la jambe fléchie près du bassin, genou à l’horizontale ou au-dessus'], ['Fouetté', 'pas de changement de jambes, 180° sur l’axe de la jambe d’appel, réception sur la jambe d’appel'], ['Entrelacé', 'changement de jambes, 180°, réception sur la jambe d’élan'], ['Écart changé jambe tendue', 'jambe avant ≥ 45° avant le changement'], ['Écart changé jambe fléchie', 'genou à l’horizontale (passé) avant le changement'], ['Butterfly', 'demi-cercles des jambes, tronc ≈ horizontal, ≥ 180° de rotation']] },
-      { kind: 'visual', spec: { type: 'pose', pose: 'stagLeap', params: { dev: 0 }, annotate: ['opening'], label: 'Saut de biche (pédagogique)' } },
-      { kind: 'visual', spec: { type: 'pose', pose: 'cossack', params: { dev: 0 }, label: 'Saut cosaque (pédagogique)' } },
+      { kind: 'picto', codes: ['1.2702'], caption: 'Saut de biche' },
+      { kind: 'picto', codes: ['1.1501'], caption: 'Saut cosaque' },
       { kind: 'mistakes', items: ['Confondre fouetté et entrelacé : regarde sur quelle jambe elle se reçoit.', 'Exiger 90° de la jambe tendue avant un écart changé : 45° suffisent.'] },
       { kind: 'quiz', questionIds: ['q-j-004', 'q-j-005', 'q-j-007'] },
       { kind: 'summary', items: ['Fouetté = même jambe ; entrelacé = autre jambe.', 'Changé tendu ≥ 45° ; changé fléchi = passé.', 'Zaripova / Agiurgiuculese : appel et réception sur la jambe arrière, écart + anneau.'] },

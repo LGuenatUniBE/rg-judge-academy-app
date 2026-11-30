@@ -388,7 +388,9 @@ table.cov { min-width: 640px; background: var(--surface); border-radius: 12px; }
 .db-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
 .db-card { border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
 .db-card .picto, .db-card .picto img { width: 100%; }
-.db-card .picto-note { display: none; }
+.db-grid .picto-note { display: none; }
 .db-code { font-size: 1rem; }
 .badge.value { background: var(--accent-2); color: #fff; }
 .turns { color: var(--muted); margin: 4px 0 0; }
+
+.fault-picto { display: block; max-width: 100%; max-height: 220px; margin: 0 auto; background: #fff; border-radius: 10px; padding: 6px; box-sizing: border-box; }

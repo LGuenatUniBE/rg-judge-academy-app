@@ -133,7 +133,7 @@ export const questions: Question[] = [
     answer: ['a'], explanation: 'En cas de différence entre le texte descriptif et le dessin, le texte prévaut (#2.1.2).' }),
   Q({ id: 'q-db-006', type: 'single', module: 'db', submodule: 'execution', level: 3, skill: 'visual', ruleIds: ['DB-VAL-02'],
     prompt: 'Saut écart exécuté avec une ouverture de 165°. Décision ?',
-    visual: { type: 'pose', pose: 'splitLeap', params: { dev: 15 }, annotate: ['opening', 'horizontal'], label: 'Saut écart à 165°' },
+    visual: { type: 'picto', fault: 'dev-saut-ecart-15', label: 'Saut écart à 165°' },
     choices: [C('a', 'DB valide, E 0.30 p.'), C('b', 'DB valide, E 0.10 p.', '15° d’écart dépasse les 10° de l’écart faible.'), C('c', 'DB non valide, E 0.50 p.', 'Il faut plus de 20° d’écart pour invalider.'), C('d', 'DB valide sans pénalité', 'Tout écart visible est pénalisé.')],
     answer: ['a'], explanation: '180° − 165° = 15° d’écart = écart moyen (11-20°) : DB valide, pénalité E 0.30 p.' }),
   Q({ id: 'q-db-007', type: 'single', module: 'db', submodule: 'execution', level: 4, skill: 'situation', ruleIds: ['DB-VAL-03'],

@@ -150,7 +150,9 @@ export interface Lesson {
 export type VisualSpec =
   | { type: 'pose'; pose: string; params?: Record<string, number>; annotate?: string[]; label?: string }
   | { type: 'floor'; marks: { x: number; y: number; kind: 'ok' | 'out' | 'line' }[] }
-  | { type: 'scorecard'; d: number; a: number; e: number; pen: number };
+  | { type: 'scorecard'; d: number; a: number; e: number; pen: number }
+  /** Léa's drawing of a DB (code) or a fault variant made from her drawing (public/pictos/fautes/<fault>.png) */
+  | { type: 'picto'; code?: string; fault?: string; label?: string };
 
 export type QuestionType =
   | 'single'

@@ -1,6 +1,7 @@
 import { poses, solve, type Pose, type Pt } from './skeleton';
 import { t } from '../i18n/i18n';
 import type { VisualSpec } from '../domain/types';
+import { DbPictos } from '../ui/Picto';
 
 const S = 60; // px per unit
 const tx = (p: Pt) => ({ x: p.x * S, y: p.y * S });
@@ -77,6 +78,15 @@ export function FloorSvg({ marks }: { marks: { x: number; y: number; kind: 'ok' 
 }
 
 export function Visual({ spec, size }: { spec: VisualSpec; size?: number }) {
+  if (spec.type === 'picto') {
+    if (spec.code) return <figure className="visual"><DbPictos code={spec.code} />{spec.label && <figcaption className="small">{spec.label}</figcaption>}</figure>;
+    return (
+      <figure className="visual">
+        <img className="fault-picto" src={`${import.meta.env.BASE_URL}pictos/fautes/${spec.fault}.png`} alt={spec.label ?? ''} loading="lazy" />
+        <figcaption className="gen-badge">{t('Variante du dessin de Léa · non officielle')}</figcaption>
+      </figure>
+    );
+  }
   if (spec.type === 'pose') {
     const make = poses[spec.pose];
     if (!make) return <div className="warn">{t('Illustration indisponible :')} {spec.pose}</div>;
