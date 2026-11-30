@@ -1,0 +1,43 @@
+/** Fautes d'exécution illustrées : variantes des dessins de Léa (public/pictos/fautes/), validées par Léa le 30.11.2026. Montants : #3.1 et #2.1.3 à #2.1.7 de l'Exécution. */
+export type FaultItem = { fault: string; title: string; ded: string; note?: string };
+export const faultPanels: Record<'sauts' | 'equilibres' | 'pirouettes', FaultItem[]> = {
+  sauts: [
+    { fault: 's-ok', title: 'Forme correcte : écart à 180°', ded: 'Pas de déduction', note: 'Dessin de Léa du saut écart (1.2103).' },
+    { fault: 's-dev-petit', title: 'Petit écart de forme (10° ou moins)', ded: '0.10', note: 'Jambe arrière 8° sous l’horizontale : la DB reste valide.' },
+    { fault: 's-dev-moyen', title: 'Écart moyen (11° à 20°)', ded: '0.30', note: 'La DB reste valide.' },
+    { fault: 's-dev-grand', title: 'Grand écart de forme (plus de 20°)', ded: '0.50', note: 'La DB ne compte pas (jury D) et le jury E déduit 0.50.' },
+    { fault: 's-genou', title: 'Segment mal tenu : genou fléchi', ded: '0.10', note: 'Chaque segment mal tenu (genou, pied, bras…) : 0.10 chaque fois.' },
+    { fault: 's-dev-double', title: 'Deux écarts : jambes + tronc', ded: '0.30 + 0.30', note: 'Chaque écart de forme est déduit séparément (#2.1.3).' },
+    { fault: 's-kip', title: 'Technique de balancé (« kip »)', ded: '0.10', note: 'Les jambes passent l’une après l’autre : 2 images au lieu d’une forme au point le plus haut (#2.1.5).' },
+    { fault: 's-lourde', title: 'Réception lourde', ded: '0.10', note: 'La réception s’entend : pas d’amorti.' },
+    { fault: 's-cambre', title: 'Réception incorrecte : dos visiblement cambré à la fin', ded: '0.30' },
+    { fault: 's-perte-sur-place', title: 'Perte d’équilibre sans déplacement', ded: '0.10', note: 'Petit sautillé sur place, pied qui tremble, mouvement de compensation.' },
+    { fault: 's-perte-pas', title: 'Perte d’équilibre avec déplacement (pas en plus)', ded: '0.30' },
+    { fault: 's-perte-main', title: 'Perte d’équilibre avec appui sur la main ou l’engin', ded: '0.50', note: 'À gauche : appui sur la main. À droite : appui sur l’engin (cerceau). Point d’appui entouré.' },
+    { fault: 's-chute', title: 'Chute', ded: '0.70' },
+  ],
+  equilibres: [
+    { fault: 'e-ok', title: 'Forme correcte : arabesque à l’horizontale', ded: 'Pas de déduction', note: 'Dessin de Léa de l’équilibre 2.902.' },
+    { fault: 'e-dev-petit', title: 'Petit écart de forme (10° ou moins)', ded: '0.10' },
+    { fault: 'e-dev-moyen', title: 'Écart moyen (11° à 20°)', ded: '0.30' },
+    { fault: 'e-dev-grand', title: 'Grand écart de forme (plus de 20°)', ded: '0.50', note: 'La DB ne compte pas (jury D) et le jury E déduit 0.50.' },
+    { fault: 'e-tenue', title: 'Forme non tenue au moins 1 seconde', ded: '0.30', note: 'Avec en plus une perte d’axe et un pas : 0.30 + 0.30 (#2.1.6).' },
+    { fault: 'e-genou', title: 'Segment mal tenu : genou fléchi', ded: '0.10', note: 'Chaque segment mal tenu : 0.10 chaque fois.' },
+    { fault: 'e-perte-sur-place', title: 'Perte d’équilibre sans déplacement', ded: '0.10', note: 'Petit sautillé sur place, pied qui tremble, mouvement de compensation.' },
+    { fault: 'e-perte-pas', title: 'Perte d’équilibre avec déplacement (pas en plus)', ded: '0.30' },
+    { fault: 'e-perte-main', title: 'Perte d’équilibre avec appui sur la main ou l’engin', ded: '0.50', note: 'À gauche : appui sur la main. À droite : appui sur l’engin (cerceau). Point d’appui entouré.' },
+    { fault: 'e-chute', title: 'Chute', ded: '0.70' },
+  ],
+  pirouettes: [
+    { fault: 'r-ok', title: 'Forme correcte : pivot en arabesque', ded: 'Pas de déduction', note: 'Dessin de Léa du pivot 3.903.' },
+    { fault: 'r-dev-petit', title: 'Petit écart de forme (10° ou moins)', ded: '0.10', note: 'Une seule fois par pirouette.' },
+    { fault: 'r-dev-moyen', title: 'Écart moyen (11° à 20°)', ded: '0.30', note: 'Une seule fois par pirouette.' },
+    { fault: 'r-dev-grand', title: 'Grand écart de forme (plus de 20°)', ded: '0.50', note: 'La DB ne compte pas (jury D) et le jury E déduit 0.50.' },
+    { fault: 'r-talon', title: 'Appui involontaire du talon pendant le pivot', ded: '0.10', note: 'Une seule fois par pirouette.' },
+    { fault: 'r-glisse', title: 'Glissé (petit déplacement doux pendant la rotation)', ded: '0.10', note: 'Dans une même pirouette : glissé OU perte d’équilibre, une seule fois (#2.1.7).' },
+    { fault: 'r-perte-sur-place', title: 'Perte d’équilibre sans déplacement', ded: '0.10', note: 'Petit sautillé sur place, pied qui tremble, mouvement de compensation. Une seule fois par pirouette, glissé OU perte d’équilibre (#2.1.7).' },
+    { fault: 'r-perte-pas', title: 'Perte d’équilibre avec déplacement (pas en plus)', ded: '0.30' },
+    { fault: 'r-perte-main', title: 'Perte d’équilibre avec appui sur la main ou l’engin', ded: '0.50', note: 'À gauche : appui sur la main. À droite : appui sur l’engin (cerceau). Point d’appui entouré.' },
+    { fault: 'r-chute', title: 'Chute', ded: '0.70' },
+  ],
+};

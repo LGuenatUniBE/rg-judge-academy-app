@@ -72,6 +72,22 @@ function Block({ b, qi, onQuizAnswered }: { b: LessonBlock; qi: number; onQuizAn
     case 'figure': return <Card><OfficialFigure page={b.page} bbox={b.bbox} caption={b.caption} /></Card>;
     case 'catalogue': return <div><p className="small muted">{t('Touche un type pour voir chaque déclinaison, son pictogramme et sa valeur.')}</p><DbCatalogue group={b.group} /></div>;
     case 'picto': return <Card>{b.codes.map((code) => { const e = c.db.find((x) => x.code === code); return e ? <DbCard key={code} e={e} /> : null; })}{b.caption && <p className="small center">{b.caption}</p>}</Card>;
+    case 'faults': return (
+      <div>
+        {b.caption && <h3>{b.caption}</h3>}
+        <p className="center"><span className="badge o-pedagogical">{t('Variantes des dessins de Léa · non officielles')}</span></p>
+        <div className="fault-grid">
+          {b.items.map((x) => (
+            <Card key={x.fault} className="fault-card">
+              <Visual spec={{ type: 'picto', fault: x.fault, label: x.title }} />
+              <b>{x.title}</b>
+              <span className={`badge ${/^\d/.test(x.ded) ? 'value' : 'o-pedagogical'}`}>{x.ded}</span>
+              {x.note && <p className="small muted">{x.note}</p>}
+            </Card>
+          ))}
+        </div>
+      </div>
+    );
     case 'summary': return <Card className="summary"><span className="eyebrow">{t('À retenir')}</span><ul>{b.items.map((x, i) => <li key={i}>{x}</li>)}</ul></Card>;
     case 'quiz': {
       const q = c.questionById.get(b.questionIds[qi]);

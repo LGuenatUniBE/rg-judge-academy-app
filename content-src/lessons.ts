@@ -2,6 +2,7 @@ import type { Lesson } from '../src/domain/types';
 import { daBases, type DaBase } from './da-bases';
 import { groupLessons } from './groups';
 import { rules } from './rules';
+import { faultPanels } from './faults';
 
 const daRows = (a: DaBase['apparatus']) => daBases.filter((b) => b.apparatus === a).sort((x, y) => y.value - x.value).map((b) => [b.name, `${b.value.toFixed(2)} p.`]);
 
@@ -455,12 +456,24 @@ export const lessons: Lesson[] = [
       { kind: 'objective', text: 'Savoir ce que le jury E déduit sur un saut, de l’appel à la réception, et combien.' },
       { kind: 'text', text: 'Un saut a 3 phases : l’appel, l’envol avec la forme au point le plus haut, et la réception. Le jury D décide si la DB compte ; le jury E déduit pour chaque défaut, même si la DB est valide.', origin: 'pedagogical' },
       { kind: 'picto', codes: ['1.2103'], caption: 'Saut écart (1.2103) : la forme attendue, jambes à 180° au point le plus haut' },
+      { kind: 'faults', caption: 'Les fautes en images', items: faultPanels.sauts },
       { kind: 'table', caption: 'Fautes propres aux sauts (tableau #3.1 de l’Exécution)', headers: ['Faute', 'Déduction'], rows: [['Forme avec petit écart (10° ou moins)', '0.10'], ['Forme avec écart moyen (11 à 20°)', '0.30'], ['Forme avec grand écart (plus de 20°), la DB ne compte pas', '0.50'], ['Technique de balancé (« kip ») : deux images au lieu d’une forme', '0.10'], ['Réception lourde', '0.10'], ['Réception incorrecte : dos visiblement cambré à la fin', '0.30']] },
       { kind: 'table', caption: 'Fautes générales qui s’ajoutent souvent sur un saut', headers: ['Faute', 'Déduction'], rows: [['Segment mal tenu (genoux, pieds, bras…), chaque fois', '0.10'], ['Perte d’équilibre à la réception, sans déplacement', '0.10'], ['Perte d’équilibre avec déplacement (pas en plus)', '0.30'], ['Appui sur la main ou sur l’engin', '0.50'], ['Chute', '0.70']] },
       { kind: 'example', good: false, text: 'Saut écart avec un écart moyen des jambes (environ 160°) et le dos qui se cambre à la réception : 0.30 + 0.30 = 0.60 p. La DB reste valide (écart moyen).' },
       { kind: 'exceptions', items: ['Chaque écart de forme est déduit séparément : écart moyen de l’écart + écart moyen du tronc = 0.30 + 0.30.', 'Même segment des deux côtés en même temps (les 2 genoux fléchis) : 0.10 une seule fois.', 'La case « appui sur la main ou l’engin » n’a pas de montant chiffré dans le tableau : 0.50 est lu dans l’en-tête « Large 0.50 or more ».'] },
       { kind: 'official', paragraphId: 'I.D.2.1.5' },
       { kind: 'summary', items: ['En l’air : la forme (0.10, 0.30, 0.50 par écart).', 'À l’atterrissage : réception lourde 0.10, dos cambré 0.30.', 'Plus les fautes générales : segments, équilibre, chute.'] },
+    ],
+  },
+  {
+    id: 'L-E-DB-IMG', module: 'execution', submodule: 'db', level: 2, minutes: 10,
+    title: 'Les fautes dans les DB en images', ruleIds: ['E-DB-01', 'J-EXEC-01'],
+    blocks: [
+      { kind: 'objective', text: 'Reconnaître d’un coup d’œil les fautes d’exécution sur un saut, un équilibre et une pirouette, et leur montant.' },
+      { kind: 'faults', caption: 'Sauts', items: faultPanels.sauts },
+      { kind: 'faults', caption: 'Équilibres', items: faultPanels.equilibres },
+      { kind: 'faults', caption: 'Pirouettes', items: faultPanels.pirouettes },
+      { kind: 'summary', items: ['Forme : 0.10, 0.30 ou 0.50 par écart, chaque écart compte séparément.', 'Pertes d’équilibre : 0.10 sur place, 0.30 avec un pas, 0.50 avec appui, 0.70 avec chute.', 'Pirouettes : chaque faute une seule fois par pirouette ; glissé OU perte d’équilibre.'] },
     ],
   },
   {

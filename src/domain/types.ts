@@ -125,6 +125,7 @@ export type LessonBlock =
   | { kind: 'quiz'; questionIds: string[] }
   | { kind: 'catalogue'; group: 'jump' | 'balance' | 'rotation' }
   | { kind: 'picto'; codes: string[]; caption?: string }
+  | { kind: 'faults'; caption?: string; items: { fault: string; title: string; ded: string; note?: string }[] }
   | { kind: 'summary'; items: string[] };
 
 export interface DecisionNode {
