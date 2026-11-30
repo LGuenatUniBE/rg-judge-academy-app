@@ -70,7 +70,7 @@
    "file": "s-perte-main.png",
    "title": "Perte d’équilibre avec appui sur la main ou l’engin",
    "ded": "0.50",
-   "note": "Montant lu dans l’en-tête « Large 0.50 or more » (pas de chiffre dans la case)."
+   "note": "À gauche : appui sur la main. À droite : appui sur l’engin (cerceau). Point d’appui entouré."
   },
   {
    "file": "s-chute.png",
@@ -132,7 +132,7 @@
    "file": "e-perte-main.png",
    "title": "Perte d’équilibre avec appui sur la main ou l’engin",
    "ded": "0.50",
-   "note": "Montant lu dans l’en-tête « Large 0.50 or more » (pas de chiffre dans la case)."
+   "note": "À gauche : appui sur la main. À droite : appui sur l’engin (cerceau). Point d’appui entouré."
   },
   {
    "file": "e-chute.png",
@@ -194,7 +194,7 @@
    "file": "r-perte-main.png",
    "title": "Perte d’équilibre avec appui sur la main ou l’engin",
    "ded": "0.50",
-   "note": "Montant lu dans l’en-tête « Large 0.50 or more » (pas de chiffre dans la case)."
+   "note": "À gauche : appui sur la main. À droite : appui sur l’engin (cerceau). Point d’appui entouré."
   },
   {
    "file": "r-chute.png",
